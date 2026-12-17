@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.55 — 2026-12-17
+- Added polar blocked-event collision and rebound animations with local shield impacts, hostile bot characters, event deduplication, reduced-motion support, pause control and an eight-animation concurrency cap.
+
 ## 0.7.54 — 2026-12-17
 - Rendered normal visitors as tiny smiling faces instead of square bot heads.
 

@@ -1092,28 +1092,109 @@ function botJitter(seed){
     let h=0;for(let i=0;i<String(seed).length;i++)h=(h*31+String(seed).charCodeAt(i))%2147483647;
     return ((h*48271)%2147483647)/2147483647*2-1;
 }
+function botCharacterKind(botKey,hostile){
+    const key=botGroupKey(botKey);
+    return key==='password_guessers'?'hood':(hostile||['tool','imitation','headless','empty','other'].includes(key)?'bad':'generic');
+}
+function appendBotCharacter(parent,x,y,color,eyeColor,botKey,hostile){
+    const kind=botCharacterKind(botKey,hostile);
+    if(botKey==='visitors'){
+        parent.append(mk('circle',{cx:fx(x),cy:fx(y),r:6,fill:color,stroke:'none',class:'rpc-bot-smiley-face rpc-bot-character-fill'}));
+        parent.append(mk('circle',{cx:fx(x-2.3),cy:fx(y-1),r:1.2,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+2.3),cy:fx(y-1),r:1.2,fill:eyeColor,stroke:'none'}),mk('path',{d:'M'+fx(x-3)+','+fx(y+2)+' Q'+fx(x)+','+fx(y+4.4)+' '+fx(x+3)+','+fx(y+2),fill:'none',stroke:eyeColor,'stroke-width':1,'stroke-linecap':'round',class:'rpc-bot-smiley-mouth'}));
+    }else if(kind==='hood'){
+        parent.append(mk('path',{d:'M'+fx(x-7)+','+fx(y+6)+' Q'+fx(x-8)+','+fx(y-5)+' '+fx(x)+','+fx(y-8)+' Q'+fx(x+8)+','+fx(y-5)+' '+fx(x+7)+','+fx(y+6)+' Z',fill:color,stroke:'none',class:'rpc-bot-hood rpc-bot-character-fill'}));
+        parent.append(mk('circle',{cx:fx(x),cy:fx(y-1),r:4.2,fill:'#2e1065',stroke:'none'}));
+        parent.append(mk('circle',{cx:fx(x-1.6),cy:fx(y-1.5),r:.8,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+1.6),cy:fx(y-1.5),r:.8,fill:eyeColor,stroke:'none'}));
+        parent.append(mk('path',{d:'M'+fx(x+4)+','+fx(y+1)+' h5 m-2,-2 v4',fill:'none',stroke:'#f8d477','stroke-width':1.2,'stroke-linecap':'round',class:'rpc-bot-key'}));
+    }else if(kind==='bad'){
+        parent.append(mk('path',{d:'M'+fx(x-6)+','+fx(y-5)+' l-3,-4 5,2 4,-3 4,3 5,-2-3,4',fill:color,stroke:'none',class:'rpc-bot-horns'}));
+        parent.append(mk('rect',{x:fx(x-7),y:fx(y-5),width:14,height:12,rx:2.5,fill:color,stroke:'none',class:'rpc-bot-bad-body rpc-bot-character-fill'}));
+        parent.append(mk('path',{d:'M'+fx(x-4)+','+fx(y-1)+' l3,1 M'+fx(x+4)+','+fx(y-1)+' l-3,1',fill:'none',stroke:eyeColor,'stroke-width':1.3,'stroke-linecap':'round',class:'rpc-bot-angry-eyes'}));
+        parent.append(mk('path',{d:'M'+fx(x-3)+','+fx(y+3)+' h6',fill:'none',stroke:eyeColor,'stroke-width':1,'stroke-linecap':'round'}));
+    }else{
+        parent.append(mk('rect',{x:fx(x-6),y:fx(y-6),width:12,height:12,rx:2.2,fill:color,stroke:'none',class:'rpc-bot-head-box rpc-bot-character-fill'}));
+        parent.append(mk('circle',{cx:fx(x-2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}));
+    }
+}
 function drawBotHead(svg,x,y,color,eyeColor,ring,standby,fly,wiggleDelay,detail,onPick,onHover,blocked,botKey){
-    const visitor=botKey==='visitors',cls='rpc-bot-head'+(standby?' is-standby':'')+(fly?' is-incoming':'')+(blocked?' is-blocked':'')+(visitor?' is-visitor':'');
+    const legitimate=ring==='inner',cls='rpc-bot-head'+(standby?' is-standby':'')+(fly?' is-incoming':'')+(legitimate?' is-legitimate':'')+(botKey==='visitors'?' is-visitor':'');
     const attrs={class:cls,'data-ring':ring,tabindex:0,role:'button','aria-label':detail};
     if(fly)attrs.style='--rpc-fly-x:'+fx(fly.dx)+'px;--rpc-fly-y:'+fx(fly.dy)+'px;animation-delay:'+Math.round(fly.delay)+'ms';
-    if(blocked)attrs.style=(attrs.style||'')+'--rpc-block-x:'+fx(fly?fly.dx:0)+'px;--rpc-block-y:'+fx(fly?fly.dy:0)+'px;animation-delay:'+Math.round((wiggleDelay%1700))+'ms';
     const g=mk('g',attrs);
     g.append(mk('title',{},detail));
     const wig=mk('g',{class:'rpc-bot-wiggle',style:'animation-delay:'+Math.round(wiggleDelay)+'ms'});
-    if(visitor){
-        wig.append(mk('circle',{cx:fx(x),cy:fx(y),r:6,fill:color,stroke:'none',class:'rpc-bot-smiley-face'}));
-        wig.append(mk('circle',{cx:fx(x-2.3),cy:fx(y-1),r:1.2,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+2.3),cy:fx(y-1),r:1.2,fill:eyeColor,stroke:'none'}),mk('path',{d:'M'+fx(x-3)+','+fx(y+2)+' Q'+fx(x)+','+fx(y+4.4)+' '+fx(x+3)+','+fx(y+2),fill:'none',stroke:eyeColor,'stroke-width':1,'stroke-linecap':'round',class:'rpc-bot-smiley-mouth'}));
-    }else{
-        wig.append(mk('rect',{x:fx(x-6),y:fx(y-6),width:12,height:12,rx:2.2,fill:color,stroke:'none',class:'rpc-bot-head-box'}));
-        wig.append(mk('circle',{cx:fx(x-2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}));
-    }
+    appendBotCharacter(wig,x,y,color,eyeColor,botKey,ring==='outer');
     g.append(wig);
     if(onPick){g.addEventListener('click',onPick);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();onPick();}});}
     if(onHover){g.addEventListener('mouseenter',ev=>onHover(detail,ev));g.addEventListener('mouseleave',()=>onHover(null));g.addEventListener('focus',ev=>onHover(detail,ev));g.addEventListener('blur',()=>onHover(null));}
     svg.append(g);
 }
+function blockedEventKey(event,index){
+    return String(event.id||event.event_id||event.uuid||(
+        String(event.at||event.timestamp||'')+'|'+String(event.kind||event.group||event.bot_kind||'')+'|'+String(event.ip||event.name||'')+'|'+String(event.requests||event.count||index)
+    ));
+}
+function isConfirmedBlockedEvent(event){
+    if(!event||typeof event!=='object')return false;
+    const action=String(event.action||event.status||event.result||'').toLowerCase();
+    return event.blocked===true||event.enforced===true||['banned','blocked','denied','rejected','challenged'].includes(action);
+}
+function collectBlockedEvents(b,incidents){
+    const candidates=[];
+    for(const node of [b&&b.blocked,b&&b.blocked_summary,b&&b]){
+        if(!node||typeof node!=='object')continue;
+        for(const key of ['events','recent_events','incidents']){
+            if(Array.isArray(node[key]))candidates.push(...node[key]);
+        }
+    }
+    candidates.push(...incidents);
+    const seen=new Set(),events=[];
+    for(let i=0;i<candidates.length;i++){
+        const event=candidates[i];if(!isConfirmedBlockedEvent(event))continue;
+        const key=blockedEventKey(event,i);if(seen.has(key))continue;
+        seen.add(key);events.push({...event,key,group:botGroupKey(event.group||event.kind||event.bot_kind||event.rule||'tool')});
+    }
+    return events.sort((a,b)=>Number(a.at||a.timestamp||0)-Number(b.at||b.timestamp||0));
+}
+function orbitPoint(cx,cy,r,angle){return {x:cx+r*Math.cos(angle),y:cy+r*Math.sin(angle)};}
+function orbitArcPath(cx,cy,r,start,end){
+    const a=orbitPoint(cx,cy,r,start),b=orbitPoint(cx,cy,r,end),large=Math.abs(end-start)>Math.PI?1:0;
+    return 'M'+fx(a.x)+','+fx(a.y)+' A'+fx(r)+','+fx(r)+' 0 '+large+' 1 '+fx(b.x)+','+fx(b.y);
+}
+function drawBlockedEvent(svg,event,cx,cy,outerR,index){
+    const angle=-Math.PI/2+(botJitter(event.key)*.78)+index*.37;
+    const collisionR=outerR+7,startR=collisionR+172+(index%3)*24,returnR=startR+42+(index%2)*18;
+    const hit=orbitPoint(cx,cy,collisionR,angle),start=orbitPoint(cx,cy,startR,angle);
+    const tangent=botJitter(event.key+'-tangent')*28;
+    const ret=orbitPoint(cx,cy,returnR,angle);
+    const color=botGroupInfo(event.group)[1],eye=botGroupInfo(event.group)[2],delay=index*130;
+    const rotation=30+Math.round(Math.abs(botJitter(event.key+'-rotation'))*90);
+    const eventG=mk('g',{class:'rpc-bot-event','data-event-key':event.key,style:'--rpc-event-start-x:'+fx(start.x-hit.x)+'px;--rpc-event-start-y:'+fx(start.y-hit.y)+'px;--rpc-event-return-x:'+fx(ret.x-hit.x+tangent*(-Math.sin(angle)))+'px;--rpc-event-return-y:'+fx(ret.y-hit.y+tangent*Math.cos(angle))+'px;--rpc-event-angle:'+fx(angle*180/Math.PI)+'deg;--rpc-event-rotation:'+rotation+'deg;animation-delay:'+delay+'ms'});
+    eventG.append(mk('title',{},tr('Blocked')+' · '+(event.kind||event.group||tr('Bot'))));
+    const character=mk('g',{class:'rpc-bot-event-character'});
+    appendBotCharacter(character,hit.x,hit.y,color,eye,event.group,true);
+    eventG.append(character);
+    svg.append(eventG);
+    const impact=mk('g',{class:'rpc-bot-impact','data-event-key':event.key,style:'--rpc-impact-color:'+color+';animation-delay:'+(delay+390)+'ms'});
+    impact.append(mk('path',{d:orbitArcPath(cx,cy,outerR,angle-.11,angle+.11),class:'rpc-bot-impact-arc'}));
+    for(const offset of [-.12,0,.12]){
+        const p1=orbitPoint(cx,cy,outerR+9,angle+offset),p2=orbitPoint(cx,cy,outerR+24,angle+offset);
+        impact.append(mk('line',{x1:fx(p1.x),y1:fx(p1.y),x2:fx(p2.x),y2:fx(p2.y),class:'rpc-bot-impact-line'}));
+    }
+    impact.append(mk('circle',{cx:fx(hit.x),cy:fx(hit.y),r:8,class:'rpc-bot-impact-wave'}));
+    svg.append(impact);
+}
 function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
     const siteGroups=collectBotCircleGroups(b),blk=normalizeBlockedSummary(b,incidents);
+    const blockedEvents=collectBlockedEvents(b,incidents);
+    const seenEvents=root._rpcBlockedEventKeys instanceof Set?root._rpcBlockedEventKeys:null;
+    const newBlockedEvents=[];
+    if(seenEvents){
+        for(const event of blockedEvents)if(!seenEvents.has(event.key))newBlockedEvents.push(event);
+    }
+    const nextEventKeys=new Set(seenEvents||[]);
+    for(const event of blockedEvents)nextEventKeys.add(event.key);
+    root._rpcBlockedEventKeys=nextEventKeys;
     const named=Array.isArray(b.named)?b.named.filter(n=>n&&typeof n==='object'&&Number(n.requests)>0):[];
     const standby=!siteGroups.length&&!blk.groups.length;
     const innerGroups=standby?[
@@ -1201,15 +1282,20 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
         });
     };
     collectRing(innerGroups,'inner',innerR,innerTotal,-Math.PI/2,false);
-    collectRing(outerGroups,'outer',outerR,outerTotal,-Math.PI/2+(outerGroups.length===1?Math.PI*0.72:0.38),true);
+    collectRing(outerGroups,'outer',outerR+7,outerTotal,-Math.PI/2+(outerGroups.length===1?Math.PI*0.72:0.38),true);
     const incomingHeads=pendingHeads.filter(h=>h.isNew);
     const staggerStep=incomingHeads.length>1?Math.min(18,620/(incomingHeads.length-1)):0;
     let inIdx=0;
     for(const h of pendingHeads){
-        const fly=h.isNew||h.isBlocked?{dx:h.cos*h.flyDist,dy:h.sin*h.flyDist,delay:(inIdx++)*staggerStep}:null;
+        const fly=h.isNew&&!h.isBlocked?{dx:h.cos*h.flyDist,dy:h.sin*h.flyDist,delay:(inIdx++)*staggerStep}:null;
         const wigDelay=1050+((h.q*370+h.idx*610)%3400);
-        drawBotHead(svg,h.sx,h.sy,h.g.color,h.g.eye,h.ringName,h.g.standby,fly,wigDelay,h.detail,()=>{readout.textContent=h.detail;},showBalloon,h.isBlocked,h.botKey);
+        drawBotHead(svg,h.sx,h.sy,h.g.color,h.g.eye,h.ringName,h.g.standby,fly,wigDelay,h.detail,()=>{readout.textContent=h.detail;},showBalloon,false,h.botKey);
     }
+    const animatedEvents=newBlockedEvents.slice(0,8);
+    animatedEvents.forEach((event,index)=>drawBlockedEvent(svg,event,cx,cy,outerR,index));
+    const overflow=Math.max(0,newBlockedEvents.length-animatedEvents.length);
+    root._rpcBlockedEventOverflow=overflow;
+    if(overflow)readout.textContent=tr('Blocked events')+': '+number(newBlockedEvents.length)+' · '+number(overflow)+' '+tr('queued');
     root._rpcBotHeadCounts=nextHeads;
     distributeOrbitLabels(rightLabels,cy,28,28,572);
     distributeOrbitLabels(leftLabels,cy,28,28,572);
@@ -1399,7 +1485,9 @@ function botsPage(root,data){
     const mainGrid=el('div',null,'rpc-bots-main-grid');root.append(mainGrid);
     const orbitCard=el('section',null,'rpc-card rpc-bots-orbit-card');mainGrid.append(orbitCard);
     const orbitHead=el('div',null,'rpc-card-head');
-    orbitHead.append(el('h2',tr('Bots around this website')),el('span',tr('Last checked')+': '+stamp(b.checked_at)+' · '+tr('Updates every 2 min'),'rpc-muted'));
+    const pause=el('button',tr('Pause animations'),'rpc-bots-pause');pause.type='button';pause.setAttribute('aria-pressed','false');
+    pause.addEventListener('click',()=>{const paused=orbitCard.classList.toggle('is-animation-paused');pause.textContent=tr(paused?'Resume animations':'Pause animations');pause.setAttribute('aria-pressed',paused?'true':'false');});
+    orbitHead.append(el('h2',tr('Bots around this website')),el('span',tr('Last checked')+': '+stamp(b.checked_at)+' · '+tr('Updates every 2 min'),'rpc-muted'),pause);
     orbitCard.append(orbitHead);
     drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents);
     const sideCard=el('section',null,'rpc-card rpc-bots-blocked-card');mainGrid.append(sideCard);

@@ -1294,7 +1294,7 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
     const newBlockedEvents=[];
     if(seenEvents){
         for(const event of blockedEvents)if(!seenEvents.has(event.key))newBlockedEvents.push(event);
-    }
+    }else if(root._rpcBotSimulation)newBlockedEvents.push(...blockedEvents);
     const nextEventKeys=new Set(seenEvents||[]);
     for(const event of blockedEvents)nextEventKeys.add(event.key);
     root._rpcBlockedEventKeys=nextEventKeys;
@@ -1584,6 +1584,7 @@ function drawWorldMapCard(container,opts){
 function botsPage(root,data){
     const s=data.security||{},u=data.uptime||{};let b=(s.bots&&typeof s.bots==='object')?s.bots:(s.bot_protection&&typeof s.bot_protection==='object'?s.bot_protection:{});
     const simulation=typeof window!=='undefined'&&window.location&&new URLSearchParams(window.location.search||'').get('rpc_bot_sim')==='1';
+    root._rpcBotSimulation=simulation;
     if(simulation){
         b={...b,available:true,requests:128,flagged:18,
             groups:[{group:'visitors',requests:46,bots:18},{group:'ai_search',requests:24,bots:6},{group:'search',requests:18,bots:4},{group:'tool',requests:12,bots:5}],

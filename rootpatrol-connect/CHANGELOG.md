@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.61 — 2026-12-17
+- Developer simulation now shows blocked collision events on its first render while preserving normal event deduplication for live API data.
+
 ## 0.7.60 — 2026-12-17
 - Replaced static legitimate-traffic motion with a persistent requestAnimationFrame engine using delta-time, independent character state, 216-degree walking ranges, arrival easing, predictive inner-ring collision avoidance, visibility pausing and API-refresh-safe positions.
 - Added density-aware character sizing constrained to 4–22 px and a developer simulation mode via `?rpc_bot_sim=1`.

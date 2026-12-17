@@ -307,10 +307,9 @@
 .rpc-root .rpc-bot-head{cursor:pointer;transition:opacity .12s ease}
 .rpc-root .rpc-bot-head:hover,.rpc-root .rpc-bot-head:focus-visible{opacity:.82;outline:none}
 .rpc-root .rpc-bot-head.is-standby{opacity:.52}
-.rpc-root .rpc-bot-head.is-legitimate.is-incoming{animation:rpcBotFadeIn .24s ease-out both}
-.rpc-root .rpc-bot-head.is-legitimate .rpc-bot-wiggle{animation:rpcBotBlink 4.8s ease-in-out infinite}
-.rpc-root .rpc-bot-event{transform-box:fill-box;transform-origin:center;animation:rpcBotCollision 1.65s cubic-bezier(.18,.84,.24,1) both}
-.rpc-root .rpc-bot-event-character{transform-box:fill-box;transform-origin:center;animation:rpcBotReboundSpin 1.65s cubic-bezier(.18,.84,.24,1) both}
+.rpc-root .rpc-bot-head.is-legitimate .rpc-bot-wiggle{transform-box:fill-box;transform-origin:center;animation:rpcBotLegitimateMotion 5s ease-in-out infinite}
+.rpc-root .rpc-bot-event{transform-box:fill-box;transform-origin:center;animation:rpcBotCollision 2.7s cubic-bezier(.18,.84,.24,1) both}
+.rpc-root .rpc-bot-event-character{transform-box:fill-box;transform-origin:center;animation:rpcBotReboundSpin 2.7s cubic-bezier(.18,.84,.24,1) both}
 .rpc-root .rpc-bot-impact{opacity:0;transform-box:fill-box;transform-origin:center;animation:rpcBotImpact .6s ease-out both}
 .rpc-root .rpc-bot-impact-arc,.rpc-root .rpc-bot-impact-line{fill:none;stroke:var(--rpc-impact-color,#dc2626);stroke-linecap:round;vector-effect:non-scaling-stroke}
 .rpc-root .rpc-bot-impact-arc{stroke-width:3}
@@ -326,13 +325,13 @@
 .rpc-root .rpc-bots-ring-legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .rpc-root .rpc-bots-ring-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:11.5px;font-weight:600;color:#172846}
 .rpc-root .rpc-bots-ring-pill.is-outer{background:#fff6f5;border-color:#f3d0cc;color:#991b1b}
-@keyframes rpcBotFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes rpcBotCollision{0%{transform:translate(var(--rpc-event-start-x,0px),var(--rpc-event-start-y,0px)) scale(.78);opacity:0}10%{opacity:1}40%{transform:translate(0,0) scale(1);opacity:1}46%{transform:translate(0,0) scale(.65,1.18);opacity:1}52%{transform:translate(0,0) scale(1.18,.65);opacity:1}58%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--rpc-event-return-x,0px),var(--rpc-event-return-y,0px)) scale(.72);opacity:0}}
-@keyframes rpcBotReboundSpin{0%,36%{transform:rotate(0deg)}100%{transform:rotate(var(--rpc-event-rotation,76deg))}}
+@keyframes rpcBotLegitimateMotion{0%{transform:translate(0,0) rotate(-3deg);opacity:.78}50%{transform:translate(var(--rpc-drift-x,0px),var(--rpc-drift-y,0px)) rotate(3deg);opacity:1}100%{transform:translate(0,0) rotate(-3deg);opacity:.78}}
+@keyframes rpcBotCollision{0%{transform:translate(var(--rpc-event-start-x,0px),var(--rpc-event-start-y,0px)) scale(.78);opacity:0}8%{opacity:1}42%{transform:translate(0,0) scale(1);opacity:1}48%{transform:translate(0,0) scale(.65,1.18);opacity:1}54%{transform:translate(0,0) scale(1.18,.65);opacity:1}62%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--rpc-event-return-x,0px),var(--rpc-event-return-y,0px)) scale(.72);opacity:0}}
+@keyframes rpcBotReboundSpin{0%,38%{transform:rotate(0deg)}100%{transform:rotate(var(--rpc-event-rotation,76deg))}}
 @keyframes rpcBotImpact{0%{opacity:0;transform:scale(.55)}18%{opacity:1;transform:scale(1)}65%{opacity:.85;transform:scale(1.18)}100%{opacity:0;transform:scale(1.42)}}
 @keyframes rpcBotLabelsIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rpcBotBlink{0%,42%,48%,100%{opacity:1}45%{opacity:.42}}
-@media (prefers-reduced-motion:reduce){.rpc-root .rpc-bot-head.is-legitimate.is-incoming,.rpc-root .rpc-bot-event,.rpc-root .rpc-bot-event-character,.rpc-root .rpc-bot-impact,.rpc-root .rpc-bots-orbit-labels{animation:none!important;opacity:1}.rpc-root .rpc-bot-impact{display:none}}
+@media (prefers-reduced-motion:reduce){.rpc-root .rpc-bot-head.is-legitimate,.rpc-root .rpc-bot-event,.rpc-root .rpc-bot-event-character,.rpc-root .rpc-bot-impact,.rpc-root .rpc-bots-orbit-labels{animation:none!important;opacity:1}.rpc-root .rpc-bot-impact{display:none}}
 .rpc-root .rpc-bots-leader{fill:none;stroke-width:1.1;opacity:.75}
 .rpc-root .rpc-bots-orbit-label{font-size:12px;font-weight:700;fill:#172846}
 .rpc-root .rpc-bots-orbit-label.is-standby{fill:#475569}

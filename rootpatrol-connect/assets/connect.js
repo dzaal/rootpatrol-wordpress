@@ -1116,10 +1116,11 @@ function appendBotCharacter(parent,x,y,color,eyeColor,botKey,hostile){
         parent.append(mk('circle',{cx:fx(x-2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}),mk('circle',{cx:fx(x+2.3),cy:fx(y-1),r:1.35,fill:eyeColor,stroke:'none'}));
     }
 }
-function drawBotHead(svg,x,y,color,eyeColor,ring,standby,fly,wiggleDelay,detail,onPick,onHover,blocked,botKey){
+function drawBotHead(svg,x,y,color,eyeColor,ring,standby,fly,wiggleDelay,detail,onPick,onHover,blocked,botKey,motion){
     const legitimate=ring==='inner',cls='rpc-bot-head'+(standby?' is-standby':'')+(fly?' is-incoming':'')+(legitimate?' is-legitimate':'')+(botKey==='visitors'?' is-visitor':'');
     const attrs={class:cls,'data-ring':ring,tabindex:0,role:'button','aria-label':detail};
     if(fly)attrs.style='--rpc-fly-x:'+fx(fly.dx)+'px;--rpc-fly-y:'+fx(fly.dy)+'px;animation-delay:'+Math.round(fly.delay)+'ms';
+    if(motion)attrs.style=(attrs.style||'')+'--rpc-drift-x:'+fx(motion.dx)+'px;--rpc-drift-y:'+fx(motion.dy)+'px;';
     const g=mk('g',attrs);
     g.append(mk('title',{},detail));
     const wig=mk('g',{class:'rpc-bot-wiggle',style:'animation-delay:'+Math.round(wiggleDelay)+'ms'});
@@ -1266,13 +1267,14 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
                 const cos=Math.cos(ang),sin=Math.sin(ang);
                 sumCos+=cos;sumSin+=sin;
                 const sx=cx+r*cos,sy=cy+r*sin;
+                const drift=ringName==='inner'?{dx:-sin*(6+Math.abs(jitter)*3),dy:cos*(6+Math.abs(jitter)*3)}:null;
                 const sample=groupNamed.length?groupNamed[q%groupNamed.length]:null;
                 const pct=standby?'':(' ('+Math.max(1,Math.round(val*100/totalVal))+'%)');
                 const ringTag=isBlocked?tr('Blocked bots'):tr('Reaching website');
                 const detail=standby?(g.label+' · '+ringTag+' · '+tr('Awaiting API details')):(g.label+' · '+ringTag+' · '+number(val)+' '+(isBlocked?tr('bots'):tr('requests'))+pct+(sample?' · '+sample.name+' ('+number(sample.requests)+')':''));
                 const isNew=!root._rpcResizeRender&&q>=hadCount;
                 const flyDist=230+(q%5)*20;
-                pendingHeads.push({sx,sy,cos,sin,flyDist,isNew,g,ringName,detail,q,idx,isBlocked,botKey:g.key});
+                pendingHeads.push({sx,sy,cos,sin,flyDist,isNew,g,ringName,detail,q,idx,isBlocked,botKey:g.key,motion:drift});
             }
             const mCos=sumCos/headCount,mSin=sumSin/headCount,mAng=Math.atan2(mSin,mCos);
             const c2=Math.cos(mAng),s2=Math.sin(mAng),isRight=c2>=0;
@@ -1287,9 +1289,9 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
     const staggerStep=incomingHeads.length>1?Math.min(18,620/(incomingHeads.length-1)):0;
     let inIdx=0;
     for(const h of pendingHeads){
-        const fly=h.isNew&&!h.isBlocked?{dx:h.cos*h.flyDist,dy:h.sin*h.flyDist,delay:(inIdx++)*staggerStep}:null;
+        const fly=h.isNew&&!h.isBlocked&&h.ringName!=='inner'?{dx:h.cos*h.flyDist,dy:h.sin*h.flyDist,delay:(inIdx++)*staggerStep}:null;
         const wigDelay=1050+((h.q*370+h.idx*610)%3400);
-        drawBotHead(svg,h.sx,h.sy,h.g.color,h.g.eye,h.ringName,h.g.standby,fly,wigDelay,h.detail,()=>{readout.textContent=h.detail;},showBalloon,false,h.botKey);
+        drawBotHead(svg,h.sx,h.sy,h.g.color,h.g.eye,h.ringName,h.g.standby,fly,wigDelay,h.detail,()=>{readout.textContent=h.detail;},showBalloon,false,h.botKey,h.motion);
     }
     const animatedEvents=newBlockedEvents.slice(0,8);
     animatedEvents.forEach((event,index)=>drawBlockedEvent(svg,event,cx,cy,outerR,index));

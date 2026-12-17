@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.59 — 2026-12-17
+- Added a slow five-second tangent drift and gentle wobble for legitimate inner-ring traffic while keeping it safely inside the protection rings; extended confirmed hostile collision rebounds for a slower elastic return.
+
 ## 0.7.58 — 2026-12-17
 - Integrated the updated customer API `bot_protection.kinds[]` data into the Overview classification cards, including real good, bad and browser traffic labels, colors and percentages.
 

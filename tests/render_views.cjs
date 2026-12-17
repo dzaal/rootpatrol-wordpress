@@ -347,9 +347,7 @@ const headColors = new Set(heads.map(n => n.querySelector('.rpc-bot-character-fi
 assert.ok(headColors.has('#7c3aed') && headColors.has('#ea580c') && headColors.has('#cbd5e1'), 'bot heads use purple, orange and light grey');
 assert.ok(heads.every(n => { const fill=n.querySelector('.rpc-bot-character-fill'),smiley=n.querySelector('.rpc-bot-smiley-face'),hood=n.querySelector('.rpc-bot-hood'),bad=n.querySelector('.rpc-bot-bad-body'); return fill && Number(smiley?.attributes.r||0)<=6 && (smiley ? !!n.querySelector('.rpc-bot-smiley-mouth') : hood ? !!n.querySelector('.rpc-bot-key') : bad ? !!n.querySelector('.rpc-bot-horns') : !!n.querySelector('.rpc-bot-head-box')); }), 'bot heads are compact and use visitor smileys or hostile character shapes');
 assert.ok(heads.some(n => n.attributes['data-ring'] === 'inner') && heads.some(n => n.attributes['data-ring'] === 'outer'), 'bots are split across inner and outer invisible circles');
-assert.ok(heads.some(n => n.classList.contains('is-incoming')) && heads.filter(n => n.classList.contains('is-incoming')).every(n => n.classList.contains('is-legitimate')), 'legitimate traffic fades in without hostile travel');
-const delays = heads.filter(n => n.classList.contains('is-incoming')).map(n => Number((n.attributes.style || '').match(/animation-delay:(\d+)ms/)[1]));
-assert.ok(delays.length > 1 && delays[1] > delays[0] && Math.max(...delays) + 340 < 1000, 'legitimate bots fade in sequentially in under 1 second');
+assert.ok(heads.filter(n => n.classList.contains('is-legitimate')).every(n => !n.classList.contains('is-incoming') && (n.attributes.style || '').includes('--rpc-drift-x:')), 'legitimate traffic stays on the inner ring and uses tangent motion');
 // Verify large groups sit side-by-side and slightly overlap along the circle
 const visitorBoxes = heads.filter(n => n.querySelector('.rpc-bot-character-fill').attributes.fill === '#cbd5e1').map(n => Number(n.querySelector('.rpc-bot-character-fill').attributes.x || n.querySelector('.rpc-bot-character-fill').attributes.cx));
 assert.ok(visitorBoxes.length >= 16, 'large visitor group renders many adjacent heads');

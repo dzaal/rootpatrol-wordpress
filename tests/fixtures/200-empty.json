@@ -1,0 +1,137 @@
+{
+ "http_status": 200,
+ "body": {
+  "schema": 1,
+  "website": "example.test",
+  "generated_at": 1797440000,
+  "uptime": {
+   "status": "unknown",
+   "stale": true,
+   "last_check": null,
+   "last_success": null,
+   "last_success_coverage_hours": 24,
+   "http_status": null,
+   "response_ms": null,
+   "percentages": {
+    "24h": null,
+    "7d": null,
+    "30d": null,
+    "90d": null
+   },
+   "period_check_counts": {},
+   "period_basis": "24h: individual retained checks; 7/30/90d: retained daily aggregates",
+   "points": [],
+   "days": [],
+   "incidents": [],
+   "ssl": {
+    "available": false,
+    "checked_at": null,
+    "expires_at": null,
+    "hostname_matches": null,
+    "valid_from": null,
+    "days_remaining": null,
+    "stale": true
+   },
+   "detail_min_date": "2026-11-16",
+   "detail_max_date": "2026-12-16",
+   "timezone": "Europe/Amsterdam",
+   "interval_seconds": 300,
+   "measurement_age_seconds": null,
+   "status_since": null,
+   "failure_reason": null,
+   "downtime_days": [],
+   "response_24h": {
+    "count": 0,
+    "average_ms": null,
+    "minimum_ms": null,
+    "maximum_ms": null,
+    "p95_ms": null
+   },
+   "period_details": {
+    "24h": {
+     "checks": 0,
+     "failed_checks": 0,
+     "days_with_data": 0,
+     "calendar_days": 1,
+     "incidents": 0,
+     "downtime_seconds": 0,
+     "longest_incident_seconds": 0
+    },
+    "7d": {
+     "checks": 0,
+     "failed_checks": 0,
+     "days_with_data": 0,
+     "calendar_days": 7,
+     "incidents": 0,
+     "downtime_seconds": 0,
+     "longest_incident_seconds": 0
+    },
+    "30d": {
+     "checks": 0,
+     "failed_checks": 0,
+     "days_with_data": 0,
+     "calendar_days": 30,
+     "incidents": 0,
+     "downtime_seconds": 0,
+     "longest_incident_seconds": 0
+    },
+    "90d": {
+     "checks": 0,
+     "failed_checks": 0,
+     "days_with_data": 0,
+     "calendar_days": 90,
+     "incidents": 0,
+     "downtime_seconds": 0,
+     "longest_incident_seconds": 0
+    }
+   },
+   "data_state": "no_monitoring_data"
+  },
+  "security": {
+   "malware": {
+    "available": false,
+    "scanners": []
+   },
+   "bot_protection": {
+    "available": false,
+    "checked_at": 0,
+    "requests": 0,
+    "flagged": 0,
+    "unique_addresses": 0,
+    "recent_incidents": []
+   },
+   "reputation": {
+    "available": false,
+    "status": "unknown",
+    "checked_at": 0,
+    "stale": true,
+    "malicious": 0,
+    "suspicious": 0,
+    "undetected": 0,
+    "total": 0,
+    "vendors": [],
+    "events": []
+   },
+   "wordpress_integrity": {
+    "available": false,
+    "changed": 0,
+    "missing": 0
+   },
+   "database_health": {
+    "available": false,
+    "checked_at": 0,
+    "scan_completed": false
+   },
+   "administrator_security": {
+    "available": false,
+    "pending_changes": 0
+   },
+   "permissions": {
+    "request_scan": false,
+    "notifications": false,
+    "bot_management": false,
+    "cleanup": false
+   }
+  }
+ }
+}

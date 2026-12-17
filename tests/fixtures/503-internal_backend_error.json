@@ -1,0 +1,8 @@
+{
+ "http_status": 503,
+ "body": {
+  "error": "Website data unavailable",
+  "code": "internal_backend_error",
+  "request_id": "fedcba0987654321"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "http_status": 403,
+ "body": {
+  "error": "Access denied",
+  "code": "access_denied",
+  "request_id": "daf58bb4a1fcfab1",
+  "_note": "binding_mismatch is only visible server-side; publicly identical to access_denied"
+ }
+}

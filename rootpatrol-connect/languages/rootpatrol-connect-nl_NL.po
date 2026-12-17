@@ -1,0 +1,904 @@
+msgid ""
+msgstr "Project-Id-Version: RootPatrol Connect 0.7.1\nPO-Revision-Date: 2026-12-16 12:00+0100\nLast-Translator: Microscience\nLanguage-Team: Dutch\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Overview"
+msgstr "Overzicht"
+
+msgid "Uptime Monitor"
+msgstr "Uptimemonitor"
+
+msgid "Malware Scanner"
+msgstr "Malwarescanner"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "Website Reputation"
+msgstr "Websitereputatie"
+
+msgid "Database Health"
+msgstr "Databasestatus"
+
+msgid "Administrator Security"
+msgstr "Beheerdersbeveiliging"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Loading website status…"
+msgstr "Websitestatus laden…"
+
+msgid "Website data is unavailable. Contact your hosting provider."
+msgstr "Websitegegevens zijn niet beschikbaar. Neem contact op met je hostingbeheerder."
+
+msgid "Open RootPatrol"
+msgstr "RootPatrol openen"
+
+msgid "Open uptime monitor"
+msgstr "Uptimemonitor openen"
+
+msgid "Access denied"
+msgstr "Toegang geweigerd"
+
+msgid "Page unavailable"
+msgstr "Pagina niet beschikbaar"
+
+msgid "Security and uptime measurements from your hosting provider."
+msgstr "Beveiligings- en uptimemetingen van je hostingbeheerder."
+
+msgid "Availability, response times and incidents from your existing website monitoring."
+msgstr "Bereikbaarheid, responstijden en incidenten uit de bestaande monitoring van je website."
+
+msgid "No measurement available"
+msgstr "Geen meting beschikbaar"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "seconds"
+msgstr "seconden"
+
+msgid "min"
+msgstr "min"
+
+msgid "sec"
+msgstr "sec"
+
+msgid "hours"
+msgstr "uur"
+
+msgid "Operational"
+msgstr "Bereikbaar"
+
+msgid "Reachable with redirect"
+msgstr "Bereikbaar via omleiding"
+
+msgid "Maintenance"
+msgstr "Onderhoud"
+
+msgid "Reachable, HTTP client error"
+msgstr "Bereikbaar, HTTP-clientfout"
+
+msgid "HTTP server error"
+msgstr "HTTP-serverfout"
+
+msgid "Unreachable"
+msgstr "Onbereikbaar"
+
+msgid "DNS lookup failed"
+msgstr "DNS-opzoeking mislukt"
+
+msgid "Connection timed out"
+msgstr "Verbinding verlopen"
+
+msgid "Connection failed"
+msgstr "Verbinding mislukt"
+
+msgid "TLS connection failed"
+msgstr "TLS-verbinding mislukt"
+
+msgid "Too many redirects"
+msgstr "Te veel omleidingen"
+
+msgid "Hosting suspended"
+msgstr "Hosting opgeschort"
+
+msgid "No HTTP response"
+msgstr "Geen HTTP-respons"
+
+msgid "Historical response times"
+msgstr "Historische responstijden"
+
+msgid "No response-time measurements are available for this period."
+msgstr "Geen responstijdmetingen beschikbaar voor deze periode."
+
+msgid "Response time in milliseconds. Gaps mean no response or no measurement."
+msgstr "Responstijd in milliseconden. Onderbrekingen betekenen geen respons of geen meting."
+
+msgid "Website availability"
+msgstr "Bereikbaarheid van je website"
+
+msgid "Unknown — measurement is stale"
+msgstr "Onbekend — meting is verouderd"
+
+msgid "Last check"
+msgstr "Laatste controle"
+
+msgid "Last successful check"
+msgstr "Laatste geslaagde controle"
+
+msgid "Current status since"
+msgstr "Huidige status sinds"
+
+msgid "Check interval"
+msgstr "Meetinterval"
+
+msgid "Age of last measurement"
+msgstr "Ouderdom van laatste meting"
+
+msgid "HTTP status"
+msgstr "HTTP-status"
+
+msgid "Latest measured time"
+msgstr "Laatst gemeten tijd"
+
+msgid "Connection detail"
+msgstr "Verbindingsinformatie"
+
+msgid "24 hours"
+msgstr "24 uur"
+
+msgid "7 days"
+msgstr "7 dagen"
+
+msgid "30 days"
+msgstr "30 dagen"
+
+msgid "90 days"
+msgstr "90 dagen"
+
+msgid "Availability is based on recorded checks. Missing measurements are never counted as successful checks."
+msgstr "Beschikbaarheid is gebaseerd op vastgelegde controles. Ontbrekende metingen tellen nooit als geslaagde controles."
+
+msgid "Period details"
+msgstr "Details van de periode"
+
+msgid "Selected period"
+msgstr "Geselecteerde periode"
+
+msgid "Recorded checks"
+msgstr "Vastgelegde controles"
+
+msgid "Failed checks"
+msgstr "Mislukte controles"
+
+msgid "Days with measurements"
+msgstr "Dagen met metingen"
+
+msgid "Incidents"
+msgstr "Incidenten"
+
+msgid "Recorded downtime"
+msgstr "Vastgelegde uitvaltijd"
+
+msgid "Longest incident in this period"
+msgstr "Langste incident in deze periode"
+
+msgid "Last 24 hours: individual checks. 4xx responses and explicit maintenance responses count as reachable."
+msgstr "Laatste 24 uur: afzonderlijke controles. 4xx-responsen en expliciete onderhoudsresponsen tellen als bereikbaar."
+
+msgid "Longer periods use retained daily totals, including today. Limited history is not a full-period guarantee."
+msgstr "Langere perioden gebruiken bewaarde dagtotalen, inclusief vandaag. Beperkte historie geeft geen garantie over de volledige periode."
+
+msgid "Individual HTTP responses. Timeouts and missing measurements leave a gap."
+msgstr "Afzonderlijke HTTP-responsen. Time-outs en ontbrekende metingen geven een onderbreking."
+
+msgid "Daily averages of HTTP responses. A daily average can hide short slowdowns."
+msgstr "Daggemiddelden van HTTP-responsen. Een daggemiddelde kan korte vertragingen verbergen."
+
+msgid "Average"
+msgstr "Gemiddeld"
+
+msgid "Fastest"
+msgstr "Snelste"
+
+msgid "95th percentile"
+msgstr "95e percentiel"
+
+msgid "Slowest"
+msgstr "Langzaamste"
+
+msgid "Availability timeline"
+msgstr "Beschikbaarheid per dag"
+
+msgid "Choose a day to inspect its measurements."
+msgstr "Klik op een dag om de metingen te bekijken."
+
+msgid "checks"
+msgstr "controles"
+
+msgid "failed"
+msgstr "mislukt"
+
+msgid "Availability"
+msgstr "Beschikbaarheid"
+
+msgid "No measurements"
+msgstr "Geen metingen"
+
+msgid "Average response time"
+msgstr "Gemiddelde responstijd"
+
+msgid "Green: no failed checks. Orange: failed checks. Grey: no measurements. Each segment is one calendar day."
+msgstr "Groen: geen mislukte controles. Oranje: mislukte controles. Grijs: geen metingen. Elk segment is één kalenderdag."
+
+msgid "Incident history"
+msgstr "Incidentenhistorie"
+
+msgid "No recorded incidents in this period."
+msgstr "Geen incidenten vastgelegd in deze periode."
+
+msgid "Started"
+msgstr "Begonnen"
+
+msgid "Recovered"
+msgstr "Hersteld"
+
+msgid "Duration"
+msgstr "Duur"
+
+msgid "Cause"
+msgstr "Oorzaak"
+
+msgid "Ongoing"
+msgstr "Nog actief"
+
+msgid "Incident durations run from the first failed check to the first successful check. Actual downtime can differ between checks."
+msgstr "De incidentduur loopt van de eerste mislukte tot de eerste geslaagde controle. De werkelijke uitvaltijd kan tussen controles afwijken."
+
+msgid "Recent individual checks"
+msgstr "Recente afzonderlijke controles"
+
+msgid "Checked at"
+msgstr "Gecontroleerd op"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Response time"
+msgstr "Responstijd"
+
+msgid "SSL certificate"
+msgstr "SSL-certificaat"
+
+msgid "Certificate information"
+msgstr "Certificaatinformatie"
+
+msgid "Cached certificate available"
+msgstr "Bewaard certificaat beschikbaar"
+
+msgid "No cached certificate information"
+msgstr "Geen bewaarde certificaatinformatie"
+
+msgid "Valid from"
+msgstr "Geldig vanaf"
+
+msgid "Expiration"
+msgstr "Verloopt op"
+
+msgid "Days remaining"
+msgstr "Resterende dagen"
+
+msgid "Hostname matches"
+msgstr "Hostnaam komt overeen"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Last certificate check"
+msgstr "Laatste certificaatcontrole"
+
+msgid "Certificate information is missing or older than 24 hours."
+msgstr "Certificaatinformatie ontbreekt of is ouder dan 24 uur."
+
+msgid "This displays the existing certificate cache. Opening this page does not run an extra SSL or uptime check."
+msgstr "Dit toont de bestaande certificaatinformatie. Het openen van deze pagina start geen extra SSL- of uptimecontrole."
+
+msgid "Times and daily totals use"
+msgstr "Tijden en dagtotalen gebruiken"
+
+msgid "Last successful check is derived from the retained last 24 hours."
+msgstr "De laatste geslaagde controle is afgeleid uit de bewaarde metingen van de laatste 24 uur."
+
+msgid "Refresh data"
+msgstr "Gegevens vernieuwen"
+
+msgid "Refreshing…"
+msgstr "Vernieuwen…"
+
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgid "Other website security information"
+msgstr "Overige beveiligingsinformatie van de website"
+
+msgid "Existing RootPatrol measurements only. No additional scans or uptime checks run in WordPress."
+msgstr "Alleen bestaande RootPatrol-metingen. WordPress voert geen extra scans of uptimecontroles uit."
+
+msgid "Hosting connection"
+msgstr "Hostingkoppeling"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Access"
+msgstr "Toegang"
+
+msgid "Read-only"
+msgstr "Alleen-lezen"
+
+msgid "Your hosting provider manages this connection. Scan requests, notification changes, bot management and cleanup are disabled for this pilot."
+msgstr "Je hostingbeheerder beheert deze koppeling. Scanverzoeken, notificatiewijzigingen, botbeheer en opschoning staan uit voor deze pilot."
+
+msgid "Daily history: the last 90 calendar days, including days without measurements."
+msgstr "Daghistorie: de laatste 90 kalenderdagen, inclusief dagen zonder metingen."
+
+msgid "Inspect day"
+msgstr "Dag bekijken"
+
+msgid "The cached certificate has expired."
+msgstr "Het bewaarde certificaat is verlopen."
+
+msgid "The cached certificate expires within 14 days."
+msgstr "Het bewaarde certificaat verloopt binnen 14 dagen."
+
+msgid "The cached certificate does not match the website hostname."
+msgstr "Het bewaarde certificaat komt niet overeen met de hostnaam van de website."
+
+
+msgid "Scrollable data table"
+msgstr "Horizontaal verschuifbare gegevenstabel"
+
+msgid "days measured"
+msgstr "dagen gemeten"
+
+msgid "Day"
+msgstr "Dag"
+
+msgid "Previous day"
+msgstr "Vorige dag"
+
+msgid "Next day"
+msgstr "Volgende dag"
+
+msgid "Last 24 hours"
+msgstr "Laatste 24 uur"
+
+msgid "Last 30 days"
+msgstr "Laatste 30 dagen"
+
+msgid "Incident report"
+msgstr "Incidentenrapport"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Database scan"
+msgstr "Databasescan"
+
+msgid "RootPatrol scanned this website. This page does not run a scan."
+msgstr "RootPatrol heeft deze website gescand. Deze pagina voert zelf geen scan uit."
+
+msgid "Database cleanup"
+msgstr "Databaseopruiming"
+
+msgid "Database cleanup is the only action this page can run. It runs through WordPress. This page does not scan the website."
+msgstr "Databaseopruiming is de enige actie die deze pagina kan uitvoeren. Die loopt via WordPress. Deze pagina scant de website niet."
+
+msgid "Clean up"
+msgstr "Opruimen"
+
+msgid "Your hosting provider has not enabled database cleanup for this website."
+msgstr "Je hostingprovider heeft databaseopruiming voor deze website niet ingeschakeld."
+
+msgid "WordPress scan"
+msgstr "WordPress-scan"
+
+msgid "No stored WordPress scan is available. This page does not scan the website."
+msgstr "Er is geen opgeslagen WordPress-scan beschikbaar. Deze pagina scant de website niet."
+
+msgid "RootPatrol compared the WordPress core files. This page does not scan them."
+msgstr "RootPatrol heeft de WordPress-kernbestanden vergeleken. Deze pagina scant ze niet."
+
+msgid "This page uses RootPatrol as a proxy. It does not scan the website. Database cleanup is the only action that can run through WordPress, and only when your hosting provider has enabled it."
+msgstr "Deze pagina gebruikt RootPatrol als proxy. Ze scant de website niet. Databaseopruiming is de enige actie die via WordPress kan lopen, en alleen als je hostingprovider die heeft ingeschakeld."
+
+msgid "Stored database scan"
+msgstr "Opgeslagen databasescan"
+
+msgid "Completed"
+msgstr "Voltooid"
+
+msgid "Incomplete"
+msgstr "Onvolledig"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "These choices are the cleanup selection stored by RootPatrol."
+msgstr "Dit zijn de opruimkeuzes die RootPatrol heeft opgeslagen."
+
+msgid "Posts and pages"
+msgstr "Berichten en pagina's"
+
+msgid "Old revisions of posts and pages"
+msgstr "Oude revisies van berichten en pagina's"
+
+msgid "Old auto-drafts"
+msgstr "Oude automatische concepten"
+
+msgid "Posts in the Trash"
+msgstr "Berichten in de prullenbak"
+
+msgid "Comments"
+msgstr "Reacties"
+
+msgid "Pending comments"
+msgstr "Reacties in afwachting"
+
+msgid "Spam comments"
+msgstr "Spamreacties"
+
+msgid "Comments in the Trash"
+msgstr "Reacties in de prullenbak"
+
+msgid "Pingbacks"
+msgstr "Pingbacks"
+
+msgid "Trackbacks"
+msgstr "Trackbacks"
+
+msgid "Metadata without its item"
+msgstr "Metagegevens zonder bijbehorend item"
+
+msgid "Post meta without its post"
+msgstr "Berichtmeta zonder bericht"
+
+msgid "Comment meta without its comment"
+msgstr "Reactiemeta zonder reactie"
+
+msgid "User meta without its user"
+msgstr "Gebruikersmeta zonder gebruiker"
+
+msgid "Term meta without its term"
+msgstr "Termmeta zonder term"
+
+msgid "Orphaned taxonomy relationships"
+msgstr "Losse taxonomierelaties"
+
+msgid "Caches"
+msgstr "Caches"
+
+msgid "Expired transients"
+msgstr "Verlopen transients"
+
+msgid "Duplicate metadata"
+msgstr "Dubbele metagegevens"
+
+msgid "Duplicate post meta"
+msgstr "Dubbele berichtmeta"
+
+msgid "Duplicate comment meta"
+msgstr "Dubbele reactiemeta"
+
+msgid "Duplicate user meta"
+msgstr "Dubbele gebruikersmeta"
+
+msgid "Duplicate term meta"
+msgstr "Dubbele termmeta"
+
+msgid "oEmbed caches"
+msgstr "oEmbed-caches"
+
+msgid "Core file changes"
+msgstr "Gewijzigde kernbestanden"
+
+msgid "Missing core files"
+msgstr "Ontbrekende kernbestanden"
+
+msgid "Last checked"
+msgstr "Laatst gecontroleerd"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "Changed"
+msgstr "Gewijzigd"
+
+msgid "Missing"
+msgstr "Ontbreekt"
+
+msgid "No changed or missing core files in the stored WordPress scan."
+msgstr "Geen gewijzigde of ontbrekende kernbestanden in de opgeslagen WordPress-scan."
+
+msgid "Monitor details"
+msgstr "Monitorinformatie"
+
+msgid "days remaining"
+msgstr "dagen resterend"
+
+
+msgid "No vendor warnings"
+msgstr "Geen waarschuwingen van leveranciers"
+
+msgid "Vendor warnings detected"
+msgstr "Waarschuwingen van leveranciers gevonden"
+
+msgid "Suspicious reputation"
+msgstr "Verdachte reputatie"
+
+msgid "Reputation check failed"
+msgstr "Reputatiecontrole mislukt"
+
+msgid "No result available"
+msgstr "Geen resultaat beschikbaar"
+
+msgid "Stored result"
+msgstr "Opgeslagen resultaat"
+
+msgid "Last updated"
+msgstr "Laatst bijgewerkt"
+
+msgid "Reputation information is missing or older than 24 hours."
+msgstr "Reputatiegegevens ontbreken of zijn ouder dan 24 uur."
+
+msgid "Malicious"
+msgstr "Kwaadaardig"
+
+msgid "Suspicious"
+msgstr "Verdacht"
+
+msgid "Undetected"
+msgstr "Geen detectie"
+
+msgid "Reporting engines"
+msgstr "Rapporterende scanners"
+
+msgid "Undetected means no detection was reported; it is not a guarantee that a website is safe."
+msgstr "Geen detectie betekent dat er geen detectie is gemeld; het garandeert niet dat een website veilig is."
+
+msgid "Reputation engine results"
+msgstr "Resultaten van reputatiescanners"
+
+msgid "Security vendors"
+msgstr "Beveiligingsleveranciers"
+
+msgid "Phishing"
+msgstr "Phishing"
+
+msgid "Malware"
+msgstr "Malware"
+
+msgid "Flagged"
+msgstr "Gemarkeerd"
+
+msgid "Not currently flagged"
+msgstr "Momenteel niet gemarkeerd"
+
+msgid "Vendor"
+msgstr "Leverancier"
+
+msgid "Current result"
+msgstr "Huidig resultaat"
+
+msgid "Review requested"
+msgstr "Herbeoordeling aangevraagd"
+
+msgid "Delisting confirmed"
+msgstr "Verwijdering bevestigd"
+
+msgid "No stored vendor warnings or review requests for this website."
+msgstr "Geen opgeslagen leverancierswaarschuwingen of herbeoordelingen voor deze website."
+
+msgid "Reputation history"
+msgstr "Reputatiegeschiedenis"
+
+msgid "First detection"
+msgstr "Eerste detectie"
+
+msgid "Vendor warning added"
+msgstr "Leverancierswaarschuwing toegevoegd"
+
+msgid "Vendor warning removed"
+msgstr "Leverancierswaarschuwing verwijderd"
+
+msgid "Review request removed"
+msgstr "Herbeoordelingsverzoek verwijderd"
+
+msgid "Review declined"
+msgstr "Herbeoordeling afgewezen"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Event"
+msgstr "Gebeurtenis"
+
+msgid "No recorded reputation changes in the last 90 days."
+msgstr "Geen geregistreerde reputatiewijzigingen in de afgelopen 90 dagen."
+
+msgid "The hosting connection is temporarily unavailable. Please try again later."
+msgstr "De verbinding met de hosting is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+msgid "This website connection is no longer authorized. Ask your hosting provider to reconnect this website."
+msgstr "Deze websitekoppeling is niet meer geautoriseerd. Vraag je hostingbeheerder om deze website opnieuw te koppelen."
+
+msgid "Your hosting provider has disabled access to website monitoring."
+msgstr "Je hostingbeheerder heeft de toegang tot websitemonitoring uitgeschakeld."
+
+msgid "Too many requests. Please wait a minute and try again."
+msgstr "Te veel verzoeken. Wacht een minuut en probeer het opnieuw."
+
+msgid "Website data could not be loaded due to a hosting service error. Please contact your hosting provider."
+msgstr "Websitegegevens konden door een fout bij de hosting niet worden geladen. Neem contact op met je hostingbeheerder."
+
+msgid "No monitoring data has been collected yet. The first measurements will appear automatically."
+msgstr "Er zijn nog geen monitoringgegevens verzameld. De eerste metingen verschijnen automatisch."
+
+msgid "Reference"
+msgstr "Referentie"
+
+msgid "Up to 300 ms"
+msgstr "Tot 300 ms"
+
+msgid "300–1000 ms"
+msgstr "300–1000 ms"
+
+msgid "Above 1000 ms"
+msgstr "Meer dan 1000 ms"
+
+msgid "Recorded incident"
+msgstr "Vastgelegd incident"
+
+msgid "Recorded downtime in minutes. Gaps mean no measurement."
+msgstr "Vastgelegde uitval in minuten. Onderbrekingen betekenen geen meting."
+
+msgid "No downtime observations are available for this period."
+msgstr "Er zijn geen uitvalgegevens beschikbaar voor deze periode."
+
+msgid "Downtime and HTTP status of failed checks"
+msgstr "Downtime en HTTP-status van mislukte checks"
+
+msgid "Latest incident"
+msgstr "Laatste incident"
+
+msgid "Response time around the downtime"
+msgstr "Responstijd rond de downtime"
+
+msgid "Response time, 20 minutes before and after"
+msgstr "Responstijd, 20 minuten ervoor en erna"
+
+msgid "started before this graph"
+msgstr "begon vóór deze grafiek"
+
+msgid "Timeout"
+msgstr "Time-out"
+
+msgid "No response"
+msgstr "Geen antwoord"
+
+msgid "Failed check (HTTP status)"
+msgstr "Mislukte check (HTTP-status)"
+
+msgid "Ask the vendors for a review"
+msgstr "Vraag de vendors om een review"
+
+msgid "Each security vendor keeps its own blocklist and updates it on its own schedule. When the website is clean, ask every vendor below for a review."
+msgstr "Elke beveiligingsvendor houdt een eigen blokkeerlijst bij en werkt die in zijn eigen tempo bij. Is de website schoon, vraag dan elke vendor hieronder om een review."
+
+msgid "Request a review"
+msgstr "Review aanvragen"
+
+msgid "E-mail the vendor"
+msgstr "Mail de vendor"
+
+msgid "Copy text"
+msgstr "Tekst kopiëren"
+
+msgid "Copy address"
+msgstr "Adres kopiëren"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "The form has a CAPTCHA"
+msgstr "Het formulier heeft een CAPTCHA"
+
+msgid "The form needs an account"
+msgstr "Het formulier vraagt een account"
+
+msgid "Needs the alert ID from the block page"
+msgstr "Vraagt de alert-ID van de blokkeerpagina"
+
+msgid "No review requested yet"
+msgstr "Nog geen review aangevraagd"
+
+msgid "No form is known for this vendor. Search the vendor's website for \"false positive\"."
+msgstr "Voor deze vendor is geen formulier bekend. Zoek op de website van de vendor naar \"false positive\"."
+
+msgid "Other security vendors"
+msgstr "Andere beveiligingsvendors"
+
+msgid "Response time in seconds. Gaps mean no measurement."
+msgstr "Responstijd in seconden. Een onderbreking betekent dat er geen meting is."
+
+msgid "highest successful check in this interval"
+msgstr "hoogste geslaagde check in dit tijdvak"
+
+msgid "Available"
+msgstr "Beschikbaar"
+
+msgid "Failed check"
+msgstr "Mislukte check"
+
+msgid "Outage"
+msgstr "Uitval"
+
+msgid "Before the outage"
+msgstr "Vóór uitval"
+
+msgid "Captured"
+msgstr "Opgenomen"
+
+msgid "Simulation"
+msgstr "Simulatie"
+
+msgid "Simulated: a reproduced error page, not captured during this incident."
+msgstr "Simulatie: een nagebootste foutpagina, niet tijdens dit incident opgenomen."
+
+msgid "This picture was taken before the outage, not during it."
+msgstr "Dit beeld is van vóór de uitval, niet tijdens de uitval opgenomen."
+
+msgid "No page came back"
+msgstr "Er kwam geen pagina terug"
+
+msgid "The picture could not be taken."
+msgstr "Het beeld kon niet worden gemaakt."
+
+msgid "Screenshots"
+msgstr "Screenshots"
+
+msgid "Click the picture to see it at actual size."
+msgstr "Klik op het beeld om het op ware grootte te zien."
+
+msgid "Incident started"
+msgstr "Incident begonnen"
+
+msgid "Measured"
+msgstr "Gemeten"
+
+msgid "Click to enlarge"
+msgstr "Klik om te vergroten"
+
+msgid "Click for the large picture."
+msgstr "Klik voor de grote afbeelding."
+
+msgid "Latest screenshot"
+msgstr "Laatste screenshot"
+
+msgid "Malware File Scanner"
+msgstr "Malware-bestandsscanner"
+
+msgid "ClamAV"
+msgstr "ClamAV"
+
+msgid "Maldet"
+msgstr "Maldet"
+
+msgid "Heuristic Malware Detection"
+msgstr "Heuristische malwaredetectie"
+
+msgid "Queued"
+msgstr "In de wachtrij"
+
+msgid "Running"
+msgstr "Bezig"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Files scanned"
+msgstr "Gescande bestanden"
+
+msgid "Stored infected count"
+msgstr "Opgeslagen aantal infecties"
+
+msgid "No stored scan result is available."
+msgstr "Er is geen opgeslagen scanresultaat."
+
+msgid "The file list is not available for this scan."
+msgstr "De bestandslijst is voor deze scan niet beschikbaar."
+
+msgid "Showing the first 200 findings."
+msgstr "De eerste 200 bevindingen worden getoond."
+
+msgid "file is not shown"
+msgstr "bestand wordt niet getoond"
+
+msgid "files are not shown"
+msgstr "bestanden worden niet getoond"
+
+msgid "No findings in the stored scan."
+msgstr "Geen bevindingen in de opgeslagen scan."
+
+msgid "Folders"
+msgstr "Mappen"
+
+msgid "All"
+msgstr "Alles"
+
+msgid "Website root"
+msgstr "Websiteroot"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Severity"
+msgstr "Ernst"
+
+msgid "Review"
+msgstr "Ter beoordeling"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+msgid "Quarantined"
+msgstr "In quarantaine"
+
+msgid "Handled"
+msgstr "Afgehandeld"
+
+msgid "Open findings"
+msgstr "Open bevindingen"
+
+msgid "No open findings"
+msgstr "Geen open bevindingen"
+
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+msgid "By severity"
+msgstr "Naar ernst"
+
+msgid "By status"
+msgstr "Naar status"
+
+msgid "By folder"
+msgstr "Naar map"
+
+msgid "Scanner status"
+msgstr "Scannerstatus"
+
+msgid "Scanners completed"
+msgstr "Scanners voltooid"
+
+msgid "Open malware scanner"
+msgstr "Malwarescanner openen"
+
+msgid "scan has no file list"
+msgstr "scan heeft geen bestandslijst"
+
+msgid "scans have no file list"
+msgstr "scans hebben geen bestandslijst"

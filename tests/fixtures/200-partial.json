@@ -1,0 +1,2281 @@
+{
+ "http_status": 200,
+ "body": {
+  "schema": 1,
+  "website": "example.test",
+  "generated_at": 1797440000,
+  "uptime": {
+   "status": "up",
+   "stale": false,
+   "last_check": 1797439880,
+   "last_success": 1797439880,
+   "last_success_coverage_hours": 24,
+   "http_status": 200,
+   "response_ms": 298,
+   "percentages": {
+    "24h": 100,
+    "7d": 99.861,
+    "30d": 99.965,
+    "90d": null
+   },
+   "period_check_counts": {
+    "24h": 288,
+    "7d": 2016,
+    "30d": 8640
+   },
+   "period_basis": "24h: individual retained checks; 7/30/90d: retained daily aggregates",
+   "points": [
+    {
+     "at": 1797353600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797353900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797354200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797354500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797354800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797355100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797355400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797355700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797356000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797356300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797356600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797356900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797357200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797357500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797357800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797358100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797358400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797358700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797359000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797359300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797359600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797359900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797360200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797360500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797360800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797361100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797361400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797361700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797362000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797362300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797362600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797362900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797363200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797363500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797363800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797364100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797364400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797364700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797365000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797365300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797365600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797365900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797366200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797366500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797366800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797367100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797367400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797367700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797368000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797368300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797368600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797368900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797369200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797369500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797369800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797370100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797370400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797370700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797371000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797371300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797371600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797371900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797372200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797372500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797372800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797373100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797373400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797373700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797374000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797374300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797374600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797374900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797375200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797375500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797375800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797376100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797376400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797376700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797377000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797377300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797377600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797377900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797378200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797378500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797378800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797379100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797379400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797379700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797380000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797380300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797380600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797380900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797381200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797381500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797381800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797382100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797382400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797382700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797383000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797383300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797383600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797383900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797384200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797384500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797384800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797385100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797385400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797385700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797386000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797386300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797386600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797386900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797387200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797387500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797387800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797388100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797388400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797388700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797389000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797389300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797389600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797389900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797390200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797390500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797390800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797391100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797391400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797391700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797392000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797392300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797392600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797392900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797393200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797393500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797393800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797394100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797394400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797394700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797395000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797395300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797395600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797395900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797396200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797396500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797396800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797397100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797397400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797397700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797398000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797398300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797398600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797398900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797399200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797399500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797399800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797400100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797400400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797400700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797401000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797401300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797401600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797401900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797402200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797402500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797402800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797403100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797403400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797403700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797404000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797404300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797404600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797404900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797405200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797405500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797405800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797406100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797406400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797406700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797407000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797407300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797407600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797407900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797408200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797408500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797408800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797409100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797409400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797409700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797410000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797410300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797410600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797410900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797411200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797411500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797411800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797412100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797412400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797412700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797413000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797413300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797413600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797413900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797414200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797414500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797414800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797415100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797415400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797415700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797416000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797416300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797416600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797416900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797417200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797417500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797417800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797418100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797418400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797418700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797419000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797419300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797419600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797419900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797420200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797420500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797420800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797421100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797421400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797421700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797422000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797422300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797422600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797422900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797423200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797423500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797423800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797424100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797424400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797424700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797425000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797425300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797425600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797425900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797426200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797426500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797426800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797427100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797427400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797427700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797428000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797428300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797428600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797428900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797429200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797429500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797429800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797430100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797430400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797430700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797431000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797431300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797431600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797431900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797432200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797432500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797432800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797433100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797433400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797433700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797434000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797434300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797434600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797434900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797435200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797435500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797435800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797436100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797436400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797436700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797437000,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797437300,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797437600,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797437900,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797438200,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797438500,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797438800,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797439100,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797439400,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    },
+    {
+     "at": 1797439700,
+     "http_status": 200,
+     "response_ms": 320,
+     "status": "up"
+    }
+   ],
+   "days": [
+    {
+     "date": "2026-12-01",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-02",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-03",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-04",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-05",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-06",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-07",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-08",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-09",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-10",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-11",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-12",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-13",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-14",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-15",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    },
+    {
+     "date": "2026-12-16",
+     "checks": 288,
+     "failed": 0,
+     "response_ms": 310,
+     "uptime_percent": 100
+    }
+   ],
+   "incidents": [
+    {
+     "start": 1797180800,
+     "end": 1797181640,
+     "http_status": 503,
+     "checks": 3,
+     "reason": null,
+     "duration_seconds": 840,
+     "shots": [
+      {
+       "id": "0123456789abcdef",
+       "kind": "down",
+       "at": 1797180800,
+       "taken": 1797180820,
+       "http_status": 503,
+       "reason": null,
+       "no_page": false,
+       "failed": false,
+       "simulated": false,
+       "before": null
+      }
+     ]
+    }
+   ],
+   "ssl": {
+    "available": true,
+    "checked_at": 1797436400,
+    "expires_at": 1802624000,
+    "hostname_matches": true,
+    "valid_from": 1794848000,
+    "days_remaining": 60,
+    "stale": false
+   },
+   "detail_min_date": "2026-11-16",
+   "detail_max_date": "2026-12-16",
+   "timezone": "Europe/Amsterdam",
+   "interval_seconds": 300,
+   "measurement_age_seconds": 120,
+   "status_since": 1797181640,
+   "failure_reason": null,
+   "downtime_days": [
+    {
+     "at": 1794848000,
+     "from": 1794848000,
+     "to": 1794934400,
+     "date": "day-0",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1794934400,
+     "from": 1794934400,
+     "to": 1795020800,
+     "date": "day-1",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795020800,
+     "from": 1795020800,
+     "to": 1795107200,
+     "date": "day-2",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795107200,
+     "from": 1795107200,
+     "to": 1795193600,
+     "date": "day-3",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795193600,
+     "from": 1795193600,
+     "to": 1795280000,
+     "date": "day-4",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795280000,
+     "from": 1795280000,
+     "to": 1795366400,
+     "date": "day-5",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795366400,
+     "from": 1795366400,
+     "to": 1795452800,
+     "date": "day-6",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795452800,
+     "from": 1795452800,
+     "to": 1795539200,
+     "date": "day-7",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795539200,
+     "from": 1795539200,
+     "to": 1795625600,
+     "date": "day-8",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795625600,
+     "from": 1795625600,
+     "to": 1795712000,
+     "date": "day-9",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795712000,
+     "from": 1795712000,
+     "to": 1795798400,
+     "date": "day-10",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795798400,
+     "from": 1795798400,
+     "to": 1795884800,
+     "date": "day-11",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795884800,
+     "from": 1795884800,
+     "to": 1795971200,
+     "date": "day-12",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1795971200,
+     "from": 1795971200,
+     "to": 1796057600,
+     "date": "day-13",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796057600,
+     "from": 1796057600,
+     "to": 1796144000,
+     "date": "day-14",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796144000,
+     "from": 1796144000,
+     "to": 1796230400,
+     "date": "day-15",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796230400,
+     "from": 1796230400,
+     "to": 1796316800,
+     "date": "day-16",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796316800,
+     "from": 1796316800,
+     "to": 1796403200,
+     "date": "day-17",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796403200,
+     "from": 1796403200,
+     "to": 1796489600,
+     "date": "day-18",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796489600,
+     "from": 1796489600,
+     "to": 1796576000,
+     "date": "day-19",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796576000,
+     "from": 1796576000,
+     "to": 1796662400,
+     "date": "day-20",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796662400,
+     "from": 1796662400,
+     "to": 1796748800,
+     "date": "day-21",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796748800,
+     "from": 1796748800,
+     "to": 1796835200,
+     "date": "day-22",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796835200,
+     "from": 1796835200,
+     "to": 1796921600,
+     "date": "day-23",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1796921600,
+     "from": 1796921600,
+     "to": 1797008000,
+     "date": "day-24",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1797008000,
+     "from": 1797008000,
+     "to": 1797094400,
+     "date": "day-25",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1797094400,
+     "from": 1797094400,
+     "to": 1797180800,
+     "date": "day-26",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1797180800,
+     "from": 1797180800,
+     "to": 1797267200,
+     "date": "day-27",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1797267200,
+     "from": 1797267200,
+     "to": 1797353600,
+     "date": "day-28",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    },
+    {
+     "at": 1797353600,
+     "from": 1797353600,
+     "to": 1797440000,
+     "date": "day-29",
+     "downtime_seconds": 0,
+     "downtime_minutes": 0
+    }
+   ],
+   "response_24h": {
+    "count": 288,
+    "average_ms": 320,
+    "minimum_ms": 180,
+    "maximum_ms": 910,
+    "p95_ms": 640
+   },
+   "period_details": {
+    "24h": {
+     "checks": 288,
+     "failed_checks": 0,
+     "days_with_data": 1,
+     "calendar_days": 1,
+     "incidents": 0,
+     "downtime_seconds": 0,
+     "longest_incident_seconds": 0
+    },
+    "7d": {
+     "checks": 2016,
+     "failed_checks": 3,
+     "days_with_data": 7,
+     "calendar_days": 7,
+     "incidents": 1,
+     "downtime_seconds": 840,
+     "longest_incident_seconds": 840
+    },
+    "30d": {
+     "checks": 8640,
+     "failed_checks": 3,
+     "days_with_data": 30,
+     "calendar_days": 30,
+     "incidents": 1,
+     "downtime_seconds": 840,
+     "longest_incident_seconds": 840
+    },
+    "90d": {
+     "checks": 25920,
+     "failed_checks": 3,
+     "days_with_data": 90,
+     "calendar_days": 90,
+     "incidents": 1,
+     "downtime_seconds": 840,
+     "longest_incident_seconds": 840
+    }
+   },
+   "data_state": "ready"
+  },
+  "security": {
+   "malware": {
+    "available": true,
+    "scanners": [
+     {
+      "scanner": "native",
+      "status": "running",
+      "finished": 0,
+      "infected": 0,
+      "files": 0
+     },
+     {
+      "scanner": "maldet",
+      "status": "error",
+      "finished": 1797436400,
+      "infected": 0,
+      "files": 0
+     }
+    ]
+   },
+   "bot_protection": {
+    "available": true,
+    "checked_at": 1797439400,
+    "requests": 1200,
+    "flagged": 40,
+    "unique_addresses": 310,
+    "recent_incidents": []
+   },
+   "reputation": {
+    "available": true,
+    "status": "suspicious",
+    "checked_at": 1797435000,
+    "stale": false,
+    "malicious": 0,
+    "suspicious": 1,
+    "undetected": 30,
+    "total": 94,
+    "vendors": [
+     {
+      "name": "ExampleVendor",
+      "flagged": true,
+      "verdict": "suspicious",
+      "review": {
+       "method": "email",
+       "copy": "Ask ExampleVendor to review the website.",
+       "email": "review@vendor.invalid",
+       "url": "mailto:review@vendor.invalid?subject=False%20positive%3A%20example.test",
+       "text": "Please review the website example.test, which is listed as suspicious."
+      }
+     }
+    ],
+    "events": [
+     {
+      "at": 1797353600,
+      "type": "flag",
+      "vendor": "ExampleVendor"
+     }
+    ]
+   },
+   "wordpress_integrity": {
+    "available": false,
+    "changed": 0,
+    "missing": 0
+   },
+   "database_health": {
+    "available": true,
+    "checked_at": 1797439400,
+    "scan_completed": false
+   },
+   "administrator_security": {
+    "available": true,
+    "pending_changes": 1
+   },
+   "permissions": {
+    "request_scan": false,
+    "notifications": false,
+    "bot_management": false,
+    "cleanup": false
+   }
+  }
+ }
+}

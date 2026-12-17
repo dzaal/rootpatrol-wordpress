@@ -1,0 +1,8 @@
+{
+ "http_status": 403,
+ "body": {
+  "error": "Access denied",
+  "code": "monitoring_disabled",
+  "request_id": "8899aabbccddeeff"
+ }
+}

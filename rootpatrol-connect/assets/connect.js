@@ -1605,7 +1605,7 @@ function overviewMixIcon(kind){
 function overviewBotMix(root,data){
     const security=data.security||{},b=(security.bots&&typeof security.bots==='object')?security.bots:(security.bot_protection&&typeof security.bot_protection==='object'?security.bot_protection:{});
     const source=b.bot_mix||b.traffic_mix||b.mix||null,values={bad:{count:null,percent:null,change:null,types:[]},good:{count:null,percent:null,change:null,types:[]},human:{count:null,percent:null,change:null,types:[]}};
-    const typeBucket=key=>key==='visitors'?'human':(['ai_search','search','service','ai_training','ai_user'].includes(key)?'good':'bad');
+    const typeBucket=key=>['visitors','browser'].includes(key)?'human':(['ai_search','search','service','ai_training','ai_user'].includes(key)?'good':'bad');
     const addType=(bucket,rawKey,count)=>{
         const key=botGroupKey(rawKey),n=Number(count)||0;if(!n)return;
         const info=botGroupInfo(key),existing=values[bucket].types.find(item=>item.key===key);
@@ -1644,6 +1644,14 @@ function overviewBotMix(root,data){
         }
         if(values.good.count===null&&good)values.good.count=good;
         if(values.human.count===null&&human)values.human.count=human;
+    }
+    if(Array.isArray(b.kinds))for(const item of b.kinds){
+        if(!item||typeof item!=='object')continue;
+        const key=botGroupKey(item.kind||item.key||item.group),count=item.requests??item.count??item.bots;
+        addType(typeBucket(key),key,count);
+    }
+    for(const key of ['bad','good','human']){
+        if(values[key].count===null&&values[key].types.length)values[key].count=values[key].types.reduce((sum,item)=>sum+item.count,0);
     }
     const blocked=b.blocked&&typeof b.blocked==='object'?b.blocked:null;
     const blockedGroups=blocked&&(Array.isArray(blocked.by_group)?blocked.by_group:blocked.by_group&&typeof blocked.by_group==='object'?Object.entries(blocked.by_group).map(([key,value])=>({key,count:value})):[])||[];

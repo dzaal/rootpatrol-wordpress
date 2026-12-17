@@ -2305,6 +2305,13 @@
         "requests": 1200,
         "flagged": 40,
         "unique_addresses": 310,
+        "kinds": [
+          { "kind": "ai_search", "requests": 180, "bots": 12 },
+          { "kind": "search", "requests": 120, "bots": 8 },
+          { "kind": "tool", "requests": 70, "bots": 20 },
+          { "kind": "seo", "requests": 45, "bots": 11 },
+          { "kind": "browser", "requests": 785, "bots": 0 }
+        ],
         "recent_incidents": []
       },
       "reputation": {

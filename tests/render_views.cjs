@@ -257,6 +257,12 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
       assert.ok(root.querySelector('.rpc-widget-http-status'), file + ' overview HTTP status');
       assert.ok(root.querySelector('.rpc-overview-bot-mix') && root.querySelectorAll('.rpc-overview-mix-card').length === 3, file + ' overview bot mix cards');
       if (file === '200-full.json') {
+        assert.ok(root.querySelectorAll('.rpc-overview-mix-type').length >= 5, file + ' overview classifies API bot kinds');
+        const mixCards = root.querySelectorAll('.rpc-overview-mix-card');
+        assert.ok(mixCards.find(card => card.classList.contains('is-good')).textContent.includes('AI search engines'), file + ' overview labels good bot kinds');
+        assert.ok(mixCards.find(card => card.classList.contains('is-bad')).textContent.includes('SEO & marketing'), file + ' overview labels bad bot kinds');
+      }
+      if (file === '200-full.json') {
         const malwareWidget = root.querySelector('.rpc-mal-board');
         assert.ok(malwareWidget && !malwareWidget.querySelector('.rpc-mal-chart'), file + ' overview malware widget stays compact');
         assert.ok(text.includes('100%') && text.includes('99.86%') && !text.includes('100.000%') && !text.includes('99.861%'), file + ' overview percentages use at most two decimals');

@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.58 — 2026-12-17
+- Integrated the updated customer API `bot_protection.kinds[]` data into the Overview classification cards, including real good, bad and browser traffic labels, colors and percentages.
+
 ## 0.7.57 — 2026-12-17
 - Classified Overview traffic by bot type with distinct labels, RootPatrol category colors and colored type chips for good bots, bad bots and visitors.
 

@@ -271,6 +271,33 @@ msgstr "Responstijd"
 msgid "SSL certificate"
 msgstr "SSL-certificaat"
 
+msgid "SSL Certificate"
+msgstr "SSL Certificaat"
+
+msgid "Certificate information from the monitored endpoint"
+msgstr "Certificaatinformatie van het bewaakte eindpunt"
+
+msgid "Certificate OK"
+msgstr "Certificaat oké"
+
+msgid "Primary domain / Common Name"
+msgstr "Primair domein / Common Name"
+
+msgid "Covered domain names (SANs)"
+msgstr "Afgedekte domeinnamen (SAN's)"
+
+msgid "No SAN names available"
+msgstr "Geen SAN-namen beschikbaar"
+
+msgid "Certificate details"
+msgstr "Certificaatdetails"
+
+msgid "Expiring soon"
+msgstr "Verloopt binnenkort"
+
+msgid "Untrusted certificate"
+msgstr "Niet-vertrouwd certificaat"
+
 msgid "RootPatrol WordPress review"
 msgstr "RootPatrol WordPress-controle"
 
@@ -1166,3 +1193,334 @@ msgstr "Domein"
 
 msgid "What happened"
 msgstr "Wat er is gebeurd"
+
+
+msgid "Security, uptime and reputation at a glance from your hosting provider."
+msgstr "Beveiliging, uptime en reputatie in één oogopslag vanuit je hostingbeheerder."
+
+msgid "Malware scan results, severity breakdown and findings per scanner from your hosting provider."
+msgstr "Malwarescanresultaten, verdeling per ernst en bevindingen per scanner van je hostingbeheerder."
+
+msgid "WordPress core integrity, plugin checksums, security measures and startup checks."
+msgstr "WordPress core-integriteit, plugin-checksums, beveiligingsmaatregelen en opstartcontroles."
+
+msgid "Vendor blocklist checks, review instructions and reputation history."
+msgstr "Blokkeerlijstcontroles, herbeoordelingsinstructies en reputatiegeschiedenis."
+
+msgid "Database health, storage composition and cleanup estimates from RootPatrol."
+msgstr "Databasegezondheid, opslagverdeling en opschoonschattingen vanuit RootPatrol."
+
+msgid "Administrator account changes and breach monitoring from RootPatrol."
+msgstr "Beheerderswijzigingen en datalekcontrole vanuit RootPatrol."
+
+msgid "Read-only connection details for RootPatrol monitoring."
+msgstr "Alleen-lezen koppelingsgegevens voor RootPatrol-monitoring."
+
+msgid "Overview summary"
+msgstr "Overzichtssamenvatting"
+
+msgid "Availability & SSL"
+msgstr "Bereikbaarheid & SSL"
+
+msgid "SSL valid"
+msgstr "SSL geldig"
+
+msgid "Expired"
+msgstr "Verlopen"
+
+msgid "Awaiting API details"
+msgstr "Wacht op API-details"
+
+msgid "flagged"
+msgstr "gemeld"
+
+msgid "SSL & incidents"
+msgstr "SSL & incidenten"
+
+msgid "Valid until"
+msgstr "Geldig tot"
+
+msgid "Open reputation"
+msgstr "Reputatie openen"
+
+msgid "Open database scan"
+msgstr "Databasescan openen"
+
+msgid "Open WordPress"
+msgstr "WordPress openen"
+
+msgid "Open administrator security"
+msgstr "Beheerdersbeveiliging openen"
+
+msgid "Core integrity"
+msgstr "Core-integriteit"
+
+msgid "Core scan available"
+msgstr "Core-scan beschikbaar"
+
+msgid "Not in response"
+msgstr "Niet in response"
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+msgid "Match"
+msgstr "Overeenkomst"
+
+msgid "Top triggered rules"
+msgstr "Meest getriggerde regels"
+
+msgid "Listed findings"
+msgstr "Getoonde bevindingen"
+
+msgid "No file list"
+msgstr "Geen bestandslijst"
+
+msgid "No findings"
+msgstr "Geen bevindingen"
+
+msgid "Filter by file path or rule…"
+msgstr "Filter op bestandspad of regel…"
+
+msgid "Sort findings"
+msgstr "Bevindingen sorteren"
+
+msgid "All severities"
+msgstr "Alle ernstniveaus"
+
+msgid "All statuses"
+msgstr "Alle statussen"
+
+msgid "Showing"
+msgstr "Getoond"
+
+msgid "No findings match the current filter."
+msgstr "Geen bevindingen komen overeen met het huidige filter."
+
+msgid "files"
+msgstr "bestanden"
+
+msgid "Monitoring"
+msgstr "Monitoring"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Pending changes"
+msgstr "Openstaande wijzigingen"
+
+msgid "Recorded"
+msgstr "Geregistreerd"
+
+msgid "Pwned"
+msgstr "Gelekt"
+
+msgid "0 pending administrator changes reported by RootPatrol."
+msgstr "0 openstaande beheerderswijzigingen gemeld door RootPatrol."
+
+msgid "Current website"
+msgstr "Huidige website"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Waiting for WordPress detail projection in the customer API"
+msgstr "Wachten op WordPress-detailprojectie in de klant-API"
+
+msgid "Detailed plugin checksums, security measures, startup/uploads checks and core file diffs are not yet included in the current schema-1 customer API response. Once the hosting API projection is enabled, clicking any row above will expand the full findings here."
+msgstr "Gedetailleerde plugin-checksums, beveiligingsmaatregelen, startup/uploads-controles en core-bestandsverschillen zijn nog niet opgenomen in de huidige schema-1 klant-API-response. Zodra de hosting-API-projectie is ingeschakeld, klapt een klik op een rij hierboven de volledige bevindingen uit."
+
+msgid "Waiting for administrator event details in the customer API"
+msgstr "Wachten op details van beheerdersgebeurtenissen in de klant-API"
+
+msgid "The current customer API response only reports the pending change count. Detailed change history (account, action and timestamp) will appear here automatically once the hosting API projection is extended."
+msgstr "De huidige klant-API-response meldt alleen het aantal openstaande wijzigingen. Gedetailleerde wijzigingshistorie (account, actie en tijdstip) verschijnt hier automatisch zodra de hosting-API-projectie wordt uitgebreid."
+
+msgid "Bot Protect"
+msgstr "Botbescherming"
+
+msgid "Live bot activity, client breakdown, blocked bot summary and origin maps from RootPatrol."
+msgstr "Actuele botactiviteit, verdeling per groep, overzicht van geblokkeerde bots en herkomstkaarten uit RootPatrol."
+
+msgid "Password guessers"
+msgstr "Wachtwoordraders"
+
+msgid "AI search engines"
+msgstr "AI-zoekmachines"
+
+msgid "Visitors"
+msgstr "Bezoekers"
+
+msgid "Search engines"
+msgstr "Zoekmachines"
+
+msgid "AI training"
+msgstr "AI-training"
+
+msgid "AI assistants"
+msgstr "AI-assistenten"
+
+msgid "Attack & scan tools"
+msgstr "Aanvals- en scantools"
+
+msgid "SEO & marketing"
+msgstr "SEO & marketing"
+
+msgid "Social previews"
+msgstr "Sociale voorvertoningen"
+
+msgid "Services & monitors"
+msgstr "Diensten & monitors"
+
+msgid "Browser imitation"
+msgstr "Browserimitatie"
+
+msgid "Headless browsers"
+msgstr "Headless browsers"
+
+msgid "HTTP libraries"
+msgstr "HTTP-bibliotheken"
+
+msgid "Empty user agent"
+msgstr "Lege user-agent"
+
+msgid "Other bots"
+msgstr "Overige bots"
+
+msgid "Bot & client requests"
+msgstr "Bot- en clientverzoeken"
+
+msgid "Blocked bots"
+msgstr "Geblokkeerde bots"
+
+msgid "Bot groups"
+msgstr "Botgroepen"
+
+msgid "Bots around this website"
+msgstr "Bots rondom deze website"
+
+msgid "Updates every 2 min"
+msgstr "Ververst elke 2 min"
+
+msgid "No cached screenshot"
+msgstr "Geen schermafdruk in cache"
+
+msgid "Waiting for grouped bot counts from the customer API."
+msgstr "Wachten op gegroepeerde botaantallen uit de klant-API."
+
+msgid "Click or hover any square on the circle to inspect that bot group."
+msgstr "Klik of beweeg over een vierkantje op de cirkel om die botgroep te bekijken."
+
+msgid "requests"
+msgstr "verzoeken"
+
+msgid "Waiting for bot group breakdown in the customer API"
+msgstr "Wachten op verdeling per botgroep in de klant-API"
+
+msgid "The circle diagram highlights password guessers (purple), AI search engines (orange) and visitors (light grey). Exact counts and additional bot groups appear automatically once extended in the customer API."
+msgstr "Het cirkeldiagram toont wachtwoordraders (paars), AI-zoekmachines (oranje) en bezoekers (lichtgrijs). Exacte aantallen en overige botgroepen verschijnen automatisch zodra de klant-API is uitgebreid."
+
+msgid "Server-wide"
+msgstr "Serverbreed"
+
+msgid "This website"
+msgstr "Deze website"
+
+msgid "Total blocked bots"
+msgstr "Totaal geblokkeerde bots"
+
+msgid "Group breakdown of blocked bots is awaiting API extension. Currently counting banned incidents for this website."
+msgstr "Uitsplitsing van geblokkeerde bots per groep wacht op API-uitbreiding. Momenteel worden geblokkeerde incidenten van deze website geteld."
+
+msgid "No blocked bot group breakdown is available yet in the customer API response. Server-wide or per-site totals by group will appear here automatically."
+msgstr "Er is nog geen uitsplitsing van geblokkeerde bots per groep in de klant-API-response. Serverbrede of website-totalen per groep verschijnen hier automatisch."
+
+msgid "Read-only overview. Bot blocking rules are managed centrally in RootPatrol."
+msgstr "Alleen-lezen overzicht. Blokkeerregels worden centraal in RootPatrol beheerd."
+
+msgid "Live · 2 min refresh"
+msgstr "Live · 2 min verversing"
+
+msgid "bots"
+msgstr "bots"
+
+msgid "Server location"
+msgstr "Serverlocatie"
+
+msgid "Waiting for bot origin data from the customer API."
+msgstr "Wachten op herkomstgegevens van bots uit de klant-API."
+
+msgid "countries"
+msgstr "landen"
+
+msgid "Live bots approaching this website"
+msgstr "Actuele bots die deze website benaderen"
+
+msgid "Bots and attack traffic currently approaching this website, with arcs to the server."
+msgstr "Bots en aanvalsverkeer die deze website op dit moment benaderen, met bogen naar de server."
+
+msgid "Waiting for live country data in the customer API."
+msgstr "Wachten op actuele landgegevens in de klant-API."
+
+msgid "Bots in the last 24 hours"
+msgstr "Bots in de afgelopen 24 uur"
+
+msgid "Bot origins approaching this website over the past 24 hours."
+msgstr "Herkomst van bots die deze website in de afgelopen 24 uur benaderden."
+
+msgid "Waiting for 24-hour country data in the customer API."
+msgstr "Wachten op 24-uurs landgegevens in de klant-API."
+
+msgid "Recent bot actions & legend"
+msgstr "Recente botacties & legenda"
+
+msgid "No recent bot actions recorded for this website."
+msgstr "Geen recente botacties geregistreerd voor deze website."
+
+msgid "Time"
+msgstr "Tijdstip"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid "Requests"
+msgstr "Verzoeken"
+
+msgid "Banned"
+msgstr "Geblokkeerd"
+
+msgid "Challenged"
+msgstr "Uitgedaagd"
+
+msgid "Logged"
+msgstr "Gelogd"
+
+msgid "Watched"
+msgstr "Gevolgd"
+
+msgid "Skipped"
+msgstr "Overgeslagen"
+
+msgid "Click or hover any robot head to inspect its group."
+msgstr "Klik of beweeg over een robotkopje om de groep te bekijken."
+
+msgid "Reaching website"
+msgstr "Bereikt website"
+
+msgid "On site"
+msgstr "Op de site"
+
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+msgid "Inner circle: bots reaching the website"
+msgstr "Binnenste cirkel: bots die de website bereiken"
+
+msgid "Outer circle: blocked bots"
+msgstr "Buitenste cirkel: geblokkeerde bots"
+
+msgid "The inner circle shows visitors and AI search engines reaching your website; the outer circle shows blocked bots such as password guessers. Exact counts appear automatically once extended in the customer API."
+msgstr "De binnenste cirkel toont bezoekers en AI-zoekmachines die je website bereiken; de buitenste cirkel toont geblokkeerde bots zoals wachtwoordraders. Exacte aantallen verschijnen automatisch zodra de klant-API is uitgebreid."

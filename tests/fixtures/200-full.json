@@ -1898,6 +1898,7 @@
         "checked_at": 1797436400,
         "expires_at": 1802624000,
         "hostname_matches": true,
+        "trusted": true,
         "valid_from": 1794848000,
         "issuer": "Let's Encrypt",
         "alternative_names": [

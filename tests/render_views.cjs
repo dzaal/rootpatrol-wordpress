@@ -1,4 +1,4 @@
-// Renders every schema-1 fixture through connect.js. Bot Protection must stay absent.
+// Renders every schema-1 fixture through connect.js. Bot Protect renders read-only without blocking controls.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -7,7 +7,7 @@ const assert = require('assert');
 
 const rootDir = path.join(__dirname, '..', 'rootpatrol-connect');
 const fixtureDir = path.join(__dirname, 'fixtures');
-const VIEWS = ['overview', 'uptime', 'malware', 'wordpress', 'reputation', 'database', 'administrators', 'settings', 'widget'];
+const VIEWS = ['overview', 'uptime', 'malware', 'wordpress', 'reputation', 'database', 'administrators', 'bots', 'settings', 'widget'];
 const BANNED = ['Bot Protection', 'Latest monitored requests', 'Unique addresses', 'Botbescherming'];
 
 function makeElement(tag) {
@@ -119,6 +119,7 @@ const document = {
 };
 const hook = {};
 const pending = [];
+const intervalDelays = [];
 const sandbox = {
   window: {
     RootPatrolConnect: {
@@ -139,17 +140,26 @@ const sandbox = {
   URLSearchParams,
   fetch: async () => ({ ok: false, json: async () => ({}) }),
   setTimeout, clearTimeout,
-  setInterval(fn, ms) { const id = setInterval(fn, ms); if (id && typeof id.unref === 'function') id.unref(); pending.push(id); return id; },
+  setInterval(fn, ms) { intervalDelays.push(ms); const id = setInterval(fn, ms); if (id && typeof id.unref === 'function') id.unref(); pending.push(id); return id; },
   clearInterval(id) { clearInterval(id); },
   Intl, Date, Math, Number, console, Map, Set, Promise, JSON, Object, Array, String, Error, TypeError, RegExp,
   encodeURIComponent, decodeURIComponent, isFinite, isNaN, parseInt, parseFloat,
 };
 vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(rootDir, 'assets', 'world-map.js'), 'utf8'), sandbox);
 vm.runInContext(fs.readFileSync(path.join(rootDir, 'assets', 'connect.js'), 'utf8'), sandbox);
 assert.strictEqual(typeof hook.render, 'function');
+assert.strictEqual(typeof hook.sslCertificateCard, 'function');
+for (const [count, status] of [[0, 'is-valid'], [1, 'is-valid'], [3, 'is-valid'], [10, 'is-expiring'], [51, 'is-valid']]) {
+  const names = Array.from({ length: count }, (_, i) => `host-${i + 1}.example.test`);
+  const card = hook.sslCertificateCard({ available: true, common_name: 'example.test', valid_from: 1794848000, expires_at: 1802624000, days_remaining: status === 'is-expiring' ? 10 : 60, hostname_matches: true, alternative_names: names });
+  assert.ok(card.classList.contains(status), `SSL certificate status for ${count} SANs`);
+  assert.strictEqual(card.querySelector('.rpc-certificate-name-list').children.length, count || 1, `SSL certificate SAN count for ${count} SANs`);
+}
 
 const php = fs.readFileSync(path.join(rootDir, 'rootpatrol-connect.php'), 'utf8');
-assert.ok(!php.includes("'bots'"), 'bots page must be gone');
+assert.ok(php.includes("'bots'=>'Bot Protect'"), 'Bot Protect page must be registered');
+assert.ok(php.includes('world-map.js'), 'Bot Protect must enqueue world-map.js');
 assert.ok(php.includes("'wordpress'=>'WordPress'"), 'WordPress page must be registered');
 assert.ok(php.includes("RootPatrol '.esc_html(self::VERSION)"), 'page heading must show the plugin version');
 assert.ok(php.includes("add_menu_page('RootPatrol','RootPatrol'"), 'admin menu must hide the plugin version');
@@ -180,6 +190,10 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
         assert.ok(root.querySelectorAll('.rpc-wp-detail').every(node => node.tagName === 'DETAILS'), file + ' wordpress findings are collapsible');
         assert.ok(text.includes('example-plugin') && text.includes('Disable file editing') && text.includes('wp-content/uploads') && text.includes('wp-admin/example.php'), file + ' wordpress findings');
       }
+      if (file === '200-empty.json' || file === '200-partial.json') {
+        assert.ok(!text.includes('Matches official release'), file + ' unavailable wordpress core must not show Matches official release');
+      }
+      assert.ok(root.querySelector('.rpc-wp-kpis'), file + ' wordpress KPI summary');
       assert.ok(!titles.includes('Malware Scanner') && !titles.includes('Database scan'), file + ' wordpress page is only WordPress');
       assert.ok(root.querySelector('.rpc-wp-logo') && root.querySelectorAll('.rpc-wp-review-item').length === 4, file + ' wordpress branding and review items');
       if (file === '200-full.json') assert.ok(root.querySelectorAll('.rpc-wp-detail').length >= 4, file + ' wordpress clickable detail sections');
@@ -191,6 +205,8 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
         assert.ok(titles.includes('WordPress core') && titles.includes('Startup & plugins') && titles.includes('File scan results'), file + ' malware sections');
         assert.ok(titles.includes('Malware File Scanner') && titles.includes('ClamAV') && titles.includes('Maldet') && titles.includes('Heuristic Malware Detection'), file);
         assert.ok(root.querySelector('.rpc-mal-board'), file + ' malware summary charts');
+        assert.ok(text.includes('Top triggered rules'), file + ' malware top triggered rules');
+        assert.ok(root.querySelector('.rpc-scan-controls'), file + ' malware search and sort controls');
         assert.ok(text.includes('dk-legacy [2]') && text.includes('dk-legacy/wp-x.php'), file);
         assert.ok(text.includes('The file list is not available for this scan.'), file + ' running scan');
         assert.ok(text.includes('1 file is not shown'), file);
@@ -222,10 +238,12 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
       assert.ok(!titles.includes('WordPress scan'), file + ' database page repeats WordPress');
     }
     if (view === 'administrators') {
-      assert.ok(titles.includes('Pwned administrators') && root.querySelector('.rpc-admin-overview'), file + ' administrator overview panels');
+      assert.ok(titles.includes('Pwned administrators') && root.querySelector('.rpc-admin-overview') && root.querySelector('.rpc-admin-kpis'), file + ' administrator overview panels');
       if (file === '200-full.json') assert.ok(text.includes('Password changed') && text.includes('Pwned'), file + ' administrator details');
     }
     if (view === 'overview') {
+      assert.ok(root.querySelector('.rpc-overview-pulse') && root.querySelectorAll('.rpc-pulse-card').length === 6, file + ' overview pulse cards');
+      assert.ok(root.querySelector('.rpc-overview-grid') && !root.querySelector('.rpc-other-security'), file + ' overview visible summary grid');
       assert.ok(titles.includes('Uptime Monitor'), file + ' overview uptime widget');
       assert.ok(!titles.includes('Response time'), file + ' overview must not render uptime detail');
       assert.ok(root.querySelector('.rpc-overview-tiles'), file + ' overview uptime tiles');
@@ -244,23 +262,102 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
       }
     }
     if (view === 'uptime') {
-      assert.ok(root.querySelectorAll('.rpc-range-button').length === 8, file + ' uptime range buttons');
+      assert.ok(root.querySelectorAll('.rpc-range-button').length === 9, file + ' uptime range buttons');
+      const ranges = root.querySelectorAll('.rpc-range-button').map(button => button.dataset.range);
+      assert.ok(ranges.includes('10800') && ranges.includes('86400') && ranges.includes('604800'), file + ' uptime has 3-hour, 24-hour and 7-day periods');
       assert.ok(root.textContent.includes('LIVE'), file + ' uptime live button');
       assert.ok(root.querySelector('.rpc-incidents'), file + ' uptime downtime report');
       assert.ok(root.querySelector('.rpc-incident-list') || root.textContent.includes('No recorded incidents'), file + ' downtime list');
       if (file === '200-full.json') {
         assert.ok(root.querySelector('.rpc-rt-average'), file + ' uptime average line');
         assert.ok(root.querySelector('.rpc-rt-average-annotation'), file + ' uptime average annotation');
-        assert.ok(root.querySelector('.rpc-certificate') && root.textContent.includes("Let's Encrypt") && root.textContent.includes('Alternative names'), file + ' uptime certificate card');
+        assert.ok(root.querySelector('.rpc-certificate') && root.textContent.includes("Let's Encrypt") && root.textContent.includes('Covered domain names (SANs)'), file + ' uptime certificate card');
         assert.ok(root.querySelector('.rpc-rt-vgrid'), file + ' uptime vertical grid');
         assert.ok(root.textContent.includes('Click and drag across the timeline to zoom in.'), file + ' uptime drag hint');
       }
       if (root.querySelector('.rpc-dayblocks')) assert.ok(root.querySelectorAll('.rpc-dayblock').length <= 30, file + ' uptime bar capped at 30 days');
     }
+    if (view === 'bots') {
+      assert.ok(titles.includes('Bots around this website') && titles.includes('Blocked bots'), file + ' bots page panels');
+      assert.ok(root.querySelector('.rpc-bots-orbit-svg') && root.querySelectorAll('.rpc-bot-head').length > 0, file + ' bots orbit robot heads');
+      assert.ok(root.querySelectorAll('.rpc-bots-ring-outline').length === 2 && root.querySelectorAll('.rpc-bots-ring-outline').every(n => n.attributes.fill === 'none'), file + ' two outlined circles must be visible');
+      assert.ok(!root.querySelector('.rpc-bots-ring') && !root.querySelector('.rpc-bots-radar-outer') && !root.querySelector('.rpc-bots-sector-arc') && !root.querySelector('.rpc-bots-shot-empty') && !root.querySelector('.rpc-bots-shot-halo') && !root.querySelector('.rpc-bots-shot-border'), file + ' filled center circle must be absent');
+      assert.ok(root.querySelectorAll('.rpc-wm-card').length === 2, file + ' bots live and 24h maps');
+      assert.ok(root.querySelector('.is-compact'), file + ' bots compact 24h map');
+      assert.ok(root.querySelectorAll('.rpc-wm-land').length > 100, file + ' RootPatrol world map polygons loaded');
+      assert.ok(!text.includes('Block IP') && !text.includes('Unblock'), file + ' bots page stays read-only');
+    }
     if (view === 'settings') assert.ok(titles.includes('Hosting connection'), file + ' settings');
     rendered++;
   }
 }
+// Synthetic full Bot Protect check (circle groups, server-wide blocked panel, live + 24h world maps with arcs, 2-min refresh)
+const fullFixture = JSON.parse(fs.readFileSync(path.join(fixtureDir, '200-full.json'), 'utf8')).body;
+const botsPayload = JSON.parse(JSON.stringify(fullFixture));
+botsPayload.security.bots = {
+  available: true,
+  checked_at: 1797439800,
+  requests: 940,
+  flagged: 48,
+  groups: [
+    { group: 'password_guessers', requests: 140, bots: 18 },
+    { group: 'ai_search', requests: 95, bots: 12 },
+    { group: 'visitors', requests: 705, bots: 310 },
+  ],
+  blocked: {
+    scope: 'server',
+    total: 84,
+    by_group: [
+      { group: 'password_guessers', count: 52 },
+      { group: 'tool', count: 21 },
+      { group: 'ai_search', count: 11 },
+    ],
+  },
+  geo: {
+    server: 'NL',
+    live: {
+      checked_at: 1797439800,
+      countries: [
+        { cc: 'US', requests: 85, bots: 14, groups: { ai_search: 60, password_guessers: 25 } },
+        { cc: 'RU', requests: 42, bots: 9, groups: { password_guessers: 42 } },
+      ],
+    },
+    last_24h: {
+      countries: [
+        { cc: 'US', requests: 420, bots: 54 },
+        { cc: 'DE', requests: 180, bots: 22 },
+      ],
+    },
+  },
+  recent_incidents: [{ at: 1797439500, action: 'banned', requests: 42 }],
+};
+const botsRoot = makeElement('div');
+botsRoot.dataset.rpcView = 'bots';
+botsRoot.parentElement = makeElement('div');
+hook.render(botsRoot, botsPayload);
+const heads = botsRoot.querySelectorAll('.rpc-bot-head');
+const headColors = new Set(heads.map(n => (n.querySelector('.rpc-bot-head-box') || n.querySelector('.rpc-bot-smiley-face')).attributes.fill));
+assert.ok(headColors.has('#7c3aed') && headColors.has('#ea580c') && headColors.has('#cbd5e1'), 'bot heads use purple, orange and light grey');
+assert.ok(heads.every(n => { const box = n.querySelector('.rpc-bot-head-box'),smiley=n.querySelector('.rpc-bot-smiley-face'); return (box ? box.attributes.stroke === 'none' && Number(box.attributes.width) <= 16 && Number(box.attributes.height) <= 16 && n.querySelectorAll('circle').length === 2 : smiley && Number(smiley.attributes.r) <= 6 && !!n.querySelector('.rpc-bot-smiley-mouth') && n.querySelectorAll('circle').length === 3) && !!n.querySelector('.rpc-bot-wiggle'); }), 'bot heads are compact, with visitor smileys and wiggle wrappers');
+assert.ok(heads.some(n => n.attributes['data-ring'] === 'inner') && heads.some(n => n.attributes['data-ring'] === 'outer'), 'bots are split across inner and outer invisible circles');
+assert.ok(heads.every(n => n.classList.contains('is-incoming')), 'initial bot heads fly in from outside');
+const delays = heads.map(n => Number((n.attributes.style || '').match(/animation-delay:(\d+)ms/)[1]));
+assert.ok(delays[1] > delays[0] && Math.max(...delays) + 340 < 1000, 'all bots arrive sequentially in under 1 second');
+// Verify large groups sit side-by-side and slightly overlap along the circle
+const visitorBoxes = heads.filter(n => (n.querySelector('.rpc-bot-head-box') || n.querySelector('.rpc-bot-smiley-face')).attributes.fill === '#cbd5e1').map(n => Number((n.querySelector('.rpc-bot-head-box') || n.querySelector('.rpc-bot-smiley-face')).attributes.x || (n.querySelector('.rpc-bot-head-box') || n.querySelector('.rpc-bot-smiley-face')).attributes.cx));
+assert.ok(visitorBoxes.length >= 16, 'large visitor group renders many adjacent heads');
+const firstDist = Math.abs(visitorBoxes[1] - visitorBoxes[0]);
+assert.ok(firstDist < 12, 'crowded bots of the same type slightly overlap along the circle');
+const updatedBots = JSON.parse(JSON.stringify(botsPayload));
+updatedBots.security.bots.blocked.by_group[0].count = 180;
+hook.render(botsRoot, updatedBots);
+const afterHeads = botsRoot.querySelectorAll('.rpc-bot-head');
+assert.ok(afterHeads.some(n => !n.classList.contains('is-incoming')) && afterHeads.some(n => n.classList.contains('is-incoming')), '2-min refresh flies in only newly added bot heads');
+assert.ok(botsRoot.querySelector('.rpc-bots-blocked-card').textContent.includes('Server-wide') && botsRoot.querySelector('.rpc-bots-blocked-card').textContent.includes('84'), 'blocked panel shows server-wide total');
+assert.ok(botsRoot.querySelectorAll('.rpc-wm-arc-flow').length === 4, 'both live and 24h maps draw arcs to the server');
+assert.ok(botsRoot.querySelectorAll('.rpc-wm-srv-dot').length === 2, 'both maps render the server marker');
+assert.ok(intervalDelays.includes(120000), 'Bot Protect registers 2-minute auto-refresh');
+
 for (const id of pending) clearInterval(id);
 assert.ok(rendered > 0, 'no schema-1 fixtures rendered');
-console.log('connect views: ' + rendered + ' renders, Bot Protection absent');
+console.log('connect views: ' + rendered + ' renders + Bot Protect verified');

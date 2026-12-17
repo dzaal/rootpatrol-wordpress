@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RootPatrol Connect
  * Description: View your hosting provider's existing RootPatrol security and uptime results.
- * Version: 0.7.45
+ * Version: 0.7.54
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Microscience
@@ -12,10 +12,10 @@
 if (!defined('ABSPATH')) exit;
 final class RootPatrol_Connect
 {
-    const VERSION='0.7.45';
+    const VERSION='0.7.54';
     const OPTION='rootpatrol_connect_connection';
     const CAPABILITY='manage_options';
-    private static $pages=['overview'=>'Overview','uptime'=>'Uptime Monitor','malware'=>'Malware Scanner','wordpress'=>'WordPress','reputation'=>'Website Reputation','database'=>'Database scan','administrators'=>'Administrator Security','settings'=>'Settings'];
+    private static $pages=['overview'=>'Overview','uptime'=>'Uptime Monitor','malware'=>'Malware Scanner','wordpress'=>'WordPress','reputation'=>'Website Reputation','database'=>'Database scan','administrators'=>'Administrator Security','bots'=>'Bot Protect','settings'=>'Settings'];
     public static function boot()
     {
         add_action('init',static function(){load_plugin_textdomain('rootpatrol-connect',false,dirname(plugin_basename(__FILE__)).'/languages');});
@@ -44,8 +44,14 @@ final class RootPatrol_Connect
     {
         if(!current_user_can(self::CAPABILITY)||($hook!=='index.php'&&strpos($hook,'rootpatrol-connect')===false))return;
         wp_enqueue_style('rootpatrol-connect',plugins_url('assets/connect.css',__FILE__),[],self::VERSION.'-'.(int)@filemtime(__DIR__.'/assets/connect.css'));
-        wp_enqueue_script('rootpatrol-connect',plugins_url('assets/connect.js',__FILE__),[],self::VERSION.'-'.(int)@filemtime(__DIR__.'/assets/connect.js'),true);
-        wp_localize_script('rootpatrol-connect','RootPatrolConnect',['strings'=>self::strings(),'locale'=>str_replace('_','-',get_user_locale()),'uptimeUrl'=>admin_url('admin.php?page=rootpatrol-connect-uptime'),'malwareUrl'=>admin_url('admin.php?page=rootpatrol-connect-malware'),'ajax'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('rootpatrol_connect_read'),'labels'=>['loading'=>__('Loading website status…','rootpatrol-connect'),'unavailable'=>__('Website data is unavailable. Contact your hosting provider.','rootpatrol-connect')]]);
+        $deps=[];
+        if(strpos($hook,'rootpatrol-connect-bots')!==false){
+            wp_enqueue_script('rootpatrol-connect-world-map',plugins_url('assets/world-map.js',__FILE__),[],self::VERSION.'-'.(int)@filemtime(__DIR__.'/assets/world-map.js'),true);
+            $deps[]='rootpatrol-connect-world-map';
+        }
+        wp_enqueue_script('rootpatrol-connect',plugins_url('assets/connect.js',__FILE__),$deps,self::VERSION.'-'.(int)@filemtime(__DIR__.'/assets/connect.js'),true);
+        $urls=[];foreach(self::$pages as $key=>$label)$urls[$key]=admin_url('admin.php?page='.($key==='overview'?'rootpatrol-connect':'rootpatrol-connect-'.$key));
+        wp_localize_script('rootpatrol-connect','RootPatrolConnect',['strings'=>self::strings(),'locale'=>str_replace('_','-',get_user_locale()),'uptimeUrl'=>$urls['uptime'],'malwareUrl'=>$urls['malware'],'urls'=>$urls,'ajax'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('rootpatrol_connect_read'),'labels'=>['loading'=>__('Loading website status…','rootpatrol-connect'),'unavailable'=>__('Website data is unavailable. Contact your hosting provider.','rootpatrol-connect')]]);
     }
     public static function page()
     {
@@ -54,7 +60,8 @@ final class RootPatrol_Connect
         $key=$slug==='rootpatrol-connect'?'overview':str_replace('rootpatrol-connect-','',$slug);
         if(!isset(self::$pages[$key]))wp_die(esc_html__('Page unavailable','rootpatrol-connect'));
         echo '<div class="wrap rpc-page"><h1>RootPatrol '.esc_html(self::VERSION).' · '.esc_html(__(self::$pages[$key],'rootpatrol-connect')).'</h1>';
-        $description=$key==='uptime'?'Availability, response times and incidents from your existing website monitoring.':($key==='overview'?'Security, uptime and reputation summaries from your hosting provider.':'Security and uptime measurements from your hosting provider.');
+        $descriptions=['overview'=>'Security, uptime and reputation at a glance from your hosting provider.','uptime'=>'Availability, response times and incidents from your existing website monitoring.','malware'=>'Malware scan results, severity breakdown and findings per scanner from your hosting provider.','wordpress'=>'WordPress core integrity, plugin checksums, security measures and startup checks.','reputation'=>'Vendor blocklist checks, review instructions and reputation history.','database'=>'Database health, storage composition and cleanup estimates from RootPatrol.','administrators'=>'Administrator account changes and breach monitoring from RootPatrol.','bots'=>'Live bot activity, client breakdown, blocked bot summary and origin maps from RootPatrol.','settings'=>'Read-only connection details for RootPatrol monitoring.'];
+        $description=$descriptions[$key]??'Security and uptime measurements from your hosting provider.';
         echo '<p>'.esc_html(__($description,'rootpatrol-connect')).'</p>';
         echo '<div class="rpc-root" data-rpc-view="'.esc_attr($key).'"><p role="status">'.esc_html__('Loading website status…','rootpatrol-connect').'</p></div></div>';
     }

@@ -1,5 +1,42 @@
 # Changes
 
+## 0.7.54 — 2026-12-17
+- Rendered normal visitors as tiny smiling faces instead of square bot heads.
+
+## 0.7.53 — 2026-12-17
+- Added a 7-day / last-week response-time period while retaining direct 3-hour and 24-hour period controls.
+
+## 0.7.52 — 2026-12-17
+- Refined Bot Protect orbit behavior: gray outline rings, closer delayed group labels, deterministic natural spacing, fast sequential arrivals, recurring blocked-bot bounce animations and hover detail balloons.
+
+## 0.7.51 — 2026-12-17
+- Added the read-only Bot Protect page with an invisible two-circle cluster layout around the website screenshot: inner circle for bots reaching the site (such as orange AI search engines and light-grey visitors) and outer circle for blocked bots (such as purple password guessers), rendered as unoutlined square robot heads with eyes and incoming fly-in animation for new bots.
+- Added the side panel summarizing total blocked bots and per-group counts (supporting server-wide or per-site totals without any blocking controls).
+- Added the RootPatrol world map asset and two SVG world maps with arcs pointing to the server: a large live map and a compact 24-hour map.
+- Enabled automatic 2-minute API refresh on the Bot Protect page.
+
+## 0.7.50 — 2026-12-17
+- Moved the uptime average annotation arrow left so it drops directly beneath the label with a solid vertical line.
+
+## 0.7.49 — 2026-12-17
+- Shows “Certificaat oké” while a valid SSL card is minimized.
+- Moves the average-line annotation to the right side, enlarges its arrow, and adds drag-to-zoom selection to the uptime response timeline.
+- Keeps the certificate floating above the graph without changing the pointer to a drag cursor.
+
+## 0.7.48 — 2026-12-17
+- Changed the uptime certificate card title to SSL Certificaat and added OS-aware Mac, Windows and generic window chrome.
+- Strengthened the official certificate seal with a scalloped medallion, embossed rings, shield, checkmark and ribbons.
+
+## 0.7.47 — 2026-12-17
+- Redesigned the uptime SSL certificate widget as a parchment-style certificate with a custom seal, certificate status states, primary domain, issuer, dates and scrollable SAN list.
+- Added API projection for the certificate Common Name, issuer, SANs, SAN completeness and trust result.
+
+## 0.7.46 — 2026-12-17
+- Upgraded Overview with an interactive 6-card at-a-glance status pulse, visible summary cards for Reputation, SSL & incidents, Database Health, WordPress integrity, and Administrator Security, and direct links to all subpages.
+- Upgraded Malware Scanner to lead with the executive summary, Top triggered rules chart, per-scanner stat cards, search/sort controls, severity and status filter chips, and styled severity/status badges.
+- Fixed WordPress core integrity showing a false "Matches official release" badge when `available` is false, added KPI summary tiles, concise badges, and truthful API-coverage guidance.
+- Fixed Administrator Security search filtering, added KPI summary tiles, and replaced empty table headers with truthful API-coverage guidance when event details are not yet in the API response.
+
 ## 0.7.45 — 2026-12-17
 - Made WordPress review rows clickable with linked expandable detail sections and explicit status states.
 - Added the official WordPress mark and RootPatrol-style subsection icons.

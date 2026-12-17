@@ -1152,7 +1152,7 @@ function createBotAnimationEngine(root){
                 if(s.elapsed>=s.arrivalSeconds){
                     const occupied=[...states.values()].some(other=>other!==s&&other.phase==='WALKING'&&Math.abs(other.angle-s.angle)*g.innerR<(other.width+s.width)/2+10);
                     if(occupied){s.radius=g.innerR+12;s.elapsed=s.arrivalSeconds-.05;continue;}
-                    s.radius=g.innerR;s.phase='WALKING';s.elapsed=0;s.pauseUntil=now+(350+Math.abs(botJitter(id+'pause'))*1200);
+                    s.radius=g.innerR;s.phase='WALKING';s.elapsed=0;s.pauseUntil=0;
                 }
             }else if(s.phase==='TURNING'){
                 if(now>=s.turnUntil)s.phase='WALKING';
@@ -1395,7 +1395,7 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
     for(const h of pendingHeads){
         const fly=h.isNew&&!h.isBlocked&&h.ringName!=='inner'?{dx:h.cos*h.flyDist,dy:h.sin*h.flyDist,delay:(inIdx++)*staggerStep}:null;
         const wigDelay=1050+((h.q*370+h.idx*610)%3400);
-        h.size=h.ringName==='inner'?Math.max(4,Math.min(22,12*densityScale)):12;
+        h.size=h.ringName==='inner'?Math.max(8,Math.min(22,18*densityScale)):18;
         h.node=drawBotHead(svg,h.sx,h.sy,h.g.color,h.g.eye,h.ringName,h.g.standby,fly,wigDelay,h.detail,()=>{readout.textContent=h.detail;},showBalloon,false,h.botKey,h.motion,h.size);
     }
     const engine=root._rpcBotAnimation||(root._rpcBotAnimation=createBotAnimationEngine(root));

@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.63 — 2026-12-17
+- Made traffic characters visibly larger in normal and crowded states (8–22 px), and removed the initial post-arrival pause so walking begins immediately when a character reaches the inner circle.
+
 ## 0.7.62 — 2026-12-17
 - Fixed the world map asset permissions so WordPress can serve `world-map.js` without a 403 response.
 

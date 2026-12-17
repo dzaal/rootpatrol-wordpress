@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.66 — 2026-12-17
+- Added a continuous hostile-group loop: displayed confirmed blocked bots repeatedly approach the outer shield, touch the perimeter and rebound outward while retaining deduplicated event-specific impact animations.
+
 ## 0.7.65 — 2026-12-17
 - Guaranteed that arriving legitimate characters select a best available position and enter the inner circle instead of remaining outside when a group is crowded.
 

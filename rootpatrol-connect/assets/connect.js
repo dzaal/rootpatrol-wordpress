@@ -1166,6 +1166,13 @@ function createBotAnimationEngine(root){
                 }
             }else if(s.phase==='TURNING'){
                 if(now>=s.turnUntil)s.phase='WALKING';
+            }else if(s.phase==='HOSTILE_LOOP'){
+                s.elapsed+=dt;
+                const cycle=2.45,t=s.elapsed%cycle,hit=g.outerR+7;
+                if(t<.78)s.radius=s.spawnRadius-(s.spawnRadius-hit)*(t/.78);
+                else if(t<.94)s.radius=hit;
+                else s.radius=hit+(s.spawnRadius-hit)*Math.min(1,(t-.94)/1.51);
+                s.opacity=t>1.92?Math.max(0,1-(t-1.92)/.53):1;
             }else if(s.phase==='WALKING'){
                 if(s.pauseUntil&&now<s.pauseUntil)continue;
                 const edge=Math.min(s.angle-s.minAngle,s.maxAngle-s.angle);
@@ -1197,6 +1204,7 @@ function createBotAnimationEngine(root){
             const b=bindings.get(id);if(!b)continue;
             const p=orbitPoint(geometry.cx,geometry.cy,s.radius,s.angle);
             b.node.setAttribute('transform','translate('+fx(p.x-b.baseX)+' '+fx(p.y-b.baseY)+')');
+            b.node.style.opacity=s.opacity===undefined?1:String(s.opacity);
             b.node.dataset.animationState=s.phase;
             const wig=b.node.querySelector('.rpc-bot-wiggle');
             if(wig){const bob=Math.sin((nowTime()/220)+(s.phase==='WALKING'?s.angle:0))*0.9,scale=Math.max(4,Math.min(22,s.size||12))/12;wig.setAttribute('transform','translate(0 '+fx(bob)+') translate('+fx(b.baseX)+' '+fx(b.baseY)+') scale('+fx(scale)+') translate('+fx(-b.baseX)+' '+fx(-b.baseY)+')');}
@@ -1214,9 +1222,9 @@ function syncBotAnimation(root,svg,pendingHeads,cx,cy,innerR,outerR){
         if(!s){
             const angle=Math.atan2(h.sy-cy,h.sx-cx),width=h.ringName==='inner'?14:16;
             s={id,category:h.botKey,angle,initialAngle:angle,minAngle:angle-Math.PI*.6,maxAngle:angle+Math.PI*.6,
-                radius:h.ringName==='inner'?outerR+42:outerR+7,spawnRadius:h.ringName==='inner'?outerR+42:outerR+7,
+                radius:outerR+42,spawnRadius:outerR+42,
                 innerR,outerR,direction:botJitter(id)>0?1:-1,speed:(.055+Math.abs(botJitter(id+'speed'))*.07),
-                velocity:0,width:Math.max(4,Math.min(22,h.size||12)),height:Math.max(4,Math.min(22,h.size||12)),size:h.size||12,rotation:0,opacity:1,phase:h.ringName==='inner'&&!h.g.standby?'APPROACHING':'STATIC',
+                velocity:0,width:Math.max(4,Math.min(22,h.size||12)),height:Math.max(4,Math.min(22,h.size||12)),size:h.size||12,rotation:0,opacity:1,phase:h.ringName==='inner'&&!h.g.standby?'APPROACHING':h.ringName==='outer'&&!h.g.standby?'HOSTILE_LOOP':'STATIC',
                 elapsed:0,arrivalSeconds:.7+Math.abs(botJitter(id+'arrival'))*.5,pauseUntil:0,turnUntil:0,lastTurn:0};
             engine.states.set(id,s);
         }else{s.size=h.size||s.size||12;s.width=s.height=s.size;}

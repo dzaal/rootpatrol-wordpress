@@ -6,6 +6,7 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefine
 function stamp(t){if(!t)return tr('No measurement available');try{return new Date(t*1000).toLocaleString(cfg.locale||undefined,{timeZone:timezone});}catch(e){return new Date(t*1000).toLocaleString();}}
 function when(t){if(!t)return tr('No measurement available');try{return new Date(t*1000).toLocaleString(cfg.locale||undefined,{timeZone:timezone,weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return stamp(t);}}
 function clock(t){try{return new Date(t*1000).toLocaleTimeString(cfg.locale||undefined,{timeZone:timezone,hour:'2-digit',minute:'2-digit'});}catch(e){return stamp(t);}}
+function downtimeStamp(t){if(!t)return tr('No measurement available');try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:timezone,weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).formatToParts(new Date(t*1000)),get=k=>(parts.find(p=>p.type===k)||{}).value||'';return [get('weekday'),get('day'),get('month'),get('year')].join(' ').toUpperCase()+' '+[get('hour'),get('minute'),get('second')].join(':')+' '+get('timeZoneName').toUpperCase();}catch(e){return stamp(t);}}
 function downCheck(p){return !!(p&&(p.status==='server'||p.status==='down'));}
 const RT_MAX=7000,YEAR=365*86400;let svgSeq=0;
 const NS='http://www.w3.org/2000/svg';
@@ -207,22 +208,25 @@ function niceTop(maxMs){const need=Math.max(5000,(Number(maxMs)||0)*1.1)/1000;fo
 function gridStep(top){for(const st of [0.5,1,1.5,2,2.5,3,4,5,10,15,20,25,30,50,100,150,200,250,300,500,1000]){const n=top/st;if(Math.abs(n-Math.round(n))<1e-9&&n>=4&&n<=6)return st;}return top/5;}
 // Failed checks and timeouts are not response times: they go on the availability strip, not on the line or into the scale
 function answered(p){return Number.isFinite(p.at)&&Number.isFinite(p.response_ms)&&!downCheck(p);}
-function pct3(v){return v===null||v===undefined?'–':Number(v).toLocaleString(cfg.locale||undefined,{minimumFractionDigits:3,maximumFractionDigits:3})+'%';}
+function pct3(v){if(v===null||v===undefined)return'–';const n=Number(v);if(!Number.isFinite(n))return'–';const rounded=Math.round((n+Number.EPSILON)*100)/100;return rounded.toLocaleString(cfg.locale||undefined,{maximumFractionDigits:2})+'%';}
 function darkBackground(node){for(let n=node;n&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n).backgroundColor,m=c&&c.match(/[\d.]+/g);if(!m||m.length<3||(m.length>3&&Number(m[3])===0))continue;const [r,g,b]=m.map(Number);return (0.2126*r+0.7152*g+0.0722*b)/255<0.45;}return false;}
 function responseGraph(box,points,opts){
     const all=(points||[]).filter(p=>Number.isFinite(p.at)&&p.at>=opts.from&&p.at<=opts.to).sort((a,b)=>a.at-b.at),ok=all.filter(answered);
     if(!all.length&&!(opts.incidents||[]).length){box.append(el('p',tr('No response-time measurements are available for this period.')));return;}
-    const width=Math.max(320,Math.round(box.clientWidth||680)),narrow=width<560,plotH=narrow?180:240;
+    const width=Math.max(opts.compact?220:320,Math.round(box.clientWidth||680)),narrow=width<560,plotH=opts.compact?72:narrow?180:240;
     const left=narrow?40:52,right=width-14,top=12,bottom=top+plotH,stripY=bottom+18,height=stripY+34;
     const from=opts.from,to=Math.max(from+1,opts.to),span=to-from,x=t=>left+(right-left)*(Math.min(to,Math.max(from,t))-from)/span;
-    const topS=niceTop(ok.length?Math.max(...ok.map(p=>p.response_ms)):0),topMs=topS*1000,step=gridStep(topS);
+    const topS=7,topMs=topS*1000,step=1;
     const y=v=>bottom-plotH*Math.min(Math.max(v,0),topMs)/topMs;
     const svg=mk('svg',{viewBox:'0 0 '+width+' '+height,role:'img',class:'rpc-rt','aria-label':tr('Response time')});
     svg.append(mk('title',{},tr('Response time in seconds. Gaps mean no measurement.')),mk('rect',{x:left,y:top,width:right-left,height:plotH,class:'rpc-rt-bg'}));
     for(let v=0;v<=topS+1e-9;v+=step){const yy=y(v*1000);svg.append(mk('line',{x1:left,x2:right,y1:yy,y2:yy,class:'rpc-rt-grid'}),mk('text',{x:left-8,y:yy+4,'text-anchor':'end',class:'rpc-rt-axis'},number(Math.round(v*10)/10)+' s'));}
-    for(let k=0;k<=4;k++){const t=from+span*k/4;let label='';try{label=new Date(t*1000).toLocaleTimeString(cfg.locale||undefined,{timeZone:timezone,hour:'2-digit',minute:'2-digit'});}catch(e){}svg.append(mk('text',{x:x(t),y:height-4,'text-anchor':k===0?'start':k===4?'end':'middle',class:'rpc-rt-axis'},label));}
+    const gridStepSeconds=span<=48*3600?3600:86400,firstGrid=Math.ceil(from/gridStepSeconds)*gridStepSeconds;
+    for(let t=firstGrid;t<to;t+=gridStepSeconds){svg.append(mk('line',{x1:x(t),x2:x(t),y1:top,y2:stripY+8,class:'rpc-rt-vgrid'}));}
+    for(let k=0;k<=4;k++){const t=from+span*k/4;let label='';try{label=new Date(t*1000).toLocaleString(cfg.locale||undefined,{timeZone:timezone,...(span<=48*3600?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'})});}catch(e){}svg.append(mk('text',{x:x(t),y:height-4,'text-anchor':k===0?'start':k===4?'end':'middle',class:'rpc-rt-axis'},label));}
+    const average=ok.length?ok.reduce((sum,p)=>sum+p.response_ms,0)/ok.length:null;
     // The downtime of each incident: a subtle band behind the line
-    for(const i of opts.incidents||[]){const a=Math.max(from,i.start),b=Math.min(to,i.end||opts.now||to);if(b>a)svg.append(mk('rect',{x:x(a),y:top,width:Math.max(2,x(b)-x(a)),height:plotH,class:'rpc-rt-downband'}));}
+    for(const i of opts.incidents||[]){const a=Math.max(from,i.start),b=Math.min(to,i.end||opts.now||to);if(b>a){const band=mk('rect',{x:x(a),y:top,width:Math.max(2,x(b)-x(a)),height:plotH,class:'rpc-rt-downband'});band.append(mk('title',{},tr('Downtime')+' · '+duration((i.end||opts.now||to)-i.start)));svg.append(band);}}
     // More checks than the width can show: average per interval, and keep each interval's highest check at its real time
     const plotW=right-left,maxPts=Math.max(20,Math.floor(plotW/2)),peaks=new Set(),maxima=new Set();let series=ok.map(p=>({at:p.at,v:p.response_ms})),gap=opts.gap;
     if(ok.length>maxPts){const bucket=span/maxPts,groups=new Map();gap=Math.max(gap,bucket*2.5);
@@ -240,6 +244,10 @@ function responseGraph(box,points,opts){
     const tip=el('output',null,'rpc-chart-tip');tip.hidden=true;
     const describe=p=>stamp(p.at)+' · '+(answered(p)?number(p.response_ms)+' ms'+(maxima.has(p)?' · '+tr('highest successful check in this interval'):''):(p.http_status?'HTTP '+p.http_status+' · ':'')+status(p.status));
     for(const p of peaks){const d=mk('circle',{cx:x(p.at),cy:y(p.response_ms),r:3.2,class:'rpc-rt-peak'});d.append(mk('title',{},describe(p)));svg.append(d);}
+    if(average!==null){
+        const ay=y(average),labelX=left+10,labelY=top+20,arrowX=Math.min(right-24,labelX+142),arrowY=Math.max(top+8,Math.min(bottom-8,ay-3)),annotation=mk('g',{class:'rpc-rt-average-annotation'});
+        annotation.append(mk('line',{x1:left,x2:right,y1:ay,y2:ay,class:'rpc-rt-average'}),mk('rect',{x:labelX-5,y:labelY-14,width:136,height:20,rx:4,class:'rpc-rt-average-label-bg'}),mk('text',{x:labelX,y:labelY,'text-anchor':'start',class:'rpc-rt-average-label'},tr('Average')+': '+number(Math.round(average))+' ms'),mk('polyline',{points:fx(labelX+128)+','+fx(labelY-4)+' '+fx(arrowX)+','+fx(labelY-4)+' '+fx(arrowX)+','+fx(arrowY),class:'rpc-rt-average-arrow'}),mk('polygon',{points:fx(arrowX-3)+','+fx(arrowY-5)+' '+fx(arrowX+3)+','+fx(arrowY-5)+' '+fx(arrowX)+','+fx(arrowY+1),class:'rpc-rt-average-arrowhead'}));svg.append(annotation);
+    }
     // Availability strip on the same time axis: a thin teal line while checks succeed, a dark diamond per failed check, incidents as intervals
     svg.append(mk('line',{x1:left,x2:right,y1:stripY,y2:stripY,class:'rpc-av-base'}));
     let run=null;const runs=[];for(const p of all){if(!downCheck(p)){if(run&&p.at-run.b<=opts.gap)run.b=p.at;else{if(run)runs.push(run);run={a:p.at,b:p.at};}}else{if(run)runs.push(run);run=null;}}if(run)runs.push(run);
@@ -250,12 +258,12 @@ function responseGraph(box,points,opts){
         const open=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();ev.stopPropagation();openReport(i,band,opts.now||to,opts.base||{points:all,from,to},opts.root);};
         band.addEventListener('click',open);band.addEventListener('keydown',open);svg.append(band);}
     for(const p of all.filter(downCheck)){const cx=x(p.at),d=mk('path',{d:'M'+fx(cx)+','+(stripY-5)+'l5,5l-5,5l-5,-5z',class:'rpc-av-fail',tabindex:'0','aria-label':describe(p)});
-        d.append(mk('title',{},describe(p)));d.addEventListener('focus',()=>{tip.textContent=describe(p);tip.hidden=false;});d.addEventListener('blur',()=>{tip.hidden=true;});svg.append(d);}
+        const outage=mk('line',{x1:cx,x2:cx,y1:top,y2:stripY,class:'rpc-rt-outage-vertical'});outage.append(mk('title',{},describe(p)));d.append(mk('title',{},describe(p)));d.addEventListener('focus',()=>{tip.textContent=describe(p);tip.hidden=false;});d.addEventListener('blur',()=>{tip.hidden=true;});svg.append(outage,d);}
     const hover=mk('circle',{r:4,class:'rpc-rt-hover',visibility:'hidden'});svg.append(hover);
     svg.addEventListener('pointermove',ev=>{if(!all.length)return;const r=svg.getBoundingClientRect(),at=from+((ev.clientX-r.left)/r.width*width-left)/(right-left)*span;
         const p=all.reduce((a,b)=>Math.abs(a.at-at)<=Math.abs(b.at-at)?a:b);hover.setAttribute('cx',x(p.at));hover.setAttribute('cy',answered(p)?y(p.response_ms):stripY);hover.setAttribute('visibility','visible');tip.textContent=describe(p);tip.hidden=false;});
     svg.addEventListener('pointerleave',()=>{hover.setAttribute('visibility','hidden');tip.hidden=true;});
-    box.append(svg,tip);
+    box.append(svg,tip,el('p',tr('Click and drag across the timeline to zoom in.'),'rpc-zoom-hint'));
 }
 function graph(box,points,opts){
     const all=(points||[]).map(p=>opts.valueKey?{...p,response_ms:p[opts.valueKey]}:p).filter(p=>Number.isFinite(p.at));
@@ -270,7 +278,11 @@ function graph(box,points,opts){
     for(let i=0;i<=steps;i++){const v=max*i/steps,yy=y(v);svg.append(mk('line',{x1:left,x2:right,y1:yy,y2:yy,class:'rpc-gridline'}),mk('text',{x:left-10,y:yy+4,'text-anchor':'end',class:'rpc-axis'},number(resp?Math.round(v):Math.round(v*10)/10)));}
     svg.append(mk('text',{x:left,y:12,class:'rpc-axis'},opts.unit||'ms'));
     for(let i=0;i<=4;i++){const t=from+(to-from)*i/4;let label;try{label=new Date(t*1000).toLocaleString(cfg.locale||undefined,{timeZone:timezone,...(opts.daily?{day:'numeric',month:'short'}:{hour:'2-digit',minute:'2-digit'})});}catch(e){label='';}svg.append(mk('text',{x:x(t),y:height-14,'text-anchor':i===0?'start':i===4?'end':'middle',class:'rpc-axis'},label));}
-    for(const i of opts.incidents||[]){const a=Math.max(from,i.start),b=Math.min(to,i.end||to);if(b>a){const band=mk('rect',{x:x(a),y:top,width:Math.max(2,x(b)-x(a)),height:bottom-top,class:'rpc-outage-band'});band.append(mk('title',{},tr('Incident report')+': '+reason(i)));band.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();openReport(i,null,opts.now||to,opts.base||{points:all,from,to},opts.root);});svg.append(band);}}
+    for(const i of opts.incidents||[]){const a=Math.max(from,i.start),b=Math.min(to,i.end||to);if(b>a){const band=mk('rect',{x:x(a),y:top,width:Math.max(2,x(b)-x(a)),height:bottom-top,class:'rpc-outage-band'});band.append(mk('title',{},tr('Incident report')+': '+reason(i)));band.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();openReport(i,null,opts.now||to,opts.base||{points:all,from,to},opts.root);});svg.append(band);
+        const startLine=mk('line',{x1:x(a),x2:x(a),y1:top,y2:bottom,class:'rpc-outage-edge'}),stopLine=mk('line',{x1:x(b),x2:x(b),y1:top,y2:bottom,class:'rpc-outage-edge'});
+        startLine.append(mk('title',{},tr('Downtime started')+': '+downtimeStamp(i.start)));stopLine.append(mk('title',{},tr('Downtime stopped')+': '+downtimeStamp(i.end||opts.now||to)));
+        svg.append(startLine,stopLine);
+        const labelY=top+12,label=mk('a',{href:'#rpc-downtime-report',class:'rpc-outage-link'});label.append(mk('text',{x:(x(a)+x(b))/2,y:labelY+30,'text-anchor':'middle',class:'rpc-outage-label'},tr('Downtime')+' · '+duration((i.end||opts.now||to)-i.start)));label.append(mk('title',{},tr('Open downtime report')));svg.append(label,mk('text',{x:x(a)+4,y:labelY,'text-anchor':'start',class:'rpc-outage-label'},clock(i.start)),mk('text',{x:x(b)-4,y:labelY+14,'text-anchor':'end',class:'rpc-outage-label'},i.end?clock(i.end):tr('Ongoing')),mk('text',{x:(x(a)+x(b))/2,y:bottom-8,'text-anchor':'middle',class:'rpc-outage-duration'},duration((i.end||opts.now||to)-i.start)));}}
     let segments=[],segment=[],previous=null;
     for(const p of all){if(p.response_ms===null||!Number.isFinite(p.response_ms)){if(segment.length)segments.push(segment);segment=[];previous=null;continue;}
         if(previous&&p.at-previous.at>opts.gap){if(segment.length)segments.push(segment);segment=[];}segment.push(p);previous=p;}
@@ -284,19 +296,51 @@ function graph(box,points,opts){
     if(resp){let lastLabel=-1e9;for(const p of all.filter(downCheck)){const cx=x(p.at),cy=Number.isFinite(p.response_ms)?y(p.response_ms):bottom,dot=mk('circle',{cx,cy,r:4,class:'rpc-down-dot',tabindex:'0','aria-label':describe(p)});dot.append(mk('title',{},describe(p)));dot.addEventListener('focus',()=>{tip.textContent=describe(p);tip.hidden=false;});dot.addEventListener('blur',()=>{tip.hidden=true;});svg.append(dot);if(cx-lastLabel>=28){svg.append(mk('text',{x:cx,y:Math.max(top+10,cy-8),'text-anchor':'middle',class:'rpc-down-code'},code(p)));lastLabel=cx;}}}
     else for(const p of valid.filter(p=>p.response_ms>0)){const dot=mk('circle',{cx:x(p.at),cy:y(p.response_ms),r:3,class:'rpc-chart-dot',style:'fill:#c23946',tabindex:'0','aria-label':describe(p)});dot.append(mk('title',{},describe(p)));svg.append(dot);}
     const hover=mk('circle',{r:4.5,class:'rpc-hover-dot',visibility:'hidden'});svg.append(hover);
-    svg.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),at=from+((ev.clientX-r.left)/r.width*width-left)/(right-left)*(to-from);const p=all.reduce((a,b)=>Math.abs(a.at-at)<=Math.abs(b.at-at)?a:b);hover.setAttribute('cx',x(p.at));hover.setAttribute('cy',Number.isFinite(p.response_ms)?y(p.response_ms):bottom);hover.setAttribute('visibility','visible');tip.textContent=describe(p);tip.hidden=false;});
+    const selection=mk('rect',{x:0,y:top,width:0,height:bottom-top,class:'rpc-zoom-selection',visibility:'hidden'});svg.append(selection);
+    let dragStart=null;
+    const chartX=ev=>{const r=svg.getBoundingClientRect();return Math.max(left,Math.min(right,ev.clientX-r.left));};
+    svg.addEventListener('pointerdown',ev=>{if(ev.button!==undefined&&ev.button!==0)return;dragStart=chartX(ev);selection.setAttribute('x',dragStart);selection.setAttribute('width','0');selection.setAttribute('visibility','visible');if(svg.setPointerCapture)svg.setPointerCapture(ev.pointerId);});
+    svg.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),at=from+((ev.clientX-r.left)/r.width*width-left)/(right-left)*(to-from);const p=all.reduce((a,b)=>Math.abs(a.at-at)<=Math.abs(b.at-at)?a:b);hover.setAttribute('cx',x(p.at));hover.setAttribute('cy',Number.isFinite(p.response_ms)?y(p.response_ms):bottom);hover.setAttribute('visibility','visible');tip.textContent=describe(p);tip.hidden=false;if(dragStart!==null){const current=chartX(ev);selection.setAttribute('x',Math.min(dragStart,current));selection.setAttribute('width',Math.abs(current-dragStart));}});
+    svg.addEventListener('pointerup',ev=>{if(dragStart===null)return;const end=chartX(ev),a=Math.min(dragStart,end),b=Math.max(dragStart,end);let zoomFrom=from+(a-left)/(right-left)*(to-from),zoomTo=from+(b-left)/(right-left)*(to-from);const minZoom=900;if(zoomTo-zoomFrom<minZoom){const center=(zoomFrom+zoomTo)/2;zoomFrom=Math.max(from,Math.min(to-minZoom,center-minZoom/2));zoomTo=Math.min(to,zoomFrom+minZoom);zoomFrom=Math.max(from,zoomTo-minZoom);}dragStart=null;selection.setAttribute('visibility','hidden');if(opts.root&&zoomTo>zoomFrom){opts.root._rpcZoom={from:Math.round(zoomFrom),to:Math.round(zoomTo)};opts.root._rpcRange=null;render(opts.root,opts.root._rpcData);}});
     svg.addEventListener('pointerleave',()=>{tip.hidden=true;hover.setAttribute('visibility','hidden');});
-    box.append(svg,tip);
+    box.append(svg,tip,el('p',tr('Click and drag across the timeline to zoom in.'),'rpc-zoom-hint'));
+}
+function certificateDate(value){if(!Number(value))return tr('Unknown');try{return new Date(Number(value)*1000).toLocaleDateString(cfg.locale||undefined,{year:'numeric',month:'short',day:'numeric'});}catch(e){return tr('Unknown');}}
+function sslCertificateCard(ssl){
+    if(!ssl||!ssl.available)return null;
+    const card=el('aside',null,'rpc-certificate');
+    const head=el('div',null,'rpc-certificate-head'),brand=el('div',null,'rpc-certificate-brand');brand.append(el('strong','RootPatrol','rpc-certificate-brand-name'),el('span',tr('Certificate of website security'),'rpc-certificate-brand-sub'));head.append(el('span','✦','rpc-certificate-seal'),brand);card.append(head);
+    const body=el('div',null,'rpc-certificate-body');body.append(el('h3',tr('SSL certificate')));const validity=el('div',null,'rpc-certificate-validity');
+    const from=el('div');from.append(el('small',tr('Valid from')),el('strong',certificateDate(ssl.valid_from)));const until=el('div');until.append(el('small',tr('Valid until')),el('strong',certificateDate(ssl.expires_at)));validity.append(from,until);body.append(validity);
+    const issuer=ssl.issuer||ssl.issuer_name;if(issuer)body.append(el('p',tr('Issued by')+': '+issuer,'rpc-certificate-issuer'));
+    const names=Array.isArray(ssl.alternative_names)?ssl.alternative_names:Array.isArray(ssl.names)?ssl.names:[];if(names.length){const namesBox=el('div',null,'rpc-certificate-names');namesBox.append(el('small',tr('Alternative names')));const list=el('div',null,'rpc-certificate-name-list');names.slice(0,50).forEach(name=>list.append(el('span',String(name))));namesBox.append(list);body.append(namesBox);}
+    const state=ssl.hostname_matches===false?tr('Hostname mismatch'):ssl.days_remaining!==null&&Number(ssl.days_remaining)<0?tr('Expired'):tr('Valid');body.append(el('div',state,'rpc-certificate-status '+(state===tr('Valid')?'is-valid':'is-warning')));card.append(body);return card;
 }
 function uptime(root,u,compact,data){
     const panel=el('section',null,'rpc-monitor');root.append(panel);
+    if(compact&&root.dataset.rpcView==='overview'){
+        panel.classList.add('rpc-uptime-widget');
+        const head=el('div',null,'rpc-widget-head');
+        head.append(el('h2',tr('Uptime Monitor')));
+        const link=el('a',tr('Open uptime monitor'),'button');
+        link.href=cfg.uptimeUrl||'#';
+        head.append(link);
+        panel.append(head);
+    }
     if(u.data_state==='no_monitoring_data')panel.append(el('p',tr('No monitoring data has been collected yet. The first measurements will appear automatically.'),'rpc-note'));
     if(u.data_state==='monitoring_disabled')panel.append(el('p',tr('Your hosting provider has disabled access to website monitoring.'),'rpc-warning'));
-    const line=el('div',null,'rpc-statusline'),state=el('strong',u.stale?tr('Unknown — measurement is stale'):status(u.status),'rpc-state '+(u.stale?'unknown':['server','down'].includes(u.status)?'down':'up'));
-    line.append(state,el('span',(u.http_status?'HTTP '+u.http_status:tr('No HTTP response'))+' · '+ms(u.response_ms)),el('span',tr('Last check')+': '+stamp(u.last_check),'rpc-muted'));panel.append(line);
+    const line=el('div',null,'rpc-statusline'),isOffline=u.stale||['server','down'].includes(u.status),state=el('strong',u.stale?tr('Unknown — measurement is stale'):status(u.status),'rpc-state '+(u.stale?'unknown':isOffline?'down':'up'));
+    line.append(state,el('span',(u.http_status?'HTTP '+u.http_status:tr('No HTTP response'))+' · '+ms(u.response_ms)),el('span',tr('Last check')+': '+stamp(u.last_check),'rpc-muted'));
+    if(compact&&root.dataset.rpcView==='overview')line.append(el('strong',(isOffline?tr('Offline'):tr('Online'))+' · '+(u.http_status?'HTTP '+u.http_status:tr('No HTTP response')),'rpc-widget-http-status '+(isOffline?'is-offline':'is-online')));
+    panel.append(line);
     const PERIODS=[['24h','24 hours'],['7d','7 days'],['30d','30 days'],['90d','90 days']];
-    if(compact){const periods=el('div',null,'rpc-uptime-strip');
-    for(const [key,label]of [['24h','24 hours'],['7d','7 days'],['30d','30 days'],['90d','90 days']]){const n=el('span');n.append(el('span',tr(label)+' '),el('strong',u.percentages[key]===null||u.percentages[key]===undefined?'–':number(u.percentages[key])+'%'));const c=u.period_details&&u.period_details[key];if(c){const coverage=key==='24h'?number(c.checks)+' '+tr('checks'):c.days_with_data+'/'+c.calendar_days+' '+tr('days measured');const small=el('small',' '+coverage);n.append(small);}periods.append(n);}panel.append(periods);}
+    if(compact&&root.dataset.rpcView==='overview'){const tiles=el('div',null,'rpc-tiles rpc-overview-tiles');
+    for(const [key,label]of PERIODS){const c=u.period_details&&u.period_details[key],t=el('div',null,'rpc-tile rpc-tile-'+key);
+        t.append(el('span',tr(label),'rpc-tile-period'),el('strong',pct3(u.percentages[key]),'rpc-tile-pct'),el('span',c?(key==='24h'?number(c.checks)+' '+tr('checks'):c.days_with_data+'/'+c.calendar_days+' '+tr('days measured')):'\u00a0','rpc-tile-sub'));
+        const link=el('a',null,'rpc-tile-link');link.href=cfg.uptimeUrl||'#';link.append(t);tiles.append(link);}panel.append(tiles);
+        const now=u.generated_at||data.generated_at||Math.floor(Date.now()/1000),miniPoints=(u.points||[]).filter(p=>Number.isFinite(p.at)&&p.at<=now&&p.at>=now-3600),miniFrom=now-3600,mini=el('a',null,'rpc-tile rpc-tile-mini');mini.href=cfg.uptimeUrl||'#';const miniChart=el('div',null,'rpc-overview-response');mini.append(el('span',tr('Response time · last hour'),'rpc-tile-period'),miniChart);responseGraph(miniChart,miniPoints,{from:miniFrom,to:now,gap:Math.max(300,u.interval_seconds||300)*2.5,incidents:u.incidents||[],now,base:{points:miniPoints,from:miniFrom,to:now},root,compact:true});tiles.append(mini);}
+    else if(compact){const periods=el('div',null,'rpc-uptime-strip');
+    for(const [key,label]of PERIODS){const n=el('span');n.append(el('span',tr(label)+' '),el('strong',u.percentages[key]===null||u.percentages[key]===undefined?'–':number(u.percentages[key])+'%'));const c=u.period_details&&u.period_details[key];if(c){const coverage=key==='24h'?number(c.checks)+' '+tr('checks'):c.days_with_data+'/'+c.calendar_days+' '+tr('days measured');const small=el('small',' '+coverage);n.append(small);}periods.append(n);}panel.append(periods);}
     else{const tilesBox=el('div',null,'rpc-tiles');
         for(const [key,label]of PERIODS){const c=u.period_details&&u.period_details[key],t=el('div',null,'rpc-tile rpc-tile-'+key);
             t.append(el('span',tr(label),'rpc-tile-period'),el('strong',pct3(u.percentages[key]),'rpc-tile-pct'),el('span',c?(key==='24h'?number(c.checks)+' '+tr('checks'):c.days_with_data+'/'+c.calendar_days+' '+tr('days measured')):'\u00a0','rpc-tile-sub'));
@@ -307,8 +351,8 @@ function uptime(root,u,compact,data){
     const selected=u.selected_day||null,day=selected?selected.date:'',now=data.generated_at||Math.floor(Date.now()/1000);
     root.dataset.rpcDay=day;
     const days=u.days||[];
-    if(days.length){const strip=el('div',null,'rpc-dayblocks');strip.setAttribute('role','list');strip.setAttribute('aria-label',tr('Availability timeline'));const min=u.detail_min_date||'',max=u.detail_max_date||'';
-        for(const d of days){const none=!d.checks,failed=!none&&Number(d.failed)>0,sel=d.date===day,b=el('button',null,'rpc-dayblock'+(none?' is-none':failed?' is-down':'')+(sel?' is-sel':''));b.type='button';b.dataset.date=d.date||'';
+    if(days.length){const strip=el('div',null,'rpc-dayblocks');strip.setAttribute('role','list');strip.setAttribute('aria-label',tr('Last 30 days'));const min=u.detail_min_date||'',max=u.detail_max_date||'',monthDays=[...days].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).slice(-30);
+        for(const d of monthDays){const none=!d.checks,failed=!none&&Number(d.failed)>0,sel=d.date===day,b=el('button',null,'rpc-dayblock'+(none?' is-none':failed?' is-down':'')+(sel?' is-sel':''));b.type='button';b.dataset.date=d.date||'';
             const pct=d.uptime_percent===null||d.uptime_percent===undefined?'':number(d.uptime_percent)+'%';const label=(d.date||'')+(none?' · '+tr('No measurements'):pct?' · '+pct:'')+(failed?' · '+tr('failed'):'');
             b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',sel?'true':'false');const inRange=!!(d.date&&(!min||d.date>=min)&&(!max||d.date<=max));
             if(!inRange)b.disabled=true;else b.addEventListener('click',()=>load(root,d.date));strip.append(b);}panel.append(strip);}
@@ -320,19 +364,23 @@ function uptime(root,u,compact,data){
     previous.disabled=day!==''&&day<=picker.min;next.disabled=day!==''&&day>=picker.max;reset.disabled=!day;
     previous.addEventListener('click',()=>shift(-1));next.addEventListener('click',()=>shift(1));reset.addEventListener('click',()=>load(root,''));
     picker.addEventListener('change',()=>{if(picker.checkValidity())load(root,picker.value);else{picker.reportValidity();picker.value=day;}});
-    controls.append(title,previous,label,next,reset);panel.append(controls);
-    const from=selected?selected.from:now-86400,to=selected?selected.to:now,points=selected?selected.points:(u.points||[]),stats=selected?selected.response:u.response_24h;
-    const chart=el('div',null,'rpc-chart');panel.append(chart);
+    const rangeBox=el('div',null,'rpc-range-controls'),ranges=[['15m',900],['30m',1800],['1h',3600],['3h',10800],['6h',21600],['24h',86400],['48h',172800],['LIVE',0]];
+    const currentRange=root._rpcRange===null||root._rpcRange===undefined?86400:root._rpcRange;
+    for(const [name,seconds]of ranges){const b=el('button',name,'button rpc-range-button'+((currentRange===seconds)?' is-selected':'')+(name==='LIVE'&&currentRange===0&&!day?' is-live-current':''));b.type='button';b.dataset.range=String(seconds);b.addEventListener('click',()=>{root._rpcRange=seconds;root._rpcZoom=null;if(seconds===0||seconds>=172800)load(root,'');else render(root,root._rpcData);});rangeBox.append(b);}
+    controls.append(title,previous,label,next,reset,rangeBox);panel.append(controls);
+    const zoom=root._rpcZoom,range=currentRange||null,baseFrom=selected?selected.from:now-86400,baseTo=currentRange===0?now:(selected?selected.to:now),rangeTo=range?Math.min(baseTo,now):now,rangeFrom=Math.max(baseFrom,rangeTo-(range||86400)),from=zoom?Math.max(baseFrom,zoom.from):rangeFrom,to=zoom?Math.min(baseTo,zoom.to):rangeTo,allPoints=selected?selected.points:(u.points||[]),points=allPoints.filter(p=>Number.isFinite(p.at)&&p.at>=from&&p.at<=to),stats=selected?selected.response:u.response_24h;
+    const stage=el('div',null,'rpc-chart-stage'),certificate=sslCertificateCard(u.ssl);if(certificate)stage.append(certificate);const chart=el('div',null,'rpc-chart');stage.append(chart);panel.append(stage);
     const base={points,from,to};
     responseGraph(chart,points,{from,to,gap:Math.max(300,u.interval_seconds||300)*2.5,incidents:u.incidents||[],now,base,root});
+    if(zoom){const selectedWindow=el('p',null,'rpc-zoom-caption');selectedWindow.append(el('strong',tr('Selected time frame')+': '),document.createTextNode(downtimeStamp(from)+' → '+downtimeStamp(to)));const clear=el('button',tr('Clear zoom'),'button rpc-clear-zoom');clear.type='button';clear.addEventListener('click',()=>{root._rpcZoom=null;render(root,root._rpcData);});selectedWindow.append(document.createTextNode(' '),clear);panel.append(selectedWindow);}
     const legend=el('div',null,'rpc-chart-legend rpc-rt-legend');for(const [label,cls]of [['Response time','rpc-key-line'],['Available','rpc-key-avail'],['Failed check','rpc-key-fail'],['Recorded incident','rpc-key-inc']])legend.append(el('span',tr(label),cls));panel.append(legend);
     const metrics=el('div',null,'rpc-inline-metrics');for(const [text,value]of [['Average',stats&&stats.average_ms],['Fastest',stats&&stats.minimum_ms],['Slowest',stats&&stats.maximum_ms],['95th percentile',stats&&stats.p95_ms]]){const n=el('span',tr(text)+': ');n.append(el('strong',ms(value)));metrics.append(n);}metrics.append(el('span',number(selected?selected.checks:((u.period_details&&u.period_details['24h']&&u.period_details['24h'].checks)||points.length))+' '+tr('checks')));panel.append(metrics);
-    const report=el('section',null,'rpc-incidents'),reportHead=el('div',null,'rpc-report-head');reportHead.append(el('h2',tr('Incident report')),el('span',day||tr('Last 30 days'),'rpc-muted'));report.append(reportHead);root.append(report);
+    const report=el('section',null,'rpc-incidents');report.id='rpc-downtime-report';const reportHead=el('div',null,'rpc-report-head'),reportLink=el('a',tr('Downtime report'),'button');reportLink.href='#rpc-downtime-report';reportHead.append(el('h2',tr('Downtime report')),reportLink,el('span',day||tr('Last 30 days'),'rpc-muted'));report.append(reportHead);root.append(report);
     const cut=selected?from:now-30*86400,end=selected?Math.min(to,now):now,list=(u.incidents||[]).filter(i=>(i.end||now)>cut&&i.start<end);
     let downtime=0;for(const i of list)downtime+=Math.max(0,Math.min(end,i.end||now)-Math.max(cut,i.start));
     const count=el('p',null,'rpc-report-summary');count.append(document.createTextNode(tr('Incidents')+': '+number(list.length)+' · '+tr('Recorded downtime')+': '),el('strong',duration(downtime),'rpc-down-dur'));report.append(count);
-    if(list.length){const latest=list.reduce((p,q)=>q.start>p.start?q:p),focus=el('div',null,'rpc-incident-focus');focus.append(el('p',tr('Latest incident')+': '+when(latest.start),'rpc-zoom-caption'));report.append(focus);incidentView(focus,latest,now,base,root,false);}
-    if(list.length){const listBox=el('div',null,'rpc-incident-list');for(const i of list){const open=!i.end,b=el('button',null,'rpc-incident'+(open?' is-open':''));b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',tr('Incident report')+': '+reason(i));const mark=el('span',null,'rpc-incident-mark');mark.setAttribute('aria-hidden','true');const main=el('span',null,'rpc-incident-main');main.append(el('span',reason(i),'rpc-incident-title'),el('span',when(i.start)+(i.end?' → '+when(i.end):''),'rpc-incident-when'));const meta=el('span',null,'rpc-incident-meta');meta.append(el('span',open?tr('Ongoing'):tr('Recovered'),'rpc-incident-state'),el('span',duration(i.duration_seconds===undefined?(i.end||now)-i.start:i.duration_seconds),'rpc-incident-dur'));b.append(mark,main,meta);b.addEventListener('click',()=>openReport(i,b,now,base,root));listBox.append(b);}report.append(listBox);}else report.append(el('p',tr('No recorded incidents in this period.'),'rpc-muted'));
+    if(list.length){const latest=list.reduce((p,q)=>q.start>p.start?q:p),focus=el('div',null,'rpc-incident-focus');focus.append(el('p',tr('Latest incident')+': '+downtimeStamp(latest.start)+' · '+duration((latest.end||now)-latest.start),'rpc-zoom-caption'));report.append(focus);}
+    if(list.length){const listBox=el('div',null,'rpc-incident-list');for(const i of list){const open=!i.end,b=el('button',null,'rpc-incident'+(open?' is-open':''));b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',tr('Incident report')+': '+reason(i));const mark=el('span',null,'rpc-incident-mark');mark.setAttribute('aria-hidden','true');const main=el('span',null,'rpc-incident-main');main.append(el('span',reason(i),'rpc-incident-title'),el('span',downtimeStamp(i.start)+(i.end?' → '+downtimeStamp(i.end):''),'rpc-incident-when'));const meta=el('span',null,'rpc-incident-meta');meta.append(el('span',open?tr('Ongoing'):tr('Recovered'),'rpc-incident-state'),el('span',duration(i.duration_seconds===undefined?(i.end||now)-i.start:i.duration_seconds),'rpc-incident-dur'));b.append(mark,main,meta);b.addEventListener('click',()=>openReport(i,b,now,base,root));listBox.append(b);}report.append(listBox);}else report.append(el('p',tr('No recorded incidents in this period.'),'rpc-muted'));
     const more=el('details',null,'rpc-monitor-details');more.append(el('summary',tr('Monitor details')));root.append(more);
     row(more,'Check interval',duration(u.interval_seconds));row(more,'Last successful check',stamp(u.last_success));row(more,'Times and daily totals use',timezone);
     row(more,'SSL certificate',u.ssl.available?(stamp(u.ssl.expires_at)+' · '+(u.ssl.days_remaining===undefined?'–':u.ssl.days_remaining)+' '+tr('days remaining')):tr('No cached certificate information'));
@@ -387,35 +435,254 @@ function reputation(root,r,view){
 }
 
 const CLEANUP_GROUPS=[['Posts and pages',['revisions','autodrafts','trash_posts']],['Comments',['comments_pending','comments_spam','comments_trash','pingbacks','trackbacks']],['Metadata without its item',['orphan_postmeta','orphan_commentmeta','orphan_usermeta','orphan_termmeta','orphan_relationships']],['Caches',['expired_transients','oembed']],['Duplicate metadata',['dup_postmeta','dup_commentmeta','dup_usermeta','dup_termmeta']]];
-const CLEANUP_LABELS={revisions:'Old revisions of posts and pages',autodrafts:'Old auto-drafts',trash_posts:'Posts in the Trash',comments_pending:'Pending comments',comments_spam:'Spam comments',comments_trash:'Comments in the Trash',pingbacks:'Pingbacks',trackbacks:'Trackbacks',orphan_postmeta:'Post meta without its post',orphan_commentmeta:'Comment meta without its comment',orphan_usermeta:'User meta without its user',orphan_termmeta:'Term meta without its term',orphan_relationships:'Orphaned taxonomy relationships',expired_transients:'Expired transients',dup_postmeta:'Duplicate post meta',dup_commentmeta:'Duplicate comment meta',dup_usermeta:'Duplicate user meta',dup_termmeta:'Duplicate term meta',oembed:'oEmbed caches'};
+const CLEANUP_LABELS={revisions:'Old revisions of posts and pages',autodrafts:'Old auto-drafts',trash_posts:'Posts in the Trash',comments_pending:'Pending comments',comments_spam:'Spam comments',comments_trash:'Comments in the Trash',pingbacks:'Pingbacks',trackbacks:'Trackbacks',orphan_postmeta:'Post meta without its post',orphan_commentmeta:'Comment meta without its comment',orphan_usermeta:'User meta without its user',orphan_termmeta:'Term meta without its term',orphan_relationships:'Orphaned taxonomy relationships',expired_transients:'Expired transients',dup_postmeta:'Duplicate post meta',dup_commentmeta:'Duplicate comment meta',dup_usermeta:'Duplicate user meta',dup_termmeta:'Duplicate term meta',oembed:'oEmbed caches',cleanable_revisions:'Cleanable: revisions, drafts & trash',cleanable_comments:'Cleanable comments & pings',cleanable:'Cleanable metadata & caches'};
 function bytes(n){n=Number(n)||0;if(n<1024)return number(n)+' B';const u=['KB','MB','GB'];let i=-1;do{n/=1024;i++;}while(n>=1024&&i<u.length-1);return number(Math.round(n*10)/10)+' '+u[i];}
+function dbTile(label,value,cls){const t=el('div',null,'rpc-db-tile '+(cls||''));t.append(el('span',tr(label)),el('strong',value));return t;}
+const DB_STORAGE=[['pages','Pages','#257de0'],['posts','Posts','#f47230'],['comments_online','Comments online','#f2a600'],['comments_offline','Comments offline','#ee7fac'],['cleanable_comments','Cleanable comments & pings','#ee7fac','hatch'],['settings','Settings & metadata','#008a17'],['cleanable','Cleanable metadata & caches','#008a17','hatch'],['plugins','Plugin data','#6a4ce2'],['logs','Logs & statistics','#ec4647'],['other','Other data','#9c9c9c'],['cleanable_revisions','Cleanable: revisions, drafts & trash','#9c9c9c','hatch']];
+function cleanupOptions(d,analysis){
+    if(Array.isArray(d.options))return d.options;
+    const storage=analysis&&analysis.storage_breakdown&&typeof analysis.storage_breakdown==='object'?analysis.storage_breakdown:{};
+    return [['cleanable_revisions','Cleanable: revisions, drafts & trash',storage.cleanable_revisions],['cleanable_comments','Cleanable comments & pings',storage.cleanable_comments],['cleanable','Cleanable metadata & caches',storage.cleanable]].map(([id,label,value])=>({id,label,available:Number(value)>0,selected:false,count:null,bytes:Number(value)||0}));
+}
+function storageParts(d){
+    const values=d&&d.storage_breakdown&&typeof d.storage_breakdown==='object'?d.storage_breakdown:null;
+    if(!values)return null;
+    return DB_STORAGE.map(([key,label,color,style])=>{
+        let n=Number(values[key])||0;
+        if(key==='comments_online'&&!Object.prototype.hasOwnProperty.call(values,key))n=Number(values.comments)||0;
+        return {key,label,color,style,n};
+    }).filter(p=>p.n>0);
+}
+function storagePercent(value,total){const p=total?value/total*100:0;return p>0&&p<1?'<1%':p.toLocaleString(cfg.locale||undefined,{minimumFractionDigits:3,maximumFractionDigits:3})+'%';}
+function storageChart(d){
+    const parts=storageParts(d),svg=mk('svg',{viewBox:'-48 -6 216 132',class:'rpc-storage-chart',role:'img','aria-label':tr('How the data is stored')});
+    if(!parts||!parts.length){svg.append(mk('text',{x:280,y:150,'text-anchor':'middle',class:'rpc-storage-empty'},tr('No storage breakdown is available in the current customer API response.')));return svg;}
+    const total=Number(d.storage_breakdown.total_bytes)||parts.reduce((sum,p)=>sum+p.n,0),cx=60,cy=60,r=44,circumference=2*Math.PI*r,gap=.9;
+    const order=['pages','posts','comments_online','comments_offline','settings','plugins','logs','other','cleanable_revisions','cleanable_comments','cleanable'];
+    const ordered=order.map(key=>parts.find(p=>p.key===key)).filter(Boolean),defs=mk('defs');
+    for(const p of ordered.filter(p=>p.style==='hatch')){const id='rpc-hatch-'+p.key+'-'+(++svgSeq),pattern=mk('pattern',{id,width:3,height:3,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});pattern.append(mk('rect',{width:3,height:3,fill:'#fff'}),mk('rect',{width:1.6,height:3,fill:p.color}));defs.append(pattern);p.stroke='url(#'+id+')';}
+    if(ordered.some(p=>p.style==='hatch'))svg.append(defs);
+    let start=0;const callouts=[];
+    for(const p of ordered){
+        const share=p.n/total,len=Math.max(.6,share*circumference-(ordered.length>1?gap:0)),mid=(start+share/2)*Math.PI*2-Math.PI/2,rotation=start*360-90;
+        const segment=mk('circle',{cx,cy,r,fill:'none',stroke:p.stroke||p.color,'stroke-width':24,class:'rpc-storage-segment','data-key':p.key,'data-base-transform':'rotate('+rotation.toFixed(3)+' 60 60)','data-shift-x':fx(4/1.7*Math.cos(mid)),'data-shift-y':fx(4/1.7*Math.sin(mid)),'stroke-dasharray':len.toFixed(2)+' '+circumference.toFixed(2),transform:'rotate('+rotation.toFixed(3)+' 60 60)'});
+        segment.append(mk('title',{},tr(p.label)+': '+bytes(p.n)+' ('+storagePercent(p.n,total)+')'));svg.append(segment);
+        if(share>=.06)callouts.push({key:p.key,share,mid,color:p.color});
+        start+=share;
+    }
+    const short={pages:'Pages',posts:'Posts',comments_online:'Comments',comments_offline:'Comments',settings:'Settings',plugins:'Plugins',logs:'Logs',other:'Other',cleanable_revisions:'Cleanable',cleanable_comments:'Cleanable',cleanable:'Cleanable'};
+    for(const side of [1,-1]){
+        const list=callouts.slice().sort((a,b)=>b.share-a.share).slice(0,8).filter(c=>(Math.cos(c.mid)>=0?1:-1)===side).map(c=>Object.assign({},c,{y:cy+62*Math.sin(c.mid)})).sort((a,b)=>a.y-b.y);
+        for(let i=1;i<list.length;i++)if(list[i].y-list[i-1].y<10)list[i].y=list[i-1].y+10;
+        for(const c of list){
+            const x0=cx+56*Math.cos(c.mid),y0=cy+56*Math.sin(c.mid),x1=cx+62*Math.cos(c.mid),x2=side>0?124:-4;
+            const label=mk('g',{'class':'rpc-storage-label','data-key':c.key});label.append(mk('polyline',{points:fx(x0)+','+fx(y0)+' '+fx(x1)+','+fx(c.y)+' '+x2+','+fx(c.y),fill:'none',stroke:c.color,'stroke-width':.8}),mk('circle',{cx:fx(x0),cy:fx(y0),r:1.3,fill:c.color}));
+            const text=mk('text',{x:side>0?x2+2:x2-2,y:fx(c.y+2.4),'text-anchor':side>0?'start':'end','class':'rpc-storage-callout'},tr(short[c.key]||c.key)+' ');text.append(mk('tspan',{},storagePercent(ordered.find(p=>p.key===c.key).n,total)));label.append(text);svg.append(label);
+        }
+    }
+    svg.append(mk('text',{x:cx,y:61,'text-anchor':'middle',class:'rpc-storage-total'},bytes(total)),mk('text',{x:cx,y:72,'text-anchor':'middle',class:'rpc-storage-total-label'},tr('total')));
+    return svg;
+}
+function cleanupPrediction(d,analysis){
+    const options=cleanupOptions(d,analysis).filter(o=>o&&o.available&&Number(o.bytes)>0),box=el('div',null,'rpc-cleanup-prediction');
+    box.append(el('h3',tr('Cleanup prediction')));
+    const summary=analysis.cleanup&&typeof analysis.cleanup==='object'?analysis.cleanup:null,total=Number(summary?.bytes)||options.reduce((sum,o)=>sum+Number(o.bytes||0),0),percent=summary?.percent===undefined?null:Number(summary.percent);
+    if(total)box.append(el('p',tr('Potentially reclaimable')+': '+bytes(total)+(percent===null?'':' · '+number(percent)+'% '+tr('of database size')),'rpc-cleanup-summary'));
+    const databaseTotal=Number(analysis.storage_breakdown&&analysis.storage_breakdown.total_bytes)||Number(d.storage_breakdown&&d.storage_breakdown.total_bytes)||0;
+    if(total&&databaseTotal){
+        const ring=el('div',null,'rpc-cleanup-ring-wrap'),svg=mk('svg',{viewBox:'0 0 180 180',class:'rpc-cleanup-ring',role:'img','aria-label':tr('Potentially reclaimable')});
+        const radius=58,circumference=2*Math.PI*radius,share=Math.max(0,Math.min(1,total/databaseTotal)),visible=Math.max(1.8,share*circumference);
+        svg.append(mk('circle',{cx:90,cy:90,r:radius,fill:'none','stroke-width':20,class:'rpc-cleanup-ring-track'}),mk('circle',{cx:90,cy:90,r:radius,fill:'none','stroke-width':20,class:'rpc-cleanup-ring-value','stroke-dasharray':visible.toFixed(2)+' '+circumference.toFixed(2),transform:'rotate(-90 90 90)'}),mk('text',{x:90,y:87,'text-anchor':'middle',class:'rpc-cleanup-ring-total'},bytes(total)),mk('text',{x:90,y:108,'text-anchor':'middle',class:'rpc-cleanup-ring-percent'},(percent===null?share*100:percent<1?0:percent)+'%'),mk('text',{x:90,y:126,'text-anchor':'middle',class:'rpc-cleanup-ring-label'},tr('reclaimable')));
+        ring.append(svg,el('span',tr('of database size')+': '+bytes(databaseTotal),'rpc-cleanup-ring-note'));box.append(ring);
+    }
+    if(!options.length){if(!total)box.append(el('p',tr('No cleanup prediction is available in the current customer API response.'),'rpc-note'));return box;}
+    const max=Math.max(1,...options.map(o=>Number(o.bytes)||0)),svg=mk('svg',{viewBox:'0 0 760 '+Math.max(112,options.length*48+40),class:'rpc-cleanup-chart',role:'img','aria-label':tr('Predicted database cleanup')});
+    options.forEach((o,i)=>{const y=26+i*48,value=Number(o.bytes)||0,label=tr(CLEANUP_LABELS[o.id]||o.id),share=total?value/total*100:0,bar=Math.max(4,300*value/max);svg.append(mk('text',{x:4,y:y+15,class:'rpc-cleanup-label'},label),mk('rect',{x:270,y,width:300,height:20,rx:5,class:'rpc-cleanup-track'}),mk('rect',{x:270,y,width:bar,height:20,rx:5,class:'rpc-cleanup-bar'}),mk('text',{x:585,y:y+15,class:'rpc-cleanup-value'},bytes(value)),mk('text',{x:700,y:y+15,class:'rpc-cleanup-percent','text-anchor':'end'},(share<1?'<1':number(share))+'%'));});
+    box.append(svg);
+    const tiles=el('div',null,'rpc-cleanup-tiles'),tileColors=['is-green','is-blue','is-orange','is-purple'];
+    options.forEach((o,i)=>{const value=Number(o.bytes)||0,tile=el('div',null,'rpc-cleanup-tile '+tileColors[i%tileColors.length]);tile.append(el('span',tr(CLEANUP_LABELS[o.id]||o.id),'rpc-cleanup-tile-label'),el('strong',bytes(value),'rpc-cleanup-tile-value'),el('small',(total?number(value/total*100):0)+'% '+tr('of cleanup total'),'rpc-cleanup-tile-percent'));tiles.append(tile);});
+    box.append(tiles);
+    return box;
+}
+function databaseAnalysis(d,title='Database analysis'){
+    return storageChart(d);
+}
+function databaseInfoFacts(d,analysis){
+    const box=el('div',null,'rpc-db-info-facts');
+    row(box,'Application','WordPress');
+    const state=analysis.status||(!d.available?'unknown':d.scan_completed?'approved':'review');
+    row(box,'Scan status',tr({approved:'Approved',review:'Needs review',clean:'Approved',unknown:'Unknown'}[state]||'Unknown'));
+    const total=Number(d.storage_breakdown&&d.storage_breakdown.total_bytes)||0;
+    if(total)row(box,'Database size',bytes(total));
+    if(Number.isFinite(Number(analysis.rows_scanned)))row(box,'Rows scanned',number(analysis.rows_scanned));
+    const checked=analysis.rows_checked&&typeof analysis.rows_checked==='object'?analysis.rows_checked:null;
+    if(checked){
+        const summary=Object.entries(checked).filter(([key,value])=>['options','posts','postmeta','comments'].includes(key)&&Number.isFinite(Number(value))).map(([key,value])=>key+': '+number(value)).join(' · ');
+        if(summary)row(box,'Database rows checked',summary);
+    }
+    return box;
+}
+function databaseStorageLegend(d){
+    const parts=storageParts(d);
+    if(!parts)return el('p',tr('No storage breakdown is available in the current customer API response.'),'rpc-note');
+    const total=Number(d.storage_breakdown.total_bytes)||parts.reduce((sum,p)=>sum+p.n,0),list=el('div',null,'rpc-db-storage-list');
+    for(const p of parts){const item=el('div',null,'rpc-db-storage-item');item.dataset.storageKey=p.key;const sw=el('i');sw.style.background=p.style==='hatch'?'repeating-linear-gradient(135deg, '+p.color+' 0 2px, #fff 2px 4px)':p.color;item.append(sw,el('span',tr(p.label),'rpc-db-storage-name'),el('span',bytes(p.n),'rpc-db-storage-size'),el('strong',storagePercent(p.n,total)));list.append(item);}
+    return list.children.length?list:el('p',tr('No storage breakdown is available in the current customer API response.'),'rpc-note');
+}
+function bindStorageInteraction(chart,list){
+    if(!chart||!list)return;
+    const segments=[...chart.querySelectorAll('.rpc-storage-segment')],labels=[...chart.querySelectorAll('.rpc-storage-label')],items=[...list.querySelectorAll('[data-storage-key]')],setActive=key=>{
+        segments.forEach(segment=>{const active=segment.dataset.key===key;segment.classList.toggle('is-active',active);segment.classList.toggle('is-dimmed',!!key&&!active);segment.setAttribute('transform',active?'translate('+segment.dataset.shiftX+' '+segment.dataset.shiftY+') '+segment.dataset.baseTransform:segment.dataset.baseTransform);segment.setAttribute('stroke-width',active?'27':'24');});
+        labels.forEach(label=>label.classList.toggle('is-active',label.dataset.key===key));
+        items.forEach(item=>item.classList.toggle('is-active',item.dataset.storageKey===key));
+    };
+    [...segments,...labels,...items].forEach(node=>{node.addEventListener('mouseenter',()=>setActive(node.dataset.key||node.dataset.storageKey));node.addEventListener('mouseleave',()=>setActive(''));});
+}
+function databaseMetricTiles(box,items){const tiles=el('div',null,'rpc-db-tiles');for(const [label,value,cls]of items)tiles.append(dbTile(label,value,cls));box.append(tiles);}
 function databasePage(root,d,permissions){
-    const c=card(root,'Database scan');
+    const analysis=d.analysis&&typeof d.analysis==='object'?d.analysis:d;
+    const storageData=analysis.storage_breakdown&&typeof analysis.storage_breakdown==='object'?Object.assign({},d,{storage_breakdown:analysis.storage_breakdown}):d;
+    const masonry=el('div',null,'rpc-db-masonry');root.append(masonry);
+    const info=card(masonry,'Database information');
+    info.append(databaseInfoFacts(d,analysis));
+    if(storageData.storage_breakdown)info.append(el('p',tr('Storage categories are estimates from the stored database analysis.'),'rpc-note'));
+    else info.append(el('p',tr('No database information is available in the current customer API response.'),'rpc-note'));
+    const storage=card(masonry,'How the data is stored'),storageChartNode=databaseAnalysis(storageData,'Storage breakdown'),storageLegend=databaseStorageLegend(storageData),storageIn=el('div',null,'rpc-storage-in');
+    storageIn.append(storageChartNode,storageLegend);storage.append(el('h3',tr('Storage breakdown')),storageIn);
+    bindStorageInteraction(storageChartNode,storageLegend);
+    if(storageData.storage_breakdown)storage.append(el('p',tr('Storage categories are estimates from the stored database analysis.'),'rpc-note'));
+    const c=card(masonry,'Database scan');
     c.append(el('p',tr('RootPatrol scanned this website. This page does not run a scan.'),'rpc-note'));
-    row(c,'Stored database scan',d.available?(d.scan_completed?tr('Completed'):tr('Incomplete')):tr('No result available'));
+    const state=analysis.status||(!d.available?'unknown':d.scan_completed?'approved':'review');
+    const states={approved:'Approved',review:'Needs review',clean:'Approved',unknown:'Unknown'};
+    row(c,'Scan status',tr(states[state]||'Unknown'));
     row(c,'Last checked',stamp(d.checked_at));
-    const found=d.findings||{},metrics=el('div',null,'rpc-inline-metrics');
-    for(const [key,label]of [['high','High'],['medium','Medium'],['low','Low']]){const n=el('span',tr(label)+': ');n.append(el('strong',d.available?number(found[key]||0):'–'));metrics.append(n);}c.append(metrics);
+    const found=d.findings&&typeof d.findings==='object'?d.findings:{},hasCounts=!!(d.findings&&typeof d.findings==='object');
+    databaseMetricTiles(c,[['High',hasCounts?number(found.high||0):'–','is-high'],['Medium',hasCounts?number(found.medium||0):'–','is-medium'],['Low',hasCounts?number(found.low||0):'–','is-low']]);
+    const signals=analysis.signals&&typeof analysis.signals==='object'?analysis.signals:null;
+    if(signals)databaseMetricTiles(c,[['Keywords',number(signals.keywords||0),''],['Scripts',number(signals.scripts||0),''],['Links to review',number(signals.links_review||0),''],['Phishing signals',number(signals.phishing_signals||0),'']]);
+    const checked=analysis.rows_checked&&typeof analysis.rows_checked==='object'?analysis.rows_checked:null;
+    if(checked){const summary=Object.entries(checked).filter(([key,value])=>['options','posts','postmeta','comments'].includes(key)&&Number.isFinite(Number(value))).map(([key,value])=>key+': '+number(value)).join(' · ');if(summary)row(c,'Database rows checked',summary);}
+    if(Number.isFinite(Number(analysis.duration_ms)))row(c,'Scan duration',number(analysis.duration_ms)+' ms');
+    const cleanup=card(masonry,'Database cleanup');
+    cleanup.append(cleanupPrediction(d,analysis));
+    const settings=el('details',null,'rpc-cleanup-settings');settings.append(el('summary',tr('Cleanup settings')));
     const form=el('form',null,'rpc-cleanup');form.addEventListener('submit',ev=>ev.preventDefault());
-    form.append(el('h3',tr('Database cleanup')));
     form.append(el('p',tr('Database cleanup is the only action this page can run. It runs through WordPress. This page does not scan the website.'),'rpc-note'));
     form.append(el('p',tr('These choices are the cleanup selection stored by RootPatrol.'),'rpc-note'));
     const allowed=!!(permissions&&permissions.cleanup);
-    const byId=Object.fromEntries((d.options||[]).map(o=>[o.id,o]));
-    for(const [title,ids] of CLEANUP_GROUPS){const fs=el('fieldset');fs.append(el('legend',tr(title)));
-        for(const id of ids){const o=byId[id]||{available:false,selected:false,count:0,bytes:0},label=el('label');const box=el('input');box.type='checkbox';box.name='cleanup';box.value=id;box.checked=!!(o.available&&o.selected);box.disabled=!allowed||!o.available;label.append(box,document.createTextNode(' '+tr(CLEANUP_LABELS[id]||id)+' · '+number(o.count)+' · '+bytes(o.bytes)));fs.append(label);}form.append(fs);}
+    const byId=Object.fromEntries(cleanupOptions(d,analysis).map(o=>[o.id,o]));
+    const cleanupSummary=analysis.cleanup&&typeof analysis.cleanup==='object'?analysis.cleanup:null;
+    if(cleanupSummary){
+        const total=Number(cleanupSummary.bytes)||0,percent=cleanupSummary.percent===undefined?'–':number(cleanupSummary.percent)+'%';
+        form.append(el('p',tr('Estimated cleanup')+': '+bytes(total)+' · '+percent,'rpc-cleanup-summary'));
+    }
+    if(!Array.isArray(d.options)){
+        const fs=el('fieldset');fs.append(el('legend',tr('Stored cleanup totals')));
+        for(const o of cleanupOptions(d,analysis))fs.append(el('p',tr(o.label)+' · '+bytes(o.bytes),'rpc-cleanup-total'));
+        form.append(fs);
+    }else for(const [title,ids] of CLEANUP_GROUPS){const fs=el('fieldset');fs.append(el('legend',tr(title)));
+        for(const id of ids){const o=byId[id]||{available:false,selected:false,count:null,bytes:0},label=el('label');const box=el('input');box.type='checkbox';box.name='cleanup';box.value=id;box.checked=!!(o.available&&o.selected);box.disabled=!allowed||!o.available;const count=o.count===null||o.count===undefined?tr('Unknown'):number(o.count);label.append(box,document.createTextNode(' '+tr(CLEANUP_LABELS[id]||id)+' · '+count+' · '+bytes(o.bytes)));fs.append(label);}form.append(fs);}
     const go=el('button',tr('Clean up'),'button rpc-cleanup-go');go.type='button';
     const note=el('p','','rpc-cleanup-note');note.hidden=true;
     go.addEventListener('click',()=>{note.hidden=false;note.textContent=tr('Your hosting provider has not enabled database cleanup for this website.');});
-    form.append(go,note);c.append(form);
+    form.append(go,note);settings.append(form);cleanup.append(settings);
 }
-function wordpressScan(root,w){
-    const c=card(root,'WordPress scan');
+function wordpressScan(root,w,title='WordPress scan'){
+    const c=card(root,title);
     c.append(el('p',tr(w.available?'RootPatrol compared the WordPress core files. This page does not scan them.':'No stored WordPress scan is available. This page does not scan the website.'),'rpc-note'));
     row(c,'Core file changes',w.available?w.changed:null);row(c,'Missing core files',w.available?w.missing:null);row(c,'Last checked',stamp(w.checked_at));
     const states={changed:'Changed',missing:'Missing',unavailable:'Unknown',unknown:'Unknown'};
     if((w.files||[]).length)table(c,['File','Status'],w.files.map(f=>[f.file,tr(states[f.state]||'Unknown')]));
     else if(w.available)c.append(el('p',tr('No changed or missing core files in the stored WordPress scan.'),'rpc-muted'));
+}
+function wpLogo(){
+    const svg=mk('svg',{viewBox:'0 0 24 24',class:'rpc-wp-logo','aria-hidden':'true'});
+    svg.append(mk('circle',{cx:12,cy:12,r:11,class:'rpc-wp-logo-bg'}),mk('path',{d:'M5.2 7.1c.7 0 1.2.4 1.5 1.2l2.2 6.2 1.5-4.5-1-2.7c-.3-.8-.8-1.2-1.5-1.2V5.3h5.2v.8c-.7 0-1.1.3-1.1.8 0 .2.1.5.2.8l1.5 4.1 1.4-4.2c.1-.3.2-.6.2-.8 0-.5-.4-.7-1.1-.7v-.8h3.8v.8c-.7.1-1.2.6-1.5 1.4l-2.8 8.4h-1.2l-2-5.5-1.9 5.5H7.3L4.1 7.1H5.2z',class:'rpc-wp-logo-mark'}));
+    return svg;
+}
+function wpSectionIcon(type){
+    const svg=mk('svg',{viewBox:'0 0 32 32',class:'rpc-wp-section-icon','aria-hidden':'true'});
+    const paths={
+        checksum:'M8 5h16v22H8z M11 10h10 M11 15h10 M11 20h6',
+        security:'M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8l10-4z M11 16l3 3 7-8',
+        startup:'M7 6h18v20H7z M11 10h10 M11 15h7 M4 10v16h18',
+        core:'M16 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'
+    };
+    for(const d of (paths[type]||paths.core).split(' M'))svg.append(mk('path',{d:(d[0]==='M'?d:'M'+d),class:'rpc-wp-section-icon-path'}));
+    return svg;
+}
+function wordpressReviewItem(box,icon,title,detail,badge,tone){
+    const item=el('div',null,'rpc-wp-review-item'),mark=el('span',null,'rpc-wp-review-icon'),body=el('div',null,'rpc-wp-review-body');
+    if(typeof icon==='string'&&['checksum','security','startup','core'].includes(icon))mark.append(wpSectionIcon(icon));else mark.textContent=icon;
+    item.setAttribute('role','button');item.tabIndex=0;item.setAttribute('aria-expanded','false');item.dataset.wpDetail=title;
+    body.append(el('strong',tr(title)),el('span',tr(detail),'rpc-wp-review-detail'));
+    const right=el('div',null,'rpc-wp-review-right'),status=el('span',badge,'rpc-wp-review-badge '+(tone||''));
+    right.append(status,el('span','›','rpc-wp-review-arrow'));item.append(mark,body,right);box.append(item);
+    const toggle=()=>{const detailBox=box._rpcWpDetailMap&&box._rpcWpDetailMap[title];if(!detailBox)return;detailBox.open=!detailBox.open;item.setAttribute('aria-expanded',detailBox.open?'true':'false');item.classList.toggle('is-open',detailBox.open);};
+    item.addEventListener('click',toggle);item.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}});
+    return item;
+}
+function wpList(value,...keys){
+    for(const key of keys)if(Array.isArray(value&&value[key]))return value[key].filter(item=>item&&typeof item==='object');
+    return [];
+}
+function wpText(item,...keys){
+    for(const key of keys)if(item&&item[key]!==undefined&&item[key]!==null&&String(item[key])!=='')return String(item[key]);
+    return tr('Unknown');
+}
+function wordpressReviewDetails(box,w){
+    const detailBox=(title)=>{const detail=el('details',null,'rpc-wp-detail');detail.dataset.wpDetail=title;detail.append(el('summary',tr(title)));const map=(box._rpcWpDetailMap||(box._rpcWpDetailMap={}));map[title]=detail;const aliases={'Plugin checksum findings':'WordPress.org plugin checksums','Security measure findings':'Security measures','Startup and uploads findings':'WordPress startup and uploads check','Core integrity findings':'WordPress core integrity'};if(aliases[title])map[aliases[title]]=detail;return detail;};
+    const checks=w.plugin_checksums&&typeof w.plugin_checksums==='object'?w.plugin_checksums:{};
+    const plugins=wpList(checks,'items','plugins') .concat(wpList(w,'plugin_checksums'));
+    if(plugins.length){
+        const detail=detailBox('Plugin checksum findings');
+        table(detail,['Plugin','Version','Status'],plugins.map(item=>[wpText(item,'plugin','name','slug'),wpText(item,'version','installed_version'),wpText(item,'status','result','match')]));
+        box.append(detail);
+    }
+    const security=w.security_measures&&typeof w.security_measures==='object'?w.security_measures:{};
+    let measures=wpList(security,'items','measures').concat(wpList(w,'security_measures'));
+    if(!measures.length&&security.measures&&typeof security.measures==='object'&&!Array.isArray(security.measures))measures=Object.entries(security.measures).map(([name,value])=>({name,enabled:value}));
+    if(measures.length){
+        const detail=detailBox('Security measure findings');
+        table(detail,['Measure','Status','Details'],measures.map(item=>[wpText(item,'name','label','id'),item.enabled===true?tr('Enabled'):item.enabled===false?tr('Disabled'):wpText(item,'status','result'),wpText(item,'reason','description','details')]));
+        box.append(detail);
+    }
+    const startupSource=Array.isArray(w.startup_uploads)?{items:w.startup_uploads}:w.startup_uploads&&typeof w.startup_uploads==='object'?w.startup_uploads:w;
+    const startup=wpList(startupSource,'items','results').concat(wpList(w,'startup_items','startup_results'));
+    if(startup.length){
+        const detail=detailBox('Startup and uploads findings');
+        table(detail,['Type','Location','Status','Details'],startup.map(item=>[wpText(item,'type','kind'),wpText(item,'path','name','location'),wpText(item,'status','result'),wpText(item,'reason','description','details')]));
+        box.append(detail);
+    }
+    const files=wpList(w,'files','core_files');
+    if(files.length){
+        const detail=detailBox('Core integrity findings');
+        table(detail,['File','Status'],files.map(item=>[wpText(item,'file','path','name'),wpText(item,'status','state','result')]));
+        box.append(detail);
+    }
+}
+function wordpressReview(root,w){
+    const c=card(root,'WordPress file review');c.classList.add('rpc-wp-review');
+    const heading=el('div',null,'rpc-wp-review-heading'),headingCopy=el('div',null,'rpc-wp-review-heading-copy');headingCopy.append(el('strong','WordPress','rpc-wp-review-brand'),el('span',tr('RootPatrol WordPress review'),'rpc-wp-review-subtitle'));heading.append(wpLogo(),headingCopy);c.append(heading);
+    const checks=w.plugin_checksums&&typeof w.plugin_checksums==='object'?w.plugin_checksums:{};
+    const matched=Number.isFinite(Number(checks.matched))?Number(checks.matched):Number.isFinite(Number(w.plugins_matched))?Number(w.plugins_matched):null;
+    const total=Number.isFinite(Number(checks.total))?Number(checks.total):Number.isFinite(Number(w.plugins_checked))?Number(w.plugins_checked):null;
+    const security=w.security_measures&&typeof w.security_measures==='object'?w.security_measures:{};
+    const enabled=Number.isFinite(Number(security.enabled))?Number(security.enabled):null,totalSecurity=Number.isFinite(Number(security.total))?Number(security.total):null;
+    const changed=Number(w.changed)||0,missing=Number(w.missing)||0;
+    const checksumSummary=matched===null?'No stored checksum result is available.':total===null?matched+' '+tr('match official releases'):matched+' / '+total+' '+tr('match official releases');
+    wordpressReviewItem(c,'checksum','WordPress.org plugin checksums',matched===null?'No stored checksum result is available.':'View results per plugin →',checksumSummary,matched===null?'is-unknown':matched===total?'is-good':'is-warning');
+    const securitySummary=enabled===null?'No stored security-measure result is available.':totalSecurity===null?enabled+' '+tr('enabled'):enabled+' / '+totalSecurity+' '+tr('enabled');
+    wordpressReviewItem(c,'security','Security measures',securitySummary,securitySummary,enabled===null?'is-unknown':enabled===totalSecurity?'is-good':'is-warning');
+    const startupSource=Array.isArray(w.startup_uploads)?{items:w.startup_uploads}:w.startup_uploads&&typeof w.startup_uploads==='object'?w.startup_uploads:null;
+    const startupItems=wpList(startupSource||w,'items','results').concat(wpList(w,'startup_items','startup_results'));
+    const startup=w.startup_uploads_status||w.startup_status||(startupSource&&startupSource.status)||(startupItems.length?'review':'');
+    const startupSummary=startup?tr(startup):startupItems.length?number(startupItems.length)+' '+tr('findings'):tr('No stored startup and uploads result is available.');
+    wordpressReviewItem(c,'startup','WordPress startup and uploads check',startupSummary,startup?tr(startup):'Unknown',startup==='clean'||startup==='passed'?'is-good':startup?'is-warning':'is-unknown');
+    const coreSummary=changed||missing?number(changed)+' '+tr('Changed')+' · '+number(missing)+' '+tr('Missing'):tr('Matches official release');
+    wordpressReviewItem(c,'core','WordPress core integrity',coreSummary,changed||missing?tr('Review'):tr('Matches official release'),changed||missing?'is-warning':'is-good');
+    wordpressReviewDetails(c,w);
 }
 const SCANNER_NAMES={native:'Malware File Scanner',clamav:'ClamAV',maldet:'Maldet',heuristic:'Heuristic Malware Detection'};
 const SCAN_STATUS={done:'Completed',queued:'Queued',running:'Running',error:'Error',unknown:'Unknown'};
@@ -454,12 +721,14 @@ function barChart(rows){
     return box;
 }
 function malLegend(items){const l=el('div',null,'rpc-mal-legend');for(const it of items){if(!it.n)continue;const s=el('span',tr(it.label)+' '+number(it.n),'rpc-mal-key'),sw=el('i');sw.style.background=it.color;s.prepend(sw);l.append(s);}return l;}
-function malTile(label,value,hot){const t=el('div',null,'rpc-mal-tile'+(hot?' is-hot':''));t.append(el('span',tr(label)),el('strong',value));return t;}
-function malBoard(m,compact){
+function malTile(label,value,hot){const key=String(label).toLowerCase().replace(/\s+/g,'-');const t=el('div',null,'rpc-mal-tile rpc-mal-tile-'+key+(hot?' is-hot':''));t.append(el('span',tr(label)),el('strong',value));return t;}
+function malBoard(m,compact,showHeading=true){
     const sec=el('section',null,'rpc-mal-board'+(compact?' is-compact':'')),head=el('div',null,'rpc-mal-head');
-    head.append(el('h2',tr('Malware Scanner')));
-    if(compact&&cfg&&cfg.malwareUrl){const a=el('a',tr('Open malware scanner'),'rpc-mal-link');a.href=cfg.malwareUrl;head.append(a);}
-    sec.append(head);
+    if(showHeading){
+        head.append(el('h2',tr('Malware Scanner')));
+        if(compact&&cfg&&cfg.malwareUrl){const a=el('a',tr('Open malware scanner'),'rpc-mal-link');a.href=cfg.malwareUrl;head.append(a);}
+        sec.append(head);
+    }
     const scanners=orderScanners(m&&m.scanners);
     if(!m||!m.available||!scanners.length){sec.append(el('p',tr('No stored scan result is available.'),'rpc-note'));return sec;}
     const listed=scanners.filter(hasFindings),findings=listed.flatMap(findingList),open=findings.filter(f=>f.status==='open');
@@ -472,6 +741,7 @@ function malBoard(m,compact){
     sec.append(tiles);
     const missing=scanners.length-listed.length;
     if(missing)sec.append(el('p',number(missing)+' '+tr(missing===1?'scan has no file list':'scans have no file list'),'rpc-note'));
+    if(compact)return sec;
     if(listed.length){
         const grid=el('div',null,'rpc-mal-grid'),sevBox=el('div',null,'rpc-mal-chart'),stBox=el('div',null,'rpc-mal-chart');
         sevBox.append(el('h3',tr('By severity')),donut(SEV_KEYS.map(k=>({n:sev[k],color:SEV_COLOR[k]})),number(open.length),tr('Open findings')),malLegend(SEV_KEYS.map(k=>({n:sev[k],label:SEVERITY[k],color:SEV_COLOR[k]}))));
@@ -488,10 +758,15 @@ function malBoard(m,compact){
     sec.append(sbox);
     return sec;
 }
-function malwarePage(root,m){
-    const scanners=orderScanners(m&&m.scanners);
-    for(const r of scanners)malwareScanner(root,r);
-    root.append(malBoard(m,false));
+function malwarePage(root,s){
+    wordpressScan(root,s&&s.wordpress_integrity||{},'WordPress core');
+    const startup=card(root,'Startup & plugins');
+    startup.append(el('p',tr('No stored startup and plugin review is available for this website.'),'rpc-note'));
+    const results=card(root,'File scan results');
+    const malware=s&&s.malware||{};
+    const scanners=orderScanners(malware.scanners);
+    for(const r of scanners)malwareScanner(results,r);
+    results.append(malBoard(malware,false,false));
 }
 function malwareScanner(root,r){
     const c=card(root,SCANNER_NAMES[r.scanner]||r.scanner||'Unknown');
@@ -522,21 +797,52 @@ function malwareScanner(root,r){
     };
     c.append(chips,list);draw();
 }
-function security(root,s,view){if(view==='malware')malwarePage(root,s.malware);
+function administratorPage(root,a){
+    const changes=Array.isArray(a.recent_changes)?a.recent_changes:Array.isArray(a.changes)?a.changes:[],overview=el('section',null,'rpc-admin-overview');
+    const heading=el('div',null,'rpc-admin-heading');heading.append(el('span','!','rpc-admin-alert'),el('div',null,'rpc-admin-heading-copy'));heading.children[1].append(el('h2',tr('Admin changes')),el('p',tr('New or changed admin accounts since the last hourly scan'),'rpc-admin-subtitle'));overview.append(heading);
+    const toolbar=el('div',null,'rpc-admin-toolbar'),search=el('input');search.type='search';search.value=a.search||'';search.placeholder=tr('Search administrator changes');search.setAttribute('aria-label',tr('Search administrator changes'));toolbar.append(search);
+    const stateOf=item=>{if(item.approved===true||(item.approved&&typeof item.approved==='object'))return'approved';const value=String(item.status||'').toLowerCase();return value==='pending'||value==='approved'?value:'recorded';};
+    const hasStates=changes.some(item=>stateOf(item)!=='recorded'),filters=el('div',null,'rpc-admin-filters'),names=hasStates?['All','Pending','Approved']:['All'];
+    for(const name of names){const b=el('button',tr(name),'button rpc-admin-filter'+(name==='All'?' is-selected':''));b.type='button';b.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(x=>x.classList.remove('is-selected'));b.classList.add('is-selected');overview.querySelectorAll('.rpc-admin-change').forEach(rowNode=>{rowNode.hidden=name!=='All'&&rowNode.dataset.adminStatus!==name.toLowerCase();});});filters.append(b);}
+    toolbar.append(filters);if(Number.isFinite(Number(a.checked_at)))toolbar.append(el('span',tr('Last scan')+': '+stamp(a.checked_at),'rpc-admin-last-scan'));overview.append(toolbar);
+    const pending=Math.max(0,Number(a.pending_changes)||0),approvedCount=changes.filter(item=>stateOf(item)==='approved').length,summary=el('p',null,'rpc-admin-summary');
+    summary.textContent=changes.length&&approvedCount===changes.length&&pending===0?tr('All recorded changes approved — no pending issues.'):changes.length?tr('Recorded administrator changes')+': '+number(changes.length)+(pending?' · '+tr('Pending')+': '+number(pending):''):pending?tr('The API reports pending administrator changes, but individual event details are not available in this response.'):tr('No recorded administrator changes are available.');
+    summary.classList.add(pending?'is-pending':'is-clear');overview.append(summary);
+    const changeList=el('div',null,'rpc-admin-change-list'),changeHead=el('div',null,'rpc-admin-change-head');
+    for(const label of ['Domain','What happened','Approved','Explain'])changeHead.append(el('strong',tr(label)));
+    changeList.append(changeHead);
+    for(const item of changes){const state=stateOf(item),rowNode=el('article',null,'rpc-admin-change');rowNode.dataset.adminStatus=state;
+        const domain=el('div',null,'rpc-admin-domain');domain.append(el('strong',item.host||a.website||tr('Current website')));const what=el('div',null,'rpc-admin-what');what.append(el('strong',item.change_type||item.type||tr('Administrator change')),el('span',tr('Account')+' '+(item.username||item.login||item.name||tr('Unknown')),'rpc-admin-detail'),el('time',stamp(item.at||item.timestamp||item.changed_at||item.t),'rpc-admin-detail'));
+        if(item.detail||item.prev)what.append(el('span',(item.detail||'')+(item.prev?' · '+tr('Previously')+': '+item.prev:''),'rpc-admin-detail'));
+        const approval=el('div',null,'rpc-admin-approval');approval.append(el('strong',state==='approved'?'✓ '+tr('Approved'):state==='pending'?tr('Pending'):tr('Recorded'),state==='approved'?'is-approved':state==='pending'?'is-pending':'is-recorded'),el('span',state==='approved'?tr('Approved by RootPatrol'):state==='pending'?tr('Requires review'):tr('Status supplied by RootPatrol'),'rpc-admin-detail'));
+        const explain=el('details',null,'rpc-admin-explain');explain.append(el('summary',tr('Explain')));explain.append(el('p',item.description||item.reason||item.detail||tr('No additional explanation is available.'),'rpc-admin-detail'));
+        rowNode.append(domain,what,approval,explain);changeList.append(rowNode);}
+    if(!changes.length&&pending<=0)changeList.append(el('p',tr('No recorded administrator changes are available.'),'rpc-note'));overview.append(changeList);root.append(overview);
+    const pwned=card(root,'Pwned administrators');
+    const pwnedItems=Array.isArray(a.pwned_admins)?a.pwned_admins:Array.isArray(a.pwned)?a.pwned:[];
+    if(pwnedItems.length)table(pwned,['Administrator','Status'],pwnedItems.map(item=>[item.username||item.name||tr('Unknown'),item.status||tr('Pwned')]));
+    else if(Number.isFinite(Number(a.pwned_count)))row(pwned,'Pwned administrators',a.pwned_count);
+    else pwned.append(el('p',tr('No stored pwned administrator results are available in the current customer API response.'),'rpc-note'));
+}
+function security(root,s,view){if(view==='malware')malwarePage(root,s);
 if(['overview','reputation'].includes(view))reputation(root,s.reputation,view);
 if(view==='database')databasePage(root,s.database_health||{},s.permissions||{});
-else if(view==='overview'){const c=card(root,'Database Health');row(c,'Stored database scan',s.database_health.available?(s.database_health.scan_completed?'Completed':'Incomplete'):'No result available');row(c,'Last checked',stamp(s.database_health.checked_at));}
-if(['overview','administrators'].includes(view)){const c=card(root,'Administrator Security');row(c,'Unreviewed administrator changes',s.administrator_security.available?s.administrator_security.pending_changes:null);}
-if(view==='wordpress')wordpressScan(root,s.wordpress_integrity||{});
+else if(view==='overview'){const c=card(root,'Database Health');row(c,'Stored database scan',s.database_health.available?(s.database_health.scan_completed?'Completed':'Incomplete'):'No result available');row(c,'Last checked',stamp(s.database_health.checked_at));const cleanup=card(root,'Database cleanup');cleanup.append(cleanupPrediction(s.database_health,s.database_health));}
+if(view==='administrators')administratorPage(root,s.administrator_security||{});
+else if(view==='overview'){const c=card(root,'Administrator Security');row(c,'Unreviewed administrator changes',s.administrator_security.available?s.administrator_security.pending_changes:null);}
+if(view==='wordpress')wordpressReview(root,s.wordpress_integrity||{});
 else if(view==='overview'){const c=card(root,'WordPress integrity');row(c,'Core file changes',s.wordpress_integrity.available?s.wordpress_integrity.changed:null);row(c,'Missing core files',s.wordpress_integrity.available?s.wordpress_integrity.missing:null);}}
 
 function render(root,data){
     root._rpcData=data;root.replaceChildren();root.dataset.theme=darkBackground(root.parentElement)?'dark':'light';timezone=data.uptime.timezone||'UTC';
+    if(root._rpcAutoRefresh){clearInterval(root._rpcAutoRefresh);root._rpcAutoRefresh=null;}
+    if(root.dataset.rpcView==='uptime'){const refreshRange=root._rpcRange===0?900:root._rpcRange||86400,refreshMs=refreshRange<=3600?120000:refreshRange<=86400?300000:600000;root._rpcAutoRefresh=setInterval(()=>{if(document.body.contains(root)&&root.getAttribute('aria-busy')!=='true')load(root);},refreshMs);}
     const view=root.dataset.rpcView,header=el('div',null,'rpc-toolbar');header.append(el('p',data.website,'rpc-website'));
     if(view!=='widget'){const refresh=el('button',tr('Refresh data'),'button rpc-refresh');refresh.type='button';refresh.addEventListener('click',()=>load(root));header.append(refresh);}
     root.append(header);
     if(view==='widget'){uptime(root,data.uptime,true,data);return;}
-    if(view==='uptime'||view==='overview')uptime(root,data.uptime,false,data);
+    if(view==='uptime')uptime(root,data.uptime,false,data);
+    if(view==='overview')uptime(root,data.uptime,true,data);
     if(view==='overview')root.append(malBoard(data.security&&data.security.malware,true));
     if(view==='overview'&&['infected','suspicious'].includes(data.security.reputation.status)){const warning=el('p',tr('Vendor warnings detected'),'notice notice-warning');warning.setAttribute('role','status');root.append(warning);}
     if(view==='overview'){const more=el('details',null,'rpc-other-security');more.append(el('summary',tr('Other website security information')));security(more,data.security,view);root.append(more);}else security(root,data.security,view);
@@ -545,6 +851,7 @@ function render(root,data){
 }
 async function load(root,chosenDay){
     const day=typeof chosenDay==='string'?chosenDay:(root.dataset.rpcDay||'');root.dataset.rpcDay=day;
+    if(day){root._rpcRange=86400;root._rpcZoom=null;}
     const seq=(root._rpcSequence||0)+1;root._rpcSequence=seq;
     root.setAttribute('aria-busy','true');root.querySelectorAll('.rpc-day-controls button,.rpc-date,.rpc-refresh,.rpc-dayblock').forEach(n=>n.disabled=true);
     try{const fields={action:'rootpatrol_connect_read',nonce:cfg.nonce};if(day)fields.day=day;

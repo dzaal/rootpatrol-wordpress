@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RootPatrol Connect
  * Description: View your hosting provider's existing RootPatrol security and uptime results.
- * Version: 0.7.5
+ * Version: 0.7.45
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Microscience
@@ -12,7 +12,7 @@
 if (!defined('ABSPATH')) exit;
 final class RootPatrol_Connect
 {
-    const VERSION='0.7.5';
+    const VERSION='0.7.45';
     const OPTION='rootpatrol_connect_connection';
     const CAPABILITY='manage_options';
     private static $pages=['overview'=>'Overview','uptime'=>'Uptime Monitor','malware'=>'Malware Scanner','wordpress'=>'WordPress','reputation'=>'Website Reputation','database'=>'Database scan','administrators'=>'Administrator Security','settings'=>'Settings'];
@@ -27,12 +27,12 @@ final class RootPatrol_Connect
     }
     public static function menu()
     {
-        add_menu_page('RootPatrol '.self::VERSION,'RootPatrol '.self::VERSION,self::CAPABILITY,'rootpatrol-connect',[__CLASS__,'page'],'dashicons-shield',81);
+        add_menu_page('RootPatrol','RootPatrol',self::CAPABILITY,'rootpatrol-connect',[__CLASS__,'page'],'dashicons-shield',81);
         foreach(self::$pages as $key=>$label)add_submenu_page('rootpatrol-connect',__($label,'rootpatrol-connect'),__($label,'rootpatrol-connect'),self::CAPABILITY,$key==='overview'?'rootpatrol-connect':'rootpatrol-connect-'.$key,[__CLASS__,'page']);
     }
     public static function widget()
     {
-        if(current_user_can(self::CAPABILITY))wp_add_dashboard_widget('rootpatrol-connect-widget','RootPatrol '.self::VERSION,[__CLASS__,'widgetContent']);
+        if(current_user_can(self::CAPABILITY))wp_add_dashboard_widget('rootpatrol-connect-widget','RootPatrol',[__CLASS__,'widgetContent']);
     }
     public static function widgetContent()
     {
@@ -54,7 +54,7 @@ final class RootPatrol_Connect
         $key=$slug==='rootpatrol-connect'?'overview':str_replace('rootpatrol-connect-','',$slug);
         if(!isset(self::$pages[$key]))wp_die(esc_html__('Page unavailable','rootpatrol-connect'));
         echo '<div class="wrap rpc-page"><h1>RootPatrol '.esc_html(self::VERSION).' · '.esc_html(__(self::$pages[$key],'rootpatrol-connect')).'</h1>';
-        $description=in_array($key,['overview','uptime'],true)?'Availability, response times and incidents from your existing website monitoring.':'Security and uptime measurements from your hosting provider.';
+        $description=$key==='uptime'?'Availability, response times and incidents from your existing website monitoring.':($key==='overview'?'Security, uptime and reputation summaries from your hosting provider.':'Security and uptime measurements from your hosting provider.');
         echo '<p>'.esc_html(__($description,'rootpatrol-connect')).'</p>';
         echo '<div class="rpc-root" data-rpc-view="'.esc_attr($key).'"><p role="status">'.esc_html__('Loading website status…','rootpatrol-connect').'</p></div></div>';
     }

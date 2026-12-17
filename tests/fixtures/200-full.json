@@ -1899,6 +1899,11 @@
         "expires_at": 1802624000,
         "hostname_matches": true,
         "valid_from": 1794848000,
+        "issuer": "Let's Encrypt",
+        "alternative_names": [
+          "example.test",
+          "www.example.test"
+        ],
         "days_remaining": 60,
         "stale": false
       },
@@ -2335,16 +2340,98 @@
       "wordpress_integrity": {
         "available": true,
         "changed": 0,
-        "missing": 1
+        "missing": 1,
+        "plugin_checksums": {
+          "matched": 1,
+          "total": 1,
+          "items": [
+            {
+              "plugin": "example-plugin",
+              "version": "1.2.3",
+              "status": "match"
+            }
+          ]
+        },
+        "security_measures": {
+          "enabled": 12,
+          "total": 19,
+          "items": [
+            {
+              "name": "Disable file editing",
+              "enabled": true,
+              "reason": "Enabled by the site configuration."
+            }
+          ]
+        },
+        "startup_uploads": [
+          {
+            "type": "uploads",
+            "path": "wp-content/uploads",
+            "status": "clean",
+            "reason": "No executable files found."
+          }
+        ],
+        "files": [
+          {
+            "file": "wp-admin/example.php",
+            "status": "missing"
+          }
+        ]
       },
       "database_health": {
         "available": true,
         "checked_at": 1797400000,
-        "scan_completed": true
+        "scan_completed": true,
+        "status": "approved",
+        "signals": {
+          "keywords": 0,
+          "scripts": 2,
+          "links_review": 0,
+          "phishing_signals": 0
+        },
+        "rows_checked": {
+          "options": 376,
+          "posts": 309,
+          "postmeta": 992,
+          "comments": 0
+        },
+        "duration_ms": 52,
+        "rows_scanned": 1677,
+        "cleanup": {
+          "bytes": 2600,
+          "percent": 0.1
+        },
+        "storage_breakdown": {
+          "pages": 496200,
+          "posts": 68600,
+          "comments_online": 25600,
+          "comments_offline": 69200,
+          "cleanable_comments": 1200,
+          "settings": 7200000,
+          "cleanable": 51600,
+          "plugins": 23600000,
+          "logs": 8200000,
+          "other": 1100000,
+          "cleanable_revisions": 518100,
+          "total_bytes": 40900000
+        }
       },
       "administrator_security": {
         "available": true,
-        "pending_changes": 1
+        "pending_changes": 1,
+        "pwned_admins": [
+          {
+            "username": "admin",
+            "status": "Pwned"
+          }
+        ],
+        "recent_changes": [
+          {
+            "username": "admin",
+            "change_type": "Password changed",
+            "at": 1797400000
+          }
+        ]
       },
       "permissions": {
         "request_scan": false,

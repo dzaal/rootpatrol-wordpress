@@ -152,7 +152,7 @@ const php = fs.readFileSync(path.join(rootDir, 'rootpatrol-connect.php'), 'utf8'
 assert.ok(!php.includes("'bots'"), 'bots page must be gone');
 assert.ok(php.includes("'wordpress'=>'WordPress'"), 'WordPress page must be registered');
 assert.ok(php.includes("RootPatrol '.esc_html(self::VERSION)"), 'page heading must show the plugin version');
-assert.ok(php.includes("'RootPatrol '.self::VERSION"), 'admin menu must show the plugin version');
+assert.ok(php.includes("add_menu_page('RootPatrol','RootPatrol'"), 'admin menu must hide the plugin version');
 assert.ok(php.includes("($data['schema']??0)!==1"), 'unknown schema stays unrendered');
 
 let rendered = 0;
@@ -173,15 +173,24 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
     for (const banned of BANNED) assert.ok(!text.includes(banned), file + ' ' + view + ' shows ' + banned);
     const titles = headings(root);
     if (view === 'wordpress') {
-      assert.ok(titles.includes('WordPress scan'), file + ' wordpress page');
+      assert.ok(titles.includes('WordPress file review'), file + ' wordpress page');
+      assert.ok(root.querySelectorAll('.rpc-wp-review-item').length === 4, file + ' wordpress review rows');
+      if (file === '200-full.json') {
+        assert.ok(root.querySelectorAll('.rpc-wp-detail').length >= 4, file + ' wordpress detail sections');
+        assert.ok(root.querySelectorAll('.rpc-wp-detail').every(node => node.tagName === 'DETAILS'), file + ' wordpress findings are collapsible');
+        assert.ok(text.includes('example-plugin') && text.includes('Disable file editing') && text.includes('wp-content/uploads') && text.includes('wp-admin/example.php'), file + ' wordpress findings');
+      }
       assert.ok(!titles.includes('Malware Scanner') && !titles.includes('Database scan'), file + ' wordpress page is only WordPress');
+      assert.ok(root.querySelector('.rpc-wp-logo') && root.querySelectorAll('.rpc-wp-review-item').length === 4, file + ' wordpress branding and review items');
+      if (file === '200-full.json') assert.ok(root.querySelectorAll('.rpc-wp-detail').length >= 4, file + ' wordpress clickable detail sections');
     }
     if (view === 'malware') {
       assert.ok(!titles.includes('WordPress integrity') && !titles.includes('WordPress scan'), file + ' malware page repeats WordPress');
       if (file === '200-empty.json') assert.ok(text.includes('No stored scan result is available.'), file);
       if (file === '200-full.json') {
+        assert.ok(titles.includes('WordPress core') && titles.includes('Startup & plugins') && titles.includes('File scan results'), file + ' malware sections');
         assert.ok(titles.includes('Malware File Scanner') && titles.includes('ClamAV') && titles.includes('Maldet') && titles.includes('Heuristic Malware Detection'), file);
-        assert.ok(root.children.findIndex(c => c.className === 'rpc-card') < root.children.findIndex(c => c.className === 'rpc-mal-board'), file + ' findings precede summary charts');
+        assert.ok(root.querySelector('.rpc-mal-board'), file + ' malware summary charts');
         assert.ok(text.includes('dk-legacy [2]') && text.includes('dk-legacy/wp-x.php'), file);
         assert.ok(text.includes('The file list is not available for this scan.'), file + ' running scan');
         assert.ok(text.includes('1 file is not shown'), file);
@@ -192,15 +201,61 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
         assert.ok(!text.includes('No findings in the stored scan.'), file + ' must not read a missing list as zero');
       }
     }
-    if (view === 'overview' && file === '200-full.json') assert.ok(!text.includes('dk-legacy/wp-x.php'), 'overview stays a summary');
+    if (view === 'overview' && file === '200-full.json') {
+      assert.ok(!text.includes('dk-legacy/wp-x.php'), 'overview stays a summary');
+      assert.ok(root.querySelector('.rpc-cleanup-prediction'), file + ' overview cleanup graph');
+      assert.ok(text.includes('Potentially reclaimable'), file + ' overview cleanup summary');
+    }
     if (view === 'database') {
       assert.ok(titles.includes('Database scan'), file + ' database page');
+      assert.ok(titles.includes('Database cleanup') && titles.includes('Database information') && titles.includes('How the data is stored'), file + ' database panels');
+      assert.ok(root.querySelector('.rpc-db-masonry'), file + ' database masonry layout');
+      assert.ok(root.querySelectorAll('.rpc-storage-chart').length >= 1, file + ' database graph at top');
+      if (file === '200-full.json') {
+        assert.ok(root.querySelectorAll('.rpc-storage-segment').length >= 3, file + ' interactive storage segments');
+        assert.ok(root.querySelectorAll('.rpc-db-storage-item').length >= 3, file + ' interactive storage labels');
+        assert.ok(root.querySelector('.rpc-cleanup-prediction'), file + ' cleanup prediction');
+        assert.ok(root.querySelector('.rpc-cleanup-ring') && root.querySelectorAll('.rpc-cleanup-tile').length >= 1, file + ' cleanup ring and tiles');
+        assert.ok(root.querySelector('.rpc-cleanup-settings'), file + ' collapsed cleanup settings');
+      }
+      if (file === '200-full.json') assert.ok(text.includes('Comments') && text.includes('Plugin data') && text.includes('Database size') && text.includes('Rows scanned'), file + ' database explanation');
       assert.ok(!titles.includes('WordPress scan'), file + ' database page repeats WordPress');
     }
+    if (view === 'administrators') {
+      assert.ok(titles.includes('Pwned administrators') && root.querySelector('.rpc-admin-overview'), file + ' administrator overview panels');
+      if (file === '200-full.json') assert.ok(text.includes('Password changed') && text.includes('Pwned'), file + ' administrator details');
+    }
     if (view === 'overview') {
+      assert.ok(titles.includes('Uptime Monitor'), file + ' overview uptime widget');
+      assert.ok(!titles.includes('Response time'), file + ' overview must not render uptime detail');
+      assert.ok(root.querySelector('.rpc-overview-tiles'), file + ' overview uptime tiles');
       assert.ok(titles.includes('WordPress integrity'), file + ' overview summary');
       assert.ok(titles.includes('Malware Scanner'), file + ' overview malware summary');
       assert.ok(!titles.includes('WordPress scan'), file + ' overview keeps the short card');
+      assert.ok(root.querySelectorAll('.rpc-tile-link').length === 4, file + ' overview uptime tiles link to uptime');
+      assert.ok(root.querySelector('.rpc-overview-response'), file + ' overview today response graph');
+      assert.ok(root.querySelector('.rpc-tile-mini'), file + ' overview response mini tile');
+      assert.ok(root.querySelector('.rpc-tile-mini').tagName === 'A', file + ' overview response tile links to uptime');
+      assert.ok(root.querySelector('.rpc-widget-http-status'), file + ' overview HTTP status');
+      if (file === '200-full.json') {
+        const malwareWidget = root.querySelector('.rpc-mal-board');
+        assert.ok(malwareWidget && !malwareWidget.querySelector('.rpc-mal-chart'), file + ' overview malware widget stays compact');
+        assert.ok(text.includes('100%') && text.includes('99.86%') && !text.includes('100.000%') && !text.includes('99.861%'), file + ' overview percentages use at most two decimals');
+      }
+    }
+    if (view === 'uptime') {
+      assert.ok(root.querySelectorAll('.rpc-range-button').length === 8, file + ' uptime range buttons');
+      assert.ok(root.textContent.includes('LIVE'), file + ' uptime live button');
+      assert.ok(root.querySelector('.rpc-incidents'), file + ' uptime downtime report');
+      assert.ok(root.querySelector('.rpc-incident-list') || root.textContent.includes('No recorded incidents'), file + ' downtime list');
+      if (file === '200-full.json') {
+        assert.ok(root.querySelector('.rpc-rt-average'), file + ' uptime average line');
+        assert.ok(root.querySelector('.rpc-rt-average-annotation'), file + ' uptime average annotation');
+        assert.ok(root.querySelector('.rpc-certificate') && root.textContent.includes("Let's Encrypt") && root.textContent.includes('Alternative names'), file + ' uptime certificate card');
+        assert.ok(root.querySelector('.rpc-rt-vgrid'), file + ' uptime vertical grid');
+        assert.ok(root.textContent.includes('Click and drag across the timeline to zoom in.'), file + ' uptime drag hint');
+      }
+      if (root.querySelector('.rpc-dayblocks')) assert.ok(root.querySelectorAll('.rpc-dayblock').length <= 30, file + ' uptime bar capped at 30 days');
     }
     if (view === 'settings') assert.ok(titles.includes('Hosting connection'), file + ' settings');
     rendered++;

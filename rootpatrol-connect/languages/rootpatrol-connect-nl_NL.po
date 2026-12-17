@@ -271,6 +271,24 @@ msgstr "Responstijd"
 msgid "SSL certificate"
 msgstr "SSL-certificaat"
 
+msgid "RootPatrol WordPress review"
+msgstr "RootPatrol WordPress-controle"
+
+msgid "Certificate of website security"
+msgstr "Certificaat voor websitebeveiliging"
+
+msgid "Issued by"
+msgstr "Uitgegeven door"
+
+msgid "Alternative names"
+msgstr "Alternatieve namen"
+
+msgid "Hostname mismatch"
+msgstr "Hostnaam komt niet overeen"
+
+msgid "Valid"
+msgstr "Geldig"
+
 msgid "Certificate information"
 msgstr "Certificaatinformatie"
 
@@ -897,8 +915,254 @@ msgstr "Scanners voltooid"
 msgid "Open malware scanner"
 msgstr "Malwarescanner openen"
 
+msgid "WordPress core"
+msgstr "WordPress-core"
+
+msgid "Startup & plugins"
+msgstr "Opstarten en plugins"
+
+msgid "File scan results"
+msgstr "Resultaten van bestandsscans"
+
+msgid "No stored startup and plugin review is available for this website."
+msgstr "Er is geen opgeslagen controle van opstartonderdelen en plugins beschikbaar voor deze website."
+
+msgid "Database information"
+msgstr "Database-informatie"
+
+msgid "How the data is stored"
+msgstr "Hoe de data wordt opgeslagen"
+
+msgid "No database information is available in the current customer API response."
+msgstr "Er is geen database-informatie beschikbaar in de huidige klant-API-response."
+
+msgid "No storage breakdown is available in the current customer API response."
+msgstr "Er is geen opslagverdeling beschikbaar in de huidige klant-API-response."
+
+msgid "Database analysis"
+msgstr "Database-analyse"
+
+msgid "Storage breakdown"
+msgstr "Opslagverdeling"
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "Posts"
+msgstr "Berichten"
+
+msgid "Comments online"
+msgstr "Online reacties"
+
+msgid "Comments offline"
+msgstr "Offline reacties"
+
+msgid "Cleanable comments & pings"
+msgstr "Opschoonbare reacties en pings"
+
+msgid "Settings & metadata"
+msgstr "Instellingen en metadata"
+
+msgid "Cleanable metadata & caches"
+msgstr "Opschoonbare metadata en caches"
+
+msgid "Plugin data"
+msgstr "Plug-ingegevens"
+
+msgid "Logs & statistics"
+msgstr "Logs en statistieken"
+
+msgid "Other data"
+msgstr "Overige gegevens"
+
+msgid "Cleanable: revisions, drafts & trash"
+msgstr "Opschoonbaar: revisies, concepten en prullenbak"
+
+msgid "Stored cleanup totals"
+msgstr "Opgeslagen opschoontotalen"
+
+msgid "Potentially reclaimable"
+msgstr "Potentieel vrij te maken"
+
+msgid "of database size"
+msgstr "van de databasegrootte"
+
+msgid "of cleanup total"
+msgstr "van het opschoontotaal"
+
+msgid "reclaimable"
+msgstr "vrij te maken"
+
+msgid "WordPress file review"
+msgstr "WordPress-bestandscontrole"
+
+msgid "WordPress.org plugin checksums"
+msgstr "WordPress.org-controlesommen voor plugins"
+
+msgid "View results per plugin →"
+msgstr "Bekijk resultaten per plugin →"
+
+msgid "match official releases"
+msgstr "komt overeen met officiële releases"
+
+msgid "of"
+msgstr "van"
+
+msgid "enabled"
+msgstr "ingeschakeld"
+
+msgid "findings"
+msgstr "bevindingen"
+
+msgid "No stored checksum result is available."
+msgstr "Er is geen opgeslagen controlesomresultaat beschikbaar."
+
+msgid "Security measures"
+msgstr "Beveiligingsmaatregelen"
+
+msgid "No stored security-measure result is available."
+msgstr "Er is geen opgeslagen resultaat voor beveiligingsmaatregelen beschikbaar."
+
+msgid "WordPress startup and uploads check"
+msgstr "Controle van WordPress-opstart en uploads"
+
+msgid "No stored startup and uploads result is available."
+msgstr "Er is geen opgeslagen resultaat voor opstart en uploads beschikbaar."
+
+msgid "Clean"
+msgstr "Schoon"
+
+msgid "Matches official release"
+msgstr "Komt overeen met officiële release"
+
+msgid "Stored core differences require review."
+msgstr "Opgeslagen verschillen in corebestanden moeten worden gecontroleerd."
+
+msgid "Plugin checksum findings"
+msgstr "Bevindingen plugin-controlesommen"
+
+msgid "Security measure findings"
+msgstr "Bevindingen beveiligingsmaatregelen"
+
+msgid "Startup and uploads findings"
+msgstr "Bevindingen opstart en uploads"
+
+msgid "Core integrity findings"
+msgstr "Bevindingen core-integriteit"
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Storage categories are estimates from the stored database analysis."
+msgstr "Opslagcategorieën zijn schattingen uit de opgeslagen database-analyse."
+
+msgid "Application"
+msgstr "Applicatie"
+
+msgid "Database size"
+msgstr "Databasegrootte"
+
+msgid "Rows scanned"
+msgstr "Gescande rijen"
+
+msgid "Needs review"
+msgstr "Controle nodig"
+
+msgid "Scan status"
+msgstr "Scanstatus"
+
+msgid "Database rows checked"
+msgstr "Gecontroleerde databaseregels"
+
+msgid "Scan duration"
+msgstr "Scanduur"
+
+msgid "Estimated cleanup"
+msgstr "Geschatte opschoning"
+
+msgid "Pwned administrators"
+msgstr "Gehackte beheerders"
+
+msgid "Recent administrator changes"
+msgstr "Recente beheerderswijzigingen"
+
+msgid "No stored pwned administrator results are available in the current customer API response."
+msgstr "Er zijn geen opgeslagen resultaten over gehackte beheerders beschikbaar in de huidige klant-API-response."
+
+msgid "The current customer API provides the count only; individual administrator changes are not available yet."
+msgstr "De huidige klant-API levert alleen het aantal; afzonderlijke beheerderswijzigingen zijn nog niet beschikbaar."
+
 msgid "scan has no file list"
 msgstr "scan heeft geen bestandslijst"
 
 msgid "scans have no file list"
 msgstr "scans hebben geen bestandslijst"
+
+msgid "Admin changes"
+msgstr "Beheerderswijzigingen"
+
+msgid "New or changed admin accounts since the last hourly scan"
+msgstr "Nieuwe of gewijzigde beheerdersaccounts sinds de laatste uurscan"
+
+msgid "Search administrator changes"
+msgstr "Beheerderswijzigingen zoeken"
+
+msgid "Pending"
+msgstr "In behandeling"
+
+msgid "Scan now"
+msgstr "Nu scannen"
+
+msgid "Last scan"
+msgstr "Laatste scan"
+
+msgid "Pending administrator changes require review."
+msgstr "Beheerderswijzigingen in behandeling moeten worden gecontroleerd."
+
+msgid "All recorded changes approved — no pending issues."
+msgstr "Alle geregistreerde wijzigingen zijn goedgekeurd — geen openstaande problemen."
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Administrator change"
+msgstr "Beheerderswijziging"
+
+msgid "Trusted address"
+msgstr "Vertrouwd adres"
+
+msgid "Requires review"
+msgstr "Controle nodig"
+
+msgid "Explain"
+msgstr "Uitleg"
+
+msgid "No additional explanation is available."
+msgstr "Er is geen aanvullende uitleg beschikbaar."
+
+msgid "No recorded administrator changes are available."
+msgstr "Er zijn geen geregistreerde beheerderswijzigingen beschikbaar."
+
+msgid "Recorded administrator changes"
+msgstr "Geregistreerde beheerderswijzigingen"
+
+msgid "Approved by RootPatrol"
+msgstr "Goedgekeurd door RootPatrol"
+
+msgid "Status supplied by RootPatrol"
+msgstr "Status aangeleverd door RootPatrol"
+
+msgid "Previously"
+msgstr "Eerder"
+
+msgid "The API reports pending administrator changes, but individual event details are not available in this response."
+msgstr "De API meldt openstaande beheerderswijzigingen, maar afzonderlijke gebeurtenisdetails zijn niet beschikbaar in deze response."
+
+msgid "Domain"
+msgstr "Domein"
+
+msgid "What happened"
+msgstr "Wat er is gebeurd"

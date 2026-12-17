@@ -1,5 +1,173 @@
 # Changes
 
+## 0.7.45 — 2026-12-17
+- Made WordPress review rows clickable with linked expandable detail sections and explicit status states.
+- Added the official WordPress mark and RootPatrol-style subsection icons.
+
+## 0.7.44 — 2026-12-17
+- Overview uptime percentages now show at most two decimal places; whole percentages such as 100% omit decimals.
+
+## 0.7.43 — 2026-12-17
+- Moved the uptime average line above the response trace and added an arrowed average annotation.
+- Added an official-style SSL certificate card over the graph for issuer, validity, and alternative names.
+
+## 0.7.42 — 2026-12-17
+- Added a circular reclaimable-space graph for database cleanup, including tiny values such as 579 bytes / 0%.
+- Added colorful cleanup tiles with numeric amounts and category shares.
+
+## 0.7.41 — 2026-12-17
+- Enlarged the database storage legend.
+- Clarified cleanup prediction with a reclaimable-space total, proportional bars, and percentages.
+- Added the cleanup-capacity graph to Overview.
+
+## 0.7.40 — 2026-12-17
+- WordPress review summary rows now show truthful checksum, security-measure, startup finding, and changed/missing core totals.
+
+## 0.7.39 — 2026-12-17
+- Fixed the storage ring segments being displaced from the common center by removing the CSS transform-origin override from the SVG circles.
+
+## 0.7.38 — 2026-12-17
+- Corrected the database storage SVG to use RootPatrol's exact `-48 -6 216 132` viewBox and removed the extra background ring that distorted the breakdown chart.
+
+## 0.7.37 — 2026-12-17
+- Database cleanup now uses the real stored cleanup totals when detailed option rows are not supplied, avoiding false zero values.
+- Storage percentages use the RootPatrol three-decimal presentation, with `<1%` for very small slices.
+
+## 0.7.36 — 2026-12-17
+- Administrator changes now use a reference-style column header and show the approved summary only when every displayed event is explicitly approved by the API.
+
+## 0.7.35 — 2026-12-17
+- Matched the database storage graph to RootPatrol’s ring layout with side callouts, fixed sizing, and a shared legend.
+- Removed fabricated administrator approval states and fake scan actions; only statuses and event details supplied by RootPatrol are shown.
+- Hid the plugin version from the WordPress left navigation label.
+
+## 0.7.34 — 2026-12-17
+- Database cards now use a two-column masonry-style layout, with each column limited to half the available width and a single column on narrow screens.
+
+## 0.7.33 — 2026-12-17
+- Redesigned Administrator Security as a read-only admin-changes overview with scan status, filters, approval state, and expandable explanations.
+
+## 0.7.32 — 2026-12-17
+- Main uptime response trace is dashed in the foreground.
+- Outage labels show downtime and duration and link to the downtime report.
+- Added an explicit click-drag zoom hint to the main timeline.
+
+## 0.7.31 — 2026-12-17
+- Removed the 1wk and 1mo uptime graph range buttons.
+
+## 0.7.30 — 2026-12-17
+- Overview uptime status now explicitly shows Online/Offline with the HTTP status code.
+- Main response graphs mark every failed check with a red vertical outage line.
+
+## 0.7.29 — 2026-12-17
+- Uptime graphs use a fixed 0–7 second Y scale, dotted average lines, and hourly/daily vertical gridlines.
+- Response metrics below the graph are larger.
+- LIVE is outlined when the timeline ends now.
+- Overview now links its thicker-line mini graph to Uptime Monitor and shows the last hour.
+
+## 0.7.28 — 2026-12-17
+- Daily selections now use a full 24-hour timeline.
+- Downtime is marked in red with duration labels; the bottom report is a list only, and incident clicks open the detailed report with screenshots.
+- Drag zoom is constrained to a minimum 15-minute window.
+- 48h and longer period buttons return to the current ending-now timeline.
+- Auto-refresh cadence follows the selected period: 2, 5, or 10 minutes.
+
+## 0.7.27 — 2026-12-17
+- Enlarged and uncropped the database storage chart with larger labels and legend typography.
+- Added a read-only database cleanup prediction graph.
+- Collapsed cleanup controls under a Cleanup settings disclosure.
+
+## 0.7.26 — 2026-12-17
+- Overview now shows only today's response-time measurements in a compact mini tile within the uptime KPI row.
+
+## 0.7.25 — 2026-12-17
+- Uptime report day selector now shows the latest 30 days in one larger, color-coded row.
+
+## 0.7.24 — 2026-12-17
+- Uptime main graph now marks downtime with red boundaries and start/stop times.
+- Added drag-to-zoom with selected start/end timestamps and timezone-aware day/date labels.
+- Added a linked Downtime diagram/report, localized downtime timestamps, and a 12-hour response-time graph on Overview.
+- All Overview uptime tiles now link to Uptime Monitor.
+- WordPress findings are categorized in collapsible sections.
+
+## 0.7.23 — 2026-12-17
+
+- WordPress review now displays all available read-only checksum, security-measure, startup/uploads, and core-integrity findings from the customer API.
+
+## 0.7.22 — 2026-12-17
+
+- Uptime Monitor now refreshes automatically every 2.5 minutes and provides 15m, 30m, 1h, 3h, 6h, 24h, 48h, 1wk, 1mo and LIVE timeline controls with client-side zooming.
+
+## 0.7.21 — 2026-12-17
+
+- Database storage chart segments and legend rows now interact on hover: the matching category is highlighted, slightly pulled outward, and given a soft shadow while other segments are dimmed.
+
+## 0.7.20 — 2026-12-17
+
+- Database storage chart percentages are rounded to whole values and its labeled callouts stay within the panel boundaries.
+
+## 0.7.19 — 2026-12-17
+
+- Administrator Security now renders bounded pwned-administrator results and recent administrator changes when supplied by the customer API, while retaining safe unavailable states otherwise.
+
+## 0.7.18 — 2026-12-17
+
+- Added a WordPress file review dashboard matching the supplied reference: plugin checksums, security measures, startup/uploads checks, and core integrity.
+
+## 0.7.17 — 2026-12-17
+
+- The storage breakdown now matches the supplied reference more closely: labeled donut callouts, centered total, and detailed rows for online/offline comments, cleanable comments, metadata, plugin data, logs, other data, and cleanable revisions/drafts/trash.
+
+## 0.7.16 — 2026-12-17
+
+- The “How the data is stored” panel now consistently renders its Storage breakdown chart and legend when storage data is nested under the stored database analysis.
+
+## 0.7.15 — 2026-12-17
+
+- Database information now explains the circular storage chart with safe application, scan, size, and row metrics alongside the category legend.
+
+## 0.7.14 — 2026-12-17
+
+- Database storage analysis now shows byte amounts and percentages for pages, posts, comments, settings, cleanable metadata and caches, plugin data, logs and statistics, and other data when supplied by the customer API.
+
+## 0.7.13 — 2026-12-17
+
+- Database page now supports the full safe analysis summary: scan state, indicator counts, checked-row totals, scan duration and estimated cleanup, alongside the circular graphs and cleanup options.
+- Database identifiers and other sensitive internals remain excluded; the customer API request is documented for the safe fields.
+
+## 0.7.12 — 2026-12-17
+
+- Database analysis and storage-breakdown circular graphs now appear at the top of the Database page, above scan and cleanup panels.
+
+## 0.7.11 — 2026-12-17
+
+- Database information now includes a circular analysis graph that supports safe storage categories when supplied by the customer API and shows a clear unavailable state otherwise.
+
+## 0.7.10 — 2026-12-17
+
+- Administration Security now has dedicated Pwned administrators and Recent administrator changes panels.
+- The current pending-change count remains visible; detail lists stay explicitly unavailable until the customer API exposes them.
+
+## 0.7.9 — 2026-12-17
+
+- Database page now uses a compact dashboard layout with colored severity tiles, a separate cleanup panel, and dedicated database information/storage panels.
+- Database information and storage breakdown remain explicitly unavailable until safely exposed by the customer API.
+
+## 0.7.8 — 2026-12-17
+
+- Overview uptime now uses compact colored tiles for the primary period percentages.
+- The Overview Malware Scanner widget now keeps only its primary colored tiles and link, removing the larger charts and scanner-status panel.
+
+## 0.7.7 — 2026-12-17
+
+- Malware Scanner is organized into dedicated WordPress core, Startup & plugins, and File scan results sections.
+- Startup and plugin review is shown as unavailable until the customer API exposes those read-only fields.
+
+## 0.7.6 — 2026-12-17
+
+- Overview now uses a compact uptime widget with the current status, four uptime periods and a link to the full Uptime Monitor page; the full response-time and incident view remains on Uptime Monitor.
+- Clean up the Overview description so it describes the complete summary page instead of the uptime detail page.
+
 ## 0.7.5 — 2026-12-17
 
 - Malware Scanner shows each scanner's stored findings before the summary charts, so file paths and statuses are visible immediately when the page opens.

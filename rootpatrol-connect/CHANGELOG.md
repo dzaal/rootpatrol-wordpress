@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.57 — 2026-12-17
+- Classified Overview traffic by bot type with distinct labels, RootPatrol category colors and colored type chips for good bots, bad bots and visitors.
+
 ## 0.7.56 — 2026-12-17
 - Added an Overview traffic mix section inspired by the supplied reference: Bad Bots, Good Bots and Human cards with compact custom icons, percentages, year-over-year deltas when available, and explanations of bot categories.
 

@@ -232,6 +232,10 @@
 .rpc-root .rpc-overview-mix-card.is-bad .rpc-overview-mix-percent{color:#111}
 .rpc-root .rpc-overview-mix-card.is-good .rpc-overview-mix-percent{color:#8fc27b}
 .rpc-root .rpc-overview-mix-card.is-human .rpc-overview-mix-percent{color:#2d5be3}
+.rpc-root .rpc-overview-mix-types{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%;min-height:26px;margin-top:8px}
+.rpc-root .rpc-overview-mix-type{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #dfe4dc;border-radius:999px;background:#f8faf8;color:#52623b;font-size:10px;line-height:1.1}
+.rpc-root .rpc-overview-mix-type i{width:7px;height:7px;flex:none;border-radius:50%;border:1px solid rgba(15,23,42,.25)}
+.rpc-root .rpc-overview-mix-type-empty{color:#64748b;font-size:10px}
 .rpc-root .rpc-overview-mix-bar{display:flex;align-items:center;gap:8px;width:calc(100% + 20px);min-height:56px;margin-top:12px;padding:8px 10px;box-sizing:border-box;color:#fff}
 .rpc-root .rpc-overview-mix-card.is-bad .rpc-overview-mix-bar{background:#111}
 .rpc-root .rpc-overview-mix-card.is-good .rpc-overview-mix-bar{background:#8fc27b}
@@ -240,6 +244,7 @@
 .rpc-root .rpc-overview-mix-change{font-size:16px;white-space:nowrap}
 .rpc-root[data-theme=dark] .rpc-overview-bot-mix,.rpc-root[data-theme=dark] .rpc-overview-mix-card{background:#202a24;border-color:#445044}
 .rpc-root[data-theme=dark] .rpc-overview-mix-head h2,.rpc-root[data-theme=dark] .rpc-overview-mix-label{color:#f1f5e8}
+.rpc-root[data-theme=dark] .rpc-overview-mix-type{background:#29352c;border-color:#526252;color:#dbe8d5}
 .rpc-root .rpc-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 .rpc-root .rpc-overview-grid>.rpc-card{margin:0;min-width:0}
 .rpc-root .rpc-rep-flagged-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}

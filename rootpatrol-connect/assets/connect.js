@@ -1604,7 +1604,13 @@ function overviewMixIcon(kind){
 }
 function overviewBotMix(root,data){
     const security=data.security||{},b=(security.bots&&typeof security.bots==='object')?security.bots:(security.bot_protection&&typeof security.bot_protection==='object'?security.bot_protection:{});
-    const source=b.bot_mix||b.traffic_mix||b.mix||null,values={bad:{count:null,percent:null,change:null},good:{count:null,percent:null,change:null},human:{count:null,percent:null,change:null}};
+    const source=b.bot_mix||b.traffic_mix||b.mix||null,values={bad:{count:null,percent:null,change:null,types:[]},good:{count:null,percent:null,change:null,types:[]},human:{count:null,percent:null,change:null,types:[]}};
+    const typeBucket=key=>key==='visitors'?'human':(['ai_search','search','service','ai_training','ai_user'].includes(key)?'good':'bad');
+    const addType=(bucket,rawKey,count)=>{
+        const key=botGroupKey(rawKey),n=Number(count)||0;if(!n)return;
+        const info=botGroupInfo(key),existing=values[bucket].types.find(item=>item.key===key);
+        if(existing)existing.count+=n;else values[bucket].types.push({key,label:tr(info[0]),color:info[1],count:n});
+    };
     const set=(key,node)=>{
         if(node===null||node===undefined)return;
         const item=typeof node==='object'?node:{count:node};
@@ -1619,12 +1625,20 @@ function overviewBotMix(root,data){
         set('bad',source.bad??source.bad_bots??source.malicious);
         set('good',source.good??source.good_bots??source.verified);
         set('human',source.human??source.humans??source.visitors);
+        for(const [bucket,node] of [['bad',source.bad??source.bad_bots??source.malicious],['good',source.good??source.good_bots??source.verified],['human',source.human??source.humans??source.visitors]]){
+            const types=node&&typeof node==='object'?(node.types||node.by_type||node.groups):null;
+            if(Array.isArray(types))for(const item of types)if(item&&typeof item==='object')addType(bucket,item.kind||item.group||item.key,item.count??item.requests??item.bots);
+            else if(types&&typeof types==='object')for(const [key,item] of Object.entries(types))addType(bucket,key,typeof item==='object'?item.count??item.requests??item.bots:item);
+        }
     }
-    const groups=b.groups&&typeof b.groups==='object'&&!Array.isArray(b.groups)?b.groups:null;
-    if(groups){
+    const groups=b.groups&&typeof b.groups==='object'?b.groups:null;
+    if(Array.isArray(groups)){
+        for(const item of groups)if(item&&typeof item==='object'){const key=botGroupKey(item.group||item.kind||item.key),count=item.requests??item.count??item.bots;addType(typeBucket(key),key,count);}
+    }else if(groups){
         let good=0,human=0;
         for(const [raw,node] of Object.entries(groups)){
             const key=botGroupKey(raw),count=Number(typeof node==='object'?(node.requests??node.count??node.bots):node)||0;
+            addType(typeBucket(key),key,count);
             if(key==='visitors')human+=count;
             else if(['ai_search','search','service','ai_training','ai_user'].includes(key))good+=count;
         }
@@ -1632,6 +1646,8 @@ function overviewBotMix(root,data){
         if(values.human.count===null&&human)values.human.count=human;
     }
     const blocked=b.blocked&&typeof b.blocked==='object'?b.blocked:null;
+    const blockedGroups=blocked&&(Array.isArray(blocked.by_group)?blocked.by_group:blocked.by_group&&typeof blocked.by_group==='object'?Object.entries(blocked.by_group).map(([key,value])=>({key,count:value})):[])||[];
+    for(const item of blockedGroups){const key=botGroupKey(item.group||item.kind||item.key),count=typeof item==='object'?item.count??item.bots??item.requests:item[1];addType('bad',key,count);}
     const blockedCount=blocked&&Number(blocked.total);
     if(values.bad.count===null&&Number.isFinite(blockedCount))values.bad.count=blockedCount;
     const known=Object.values(values).map(v=>v.count).filter(Number.isFinite),total=known.length===3?known.reduce((sum,n)=>sum+n,0):0;
@@ -1641,7 +1657,11 @@ function overviewBotMix(root,data){
     const grid=el('div',null,'rpc-overview-mix-grid');
     const detail={bad:['Bad Bots',['DDoS','Site scraping','Comment spam','SEO spam']],good:['Good Bots',['Search engines','Website health monitoring','Vulnerability scanning','Fetching content','Powering APIs']],human:['Human',['Normal website visitors']]};
     for(const key of ['bad','good','human']){
-        const v=values[key],card=el('a',null,'rpc-overview-mix-card is-'+key);card.href=pageUrl(key==='human'?'bots':'bots');card.append(overviewMixIcon(key),el('strong',tr(detail[key][0]),'rpc-overview-mix-label'),el('span',v.percent===null?'–':pct3(v.percent),'rpc-overview-mix-percent'));
+        const v=values[key],card=el('a',null,'rpc-overview-mix-card is-'+key);card.href=pageUrl('bots');card.append(overviewMixIcon(key),el('strong',tr(detail[key][0]),'rpc-overview-mix-label'),el('span',v.percent===null?'–':pct3(v.percent),'rpc-overview-mix-percent'));
+        const types=el('div',null,'rpc-overview-mix-types');
+        if(v.types.length){for(const item of v.types.sort((a,b)=>b.count-a.count)){const chip=el('span',null,'rpc-overview-mix-type');const sw=el('i');sw.style.background=item.color;chip.append(sw,el('span',item.label));types.append(chip);}}
+        else types.append(el('span',tr('Bot-type classification unavailable'),'rpc-overview-mix-type-empty'));
+        card.append(types);
         const bar=el('div',null,'rpc-overview-mix-bar'),details=el('ul',null,'rpc-overview-mix-details');for(const item of detail[key][1])details.append(el('li','- '+tr(item)));bar.append(details);
         const delta=v.change===null?'–':(v.change>0?'+':'')+pct3(v.change);bar.append(el('strong',delta,'rpc-overview-mix-change'));card.append(bar);grid.append(card);
     }

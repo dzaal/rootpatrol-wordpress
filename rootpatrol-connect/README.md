@@ -1,4 +1,4 @@
-# RootPatrol Connect 0.7.3
+# RootPatrol Connect 0.7.5
 
 Independent WordPress plugin by Microscience. GPL-2.0-or-later. No Imunify code or assets.
 

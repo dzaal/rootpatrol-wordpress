@@ -1,5 +1,9 @@
 # Changes
 
+## 0.7.5 — 2026-12-17
+
+- Malware Scanner shows each scanner's stored findings before the summary charts, so file paths and statuses are visible immediately when the page opens.
+
 ## 0.7.4 — 2026-12-16
 
 - Malware Scanner is a board: open findings, severity ring, and bars for status, folder and scanner. ClamAV is last. Each scanner keeps its file list. Overview shows the same board without the file paths.

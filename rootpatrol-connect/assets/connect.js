@@ -489,8 +489,9 @@ function malBoard(m,compact){
     return sec;
 }
 function malwarePage(root,m){
+    const scanners=orderScanners(m&&m.scanners);
+    for(const r of scanners)malwareScanner(root,r);
     root.append(malBoard(m,false));
-    for(const r of orderScanners(m&&m.scanners))malwareScanner(root,r);
 }
 function malwareScanner(root,r){
     const c=card(root,SCANNER_NAMES[r.scanner]||r.scanner||'Unknown');

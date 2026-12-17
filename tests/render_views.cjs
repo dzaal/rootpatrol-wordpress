@@ -181,6 +181,7 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
       if (file === '200-empty.json') assert.ok(text.includes('No stored scan result is available.'), file);
       if (file === '200-full.json') {
         assert.ok(titles.includes('Malware File Scanner') && titles.includes('ClamAV') && titles.includes('Maldet') && titles.includes('Heuristic Malware Detection'), file);
+        assert.ok(root.children.findIndex(c => c.className === 'rpc-card') < root.children.findIndex(c => c.className === 'rpc-mal-board'), file + ' findings precede summary charts');
         assert.ok(text.includes('dk-legacy [2]') && text.includes('dk-legacy/wp-x.php'), file);
         assert.ok(text.includes('The file list is not available for this scan.'), file + ' running scan');
         assert.ok(text.includes('1 file is not shown'), file);

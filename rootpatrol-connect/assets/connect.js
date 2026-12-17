@@ -1154,13 +1154,13 @@ function createBotAnimationEngine(root){
             if(s.phase==='APPROACHING'){
                 s.elapsed+=dt;s.radius=s.spawnRadius-(s.spawnRadius-g.innerR)*Math.min(1,s.elapsed/s.arrivalSeconds);
                 if(s.elapsed>=s.arrivalSeconds){
-                    const occupiedAt=angle=>[...states.values()].some(other=>other!==s&&other.phase==='WALKING'&&Math.abs(other.angle-angle)*g.innerR<(other.width+s.width)/2+10);
-                    let target=s.angle;
-                    if(occupiedAt(target)){
-                        const candidates=[-.24,.24,-.48,.48,-.72,.72,-.96,.96];
-                        target=candidates.map(offset=>s.angle+offset).find(angle=>angle>s.minAngle+.04&&angle<s.maxAngle-.04&&!occupiedAt(angle))||null;
+                    const minimum=(s.width+8)+10,others=[...states.values()].filter(other=>other!==s&&other.phase==='WALKING');
+                    let target=s.angle,bestScore=-1;
+                    const scanStep=Math.max(.08,minimum/g.innerR);
+                    for(let angle=s.minAngle+.04;angle<=s.maxAngle-.04;angle+=scanStep/2){
+                        const score=others.reduce((min,other)=>Math.min(min,Math.abs(other.angle-angle)*g.innerR),Infinity);
+                        if(score>bestScore){bestScore=score;target=angle;}
                     }
-                    if(target===null){s.radius=g.innerR+12;continue;}
                     s.angle=target;
                     s.radius=g.innerR;s.phase='WALKING';s.elapsed=0;s.pauseUntil=0;
                 }

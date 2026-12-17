@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.65 — 2026-12-17
+- Guaranteed that arriving legitimate characters select a best available position and enter the inner circle instead of remaining outside when a group is crowded.
+
 ## 0.7.64 — 2026-12-17
 - Prevented arriving characters from getting stuck outside the inner ring by selecting an available nearby angle before entering; hover details now also use IPs from recent incidents when top-IP data is unavailable.
 

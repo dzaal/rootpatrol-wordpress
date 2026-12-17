@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.62 — 2026-12-17
+- Fixed the world map asset permissions so WordPress can serve `world-map.js` without a 403 response.
+
 ## 0.7.61 — 2026-12-17
 - Developer simulation now shows blocked collision events on its first render while preserving normal event deduplication for live API data.
 

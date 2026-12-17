@@ -1,5 +1,9 @@
 # Changes
 
+## 0.7.60 — 2026-12-17
+- Replaced static legitimate-traffic motion with a persistent requestAnimationFrame engine using delta-time, independent character state, 216-degree walking ranges, arrival easing, predictive inner-ring collision avoidance, visibility pausing and API-refresh-safe positions.
+- Added density-aware character sizing constrained to 4–22 px and a developer simulation mode via `?rpc_bot_sim=1`.
+
 ## 0.7.59 — 2026-12-17
 - Added a slow five-second tangent drift and gentle wobble for legitimate inner-ring traffic while keeping it safely inside the protection rings; extended confirmed hostile collision rebounds for a slower elastic return.
 

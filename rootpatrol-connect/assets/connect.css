@@ -307,7 +307,7 @@
 .rpc-root .rpc-bot-head{cursor:pointer;transition:opacity .12s ease}
 .rpc-root .rpc-bot-head:hover,.rpc-root .rpc-bot-head:focus-visible{opacity:.82;outline:none}
 .rpc-root .rpc-bot-head.is-standby{opacity:.52}
-.rpc-root .rpc-bot-head.is-legitimate .rpc-bot-wiggle{transform-box:fill-box;transform-origin:center;animation:rpcBotLegitimateMotion 5s ease-in-out infinite}
+.rpc-root .rpc-bot-head.is-legitimate .rpc-bot-wiggle{transform-box:fill-box;transform-origin:center;animation:none}
 .rpc-root .rpc-bot-event{transform-box:fill-box;transform-origin:center;animation:rpcBotCollision 2.7s cubic-bezier(.18,.84,.24,1) both}
 .rpc-root .rpc-bot-event-character{transform-box:fill-box;transform-origin:center;animation:rpcBotReboundSpin 2.7s cubic-bezier(.18,.84,.24,1) both}
 .rpc-root .rpc-bot-impact{opacity:0;transform-box:fill-box;transform-origin:center;animation:rpcBotImpact .6s ease-out both}

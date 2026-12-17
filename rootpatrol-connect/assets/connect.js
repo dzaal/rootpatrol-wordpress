@@ -1051,6 +1051,10 @@ const BOT_GROUP_ALIASES={
 const BOT_ACTIONS={banned:['Banned','#c23946','danger'],challenged:['Challenged','#d18a15','warning'],logged:['Logged','#257de0','info'],watch:['Watched','#6a4ce2','info'],skipped:['Skipped','#64748b','neutral'],unknown:['Recorded','#52623b','neutral']};
 function botGroupKey(k){const s=String(k||'other').toLowerCase();return BOT_GROUPS[s]?s:(BOT_GROUP_ALIASES[s]||'other');}
 function botGroupInfo(k){return BOT_GROUPS[botGroupKey(k)]||BOT_GROUPS.other;}
+function countryFlag(code){
+    const cc=String(code||'').trim().toUpperCase();
+    return /^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>127397+c.charCodeAt(0))):'';
+}
 function siteShot(u){
     let bestUp=null,bestBefore=null;
     for(const i of (u&&u.incidents)||[])for(const s of i.shots||[]){
@@ -1150,8 +1154,14 @@ function createBotAnimationEngine(root){
             if(s.phase==='APPROACHING'){
                 s.elapsed+=dt;s.radius=s.spawnRadius-(s.spawnRadius-g.innerR)*Math.min(1,s.elapsed/s.arrivalSeconds);
                 if(s.elapsed>=s.arrivalSeconds){
-                    const occupied=[...states.values()].some(other=>other!==s&&other.phase==='WALKING'&&Math.abs(other.angle-s.angle)*g.innerR<(other.width+s.width)/2+10);
-                    if(occupied){s.radius=g.innerR+12;s.elapsed=s.arrivalSeconds-.05;continue;}
+                    const occupiedAt=angle=>[...states.values()].some(other=>other!==s&&other.phase==='WALKING'&&Math.abs(other.angle-angle)*g.innerR<(other.width+s.width)/2+10);
+                    let target=s.angle;
+                    if(occupiedAt(target)){
+                        const candidates=[-.24,.24,-.48,.48,-.72,.72,-.96,.96];
+                        target=candidates.map(offset=>s.angle+offset).find(angle=>angle>s.minAngle+.04&&angle<s.maxAngle-.04&&!occupiedAt(angle))||null;
+                    }
+                    if(target===null){s.radius=g.innerR+12;continue;}
+                    s.angle=target;
                     s.radius=g.innerR;s.phase='WALKING';s.elapsed=0;s.pauseUntil=0;
                 }
             }else if(s.phase==='TURNING'){
@@ -1204,7 +1214,7 @@ function syncBotAnimation(root,svg,pendingHeads,cx,cy,innerR,outerR){
         if(!s){
             const angle=Math.atan2(h.sy-cy,h.sx-cx),width=h.ringName==='inner'?14:16;
             s={id,category:h.botKey,angle,initialAngle:angle,minAngle:angle-Math.PI*.6,maxAngle:angle+Math.PI*.6,
-                radius:h.ringName==='inner'?outerR+140:outerR+7,spawnRadius:h.ringName==='inner'?outerR+140:outerR+7,
+                radius:h.ringName==='inner'?outerR+42:outerR+7,spawnRadius:h.ringName==='inner'?outerR+42:outerR+7,
                 innerR,outerR,direction:botJitter(id)>0?1:-1,speed:(.055+Math.abs(botJitter(id+'speed'))*.07),
                 velocity:0,width:Math.max(4,Math.min(22,h.size||12)),height:Math.max(4,Math.min(22,h.size||12)),size:h.size||12,rotation:0,opacity:1,phase:h.ringName==='inner'&&!h.g.standby?'APPROACHING':'STATIC',
                 elapsed:0,arrivalSeconds:.7+Math.abs(botJitter(id+'arrival'))*.5,pauseUntil:0,turnUntil:0,lastTurn:0};
@@ -1298,7 +1308,9 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
     const nextEventKeys=new Set(seenEvents||[]);
     for(const event of blockedEvents)nextEventKeys.add(event.key);
     root._rpcBlockedEventKeys=nextEventKeys;
-    const named=Array.isArray(b.named)?b.named.filter(n=>n&&typeof n==='object'&&Number(n.requests)>0):[];
+    const named=Array.isArray(b.named)?b.named.filter(n=>n&&typeof n==='object'&&Number(n.requests)>0):Array.isArray(b.bots)?b.bots.filter(n=>n&&typeof n==='object'&&Number(n.requests)>0):[];
+    const topIps=(Array.isArray(b.top_ips)?b.top_ips:[]).filter(ip=>ip&&typeof ip==='object'&&ip.ip);
+    for(const incident of incidents)if(incident&&incident.ip&&!topIps.some(ip=>ip.ip===incident.ip))topIps.push(incident);
     const standby=!siteGroups.length&&!blk.groups.length;
     const innerGroups=standby?[
         {key:'ai_search',label:tr('AI search engines'),color:BOT_GROUPS.ai_search[1],eye:BOT_GROUPS.ai_search[2],requests:1,bots:0,standby:true},
@@ -1373,7 +1385,10 @@ function drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents){
                 const sample=groupNamed.length?groupNamed[q%groupNamed.length]:null;
                 const pct=standby?'':(' ('+Math.max(1,Math.round(val*100/totalVal))+'%)');
                 const ringTag=isBlocked?tr('Blocked bots'):tr('Reaching website');
-                const detail=standby?(g.label+' · '+ringTag+' · '+tr('Awaiting API details')):(g.label+' · '+ringTag+' · '+number(val)+' '+(isBlocked?tr('bots'):tr('requests'))+pct+(sample?' · '+sample.name+' ('+number(sample.requests)+')':''));
+                const ip=topIps.length?topIps[q%topIps.length]:null;
+                const origin=ip?((countryFlag(ip.country_code)||'')+' '+(ip.country||ip.country_code||tr('Unknown country'))+(ip.city?' · '+ip.city:'')):'';
+                const classification=sample&&sample.name?sample.name:g.label;
+                const detail=standby?(g.label+' · '+ringTag+' · '+tr('Awaiting API details')):(g.label+' · '+ringTag+' · '+number(val)+' '+(isBlocked?tr('bots'):tr('requests'))+pct+'\n'+tr('Classification')+': '+classification+(sample?' ('+number(sample.requests)+' '+tr('requests')+')':'')+'\n'+tr('Origin')+': '+(origin||tr('Not available'))+'\n'+tr('IP address')+': '+(ip?.ip||tr('Not available')));
                 const isNew=!root._rpcResizeRender&&q>=hadCount;
                 const flyDist=230+(q%5)*20;
                 pendingHeads.push({sx,sy,cos,sin,flyDist,isNew,g,ringName,detail,q,idx,isBlocked,botKey:g.key,motion:drift});
@@ -1606,9 +1621,7 @@ function botsPage(root,data){
     const mainGrid=el('div',null,'rpc-bots-main-grid');root.append(mainGrid);
     const orbitCard=el('section',null,'rpc-card rpc-bots-orbit-card');mainGrid.append(orbitCard);
     const orbitHead=el('div',null,'rpc-card-head');
-    const pause=el('button',tr('Pause animations'),'rpc-bots-pause');pause.type='button';pause.setAttribute('aria-pressed','false');
-    pause.addEventListener('click',()=>{const paused=orbitCard.classList.toggle('is-animation-paused');if(root._rpcBotAnimation)root._rpcBotAnimation.paused=paused;pause.textContent=tr(paused?'Resume animations':'Pause animations');pause.setAttribute('aria-pressed',paused?'true':'false');});
-    orbitHead.append(el('h2',tr('Bots around this website')),el('span',(simulation?tr('Developer simulation')+' · ':'')+tr('Last checked')+': '+stamp(b.checked_at)+' · '+tr('Updates every 2 min'),'rpc-muted'),pause);
+    orbitHead.append(el('h2',tr('Bots around this website')),el('span',(simulation?tr('Developer simulation')+' · ':'')+tr('Last checked')+': '+stamp(b.checked_at)+' · '+tr('Updates every 2 min'),'rpc-muted'));
     orbitCard.append(orbitHead);
     drawBotOrbitDiagram(root,orbitCard,data,b,u,incidents);
     const sideCard=el('section',null,'rpc-card rpc-bots-blocked-card');mainGrid.append(sideCard);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RootPatrol Connect
  * Description: View your hosting provider's existing RootPatrol security and uptime results.
- * Version: 0.7.63
+ * Version: 0.7.64
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Microscience
@@ -12,7 +12,7 @@
 if (!defined('ABSPATH')) exit;
 final class RootPatrol_Connect
 {
-    const VERSION='0.7.63';
+    const VERSION='0.7.64';
     const OPTION='rootpatrol_connect_connection';
     const CAPABILITY='manage_options';
     private static $pages=['overview'=>'Overview','uptime'=>'Uptime Monitor','malware'=>'Malware Scanner','wordpress'=>'WordPress','reputation'=>'Website Reputation','database'=>'Database scan','administrators'=>'Administrator Security','bots'=>'Bot Protect','settings'=>'Settings'];

@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.64 — 2026-12-17
+- Prevented arriving characters from getting stuck outside the inner ring by selecting an available nearby angle before entering; hover details now also use IPs from recent incidents when top-IP data is unavailable.
+
 ## 0.7.63 — 2026-12-17
 - Made traffic characters visibly larger in normal and crowded states (8–22 px), and removed the initial post-arrival pause so walking begins immediately when a character reaches the inner circle.
 

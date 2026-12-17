@@ -1151,7 +1151,10 @@ function createBotAnimationEngine(root){
         const g=geometry,walkers=[];
         for(const [id,s] of states){
             const b=bindings.get(id);if(!b){states.delete(id);continue;}
-            if(s.phase==='APPROACHING'){
+            if(s.phase==='SPAWNING'){
+                s.elapsed+=dt;
+                if(s.elapsed>=s.spawnDelay){s.phase=s.nextPhase;s.elapsed=0;}
+            }else if(s.phase==='APPROACHING'){
                 s.elapsed+=dt;s.radius=s.spawnRadius-(s.spawnRadius-g.innerR)*Math.min(1,s.elapsed/s.arrivalSeconds);
                 if(s.elapsed>=s.arrivalSeconds){
                     const minimum=(s.width+8)+10,others=[...states.values()].filter(other=>other!==s&&other.phase==='WALKING');
@@ -1221,11 +1224,13 @@ function syncBotAnimation(root,svg,pendingHeads,cx,cy,innerR,outerR){
         let s=engine.states.get(id);
         if(!s){
             const angle=Math.atan2(h.sy-cy,h.sx-cx),width=h.ringName==='inner'?14:16;
+            const inner=h.ringName==='inner',hostile=!h.g.standby&&h.ringName==='outer';
             s={id,category:h.botKey,angle,initialAngle:angle,minAngle:angle-Math.PI*.6,maxAngle:angle+Math.PI*.6,
-                radius:outerR+42,spawnRadius:outerR+42,
+                radius:inner?outerR+42:(hostile?outerR+42:outerR+7),spawnRadius:inner||hostile?outerR+42:outerR+7,
                 innerR,outerR,direction:botJitter(id)>0?1:-1,speed:(.055+Math.abs(botJitter(id+'speed'))*.07),
-                velocity:0,width:Math.max(4,Math.min(22,h.size||12)),height:Math.max(4,Math.min(22,h.size||12)),size:h.size||12,rotation:0,opacity:1,phase:h.ringName==='inner'&&!h.g.standby?'APPROACHING':h.ringName==='outer'&&!h.g.standby?'HOSTILE_LOOP':'STATIC',
-                elapsed:0,arrivalSeconds:.7+Math.abs(botJitter(id+'arrival'))*.5,pauseUntil:0,turnUntil:0,lastTurn:0};
+                velocity:0,width:Math.max(4,Math.min(22,h.size||12)),height:Math.max(4,Math.min(22,h.size||12)),size:h.size||12,rotation:0,opacity:1,
+                phase:inner||hostile?'SPAWNING':'STATIC',nextPhase:inner?'APPROACHING':hostile?'HOSTILE_LOOP':'STATIC',
+                spawnDelay:1+Math.abs(botJitter(id+'spawn'))*.18,elapsed:0,arrivalSeconds:.7+Math.abs(botJitter(id+'arrival'))*.5,pauseUntil:0,turnUntil:0,lastTurn:0};
             engine.states.set(id,s);
         }else{s.size=h.size||s.size||12;s.width=s.height=s.size;}
     }

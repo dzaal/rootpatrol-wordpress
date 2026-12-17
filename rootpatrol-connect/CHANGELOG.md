@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.67 — 2026-12-17
+- Fixed the legitimate traffic spawn delay unit conversion so characters visibly arrive after approximately one second and then walk on the inner ring.
+
 ## 0.7.66 — 2026-12-17
 - Added a continuous hostile-group loop: displayed confirmed blocked bots repeatedly approach the outer shield, touch the perimeter and rebound outward while retaining deduplicated event-specific impact animations.
 

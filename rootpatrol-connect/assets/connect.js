@@ -1588,6 +1588,65 @@ function overviewPulse(root,data){
     add('administrators','Administrator Security',!a.available?tr('Unavailable'):number(pending)+' '+tr('Pending'),hasChanges?number((a.recent_changes||a.changes).length)+' '+tr('Recorded administrator changes'):tr('Awaiting API details'),!a.available?'neutral':pending>0?'warning':'good');
     root.append(pulse);
 }
+function overviewMixIcon(kind){
+    const svg=mk('svg',{viewBox:'0 0 80 74',class:'rpc-overview-mix-icon','aria-hidden':'true'});
+    if(kind==='human'){
+        svg.append(mk('circle',{cx:40,cy:18,r:12,class:'rpc-mix-human-head'}),mk('path',{d:'M18 65c2-17 11-27 22-27s20 10 22 27',class:'rpc-mix-human-body'}));
+    }else{
+        const good=kind==='good',color=good?'#8fc27b':'#111',stroke=good?'#8fc27b':'#111';
+        svg.append(mk('path',{d:good?'M22 30h36a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H22a7 7 0 0 1-7-7V37a7 7 0 0 1 7-7Z':'M21 27h38a7 7 0 0 1 7 7v15a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V34a7 7 0 0 1 7-7Z',fill:good?'none':color,stroke, 'stroke-width':5,'stroke-linejoin':'round'}));
+        svg.append(mk('circle',{cx:29,cy:42,r:3.2,fill:good?color:'#fff'}),mk('circle',{cx:51,cy:42,r:3.2,fill:good?color:'#fff'}));
+        svg.append(mk('path',{d:good?'M31 49h18':'M31 49l4 2h10l4-2',fill:'none',stroke:good?color:'#fff','stroke-width':3,'stroke-linecap':'round'}));
+        if(!good)svg.append(mk('path',{d:'M25 25l-5-8 9 5 11-8 11 8 9-5-5 8',fill:'none',stroke:'#111','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'}));
+        svg.append(mk('path',{d:good?'M20 59l-5 11M60 59l5 11':'M20 57l-6 14M60 57l6 14',fill:'none',stroke, 'stroke-width':5,'stroke-linecap':'round'}));
+    }
+    return svg;
+}
+function overviewBotMix(root,data){
+    const security=data.security||{},b=(security.bots&&typeof security.bots==='object')?security.bots:(security.bot_protection&&typeof security.bot_protection==='object'?security.bot_protection:{});
+    const source=b.bot_mix||b.traffic_mix||b.mix||null,values={bad:{count:null,percent:null,change:null},good:{count:null,percent:null,change:null},human:{count:null,percent:null,change:null}};
+    const set=(key,node)=>{
+        if(node===null||node===undefined)return;
+        const item=typeof node==='object'?node:{count:node};
+        const count=Number(item.count??item.requests??item.total??item.value);
+        const percent=Number(item.percent??item.percentage);
+        const change=Number(item.change_percent??item.year_change_percent??item.previous_year_change);
+        if(Number.isFinite(count))values[key].count=count;
+        if(Number.isFinite(percent))values[key].percent=percent;
+        if(Number.isFinite(change))values[key].change=change;
+    };
+    if(source&&typeof source==='object'){
+        set('bad',source.bad??source.bad_bots??source.malicious);
+        set('good',source.good??source.good_bots??source.verified);
+        set('human',source.human??source.humans??source.visitors);
+    }
+    const groups=b.groups&&typeof b.groups==='object'&&!Array.isArray(b.groups)?b.groups:null;
+    if(groups){
+        let good=0,human=0;
+        for(const [raw,node] of Object.entries(groups)){
+            const key=botGroupKey(raw),count=Number(typeof node==='object'?(node.requests??node.count??node.bots):node)||0;
+            if(key==='visitors')human+=count;
+            else if(['ai_search','search','service','ai_training','ai_user'].includes(key))good+=count;
+        }
+        if(values.good.count===null&&good)values.good.count=good;
+        if(values.human.count===null&&human)values.human.count=human;
+    }
+    const blocked=b.blocked&&typeof b.blocked==='object'?b.blocked:null;
+    const blockedCount=blocked&&Number(blocked.total);
+    if(values.bad.count===null&&Number.isFinite(blockedCount))values.bad.count=blockedCount;
+    const known=Object.values(values).map(v=>v.count).filter(Number.isFinite),total=known.length===3?known.reduce((sum,n)=>sum+n,0):0;
+    if(total)for(const value of Object.values(values))if(value.percent===null)value.percent=value.count/total*100;
+    const section=el('section',null,'rpc-overview-bot-mix');section.append(el('div',null,'rpc-overview-mix-head'));
+    const head=section.querySelector('.rpc-overview-mix-head');head.append(el('h2',tr('Traffic overview')),el('p',tr('Bad bots, good bots and human visitors from the available traffic breakdown.')));
+    const grid=el('div',null,'rpc-overview-mix-grid');
+    const detail={bad:['Bad Bots',['DDoS','Site scraping','Comment spam','SEO spam']],good:['Good Bots',['Search engines','Website health monitoring','Vulnerability scanning','Fetching content','Powering APIs']],human:['Human',['Normal website visitors']]};
+    for(const key of ['bad','good','human']){
+        const v=values[key],card=el('a',null,'rpc-overview-mix-card is-'+key);card.href=pageUrl(key==='human'?'bots':'bots');card.append(overviewMixIcon(key),el('strong',tr(detail[key][0]),'rpc-overview-mix-label'),el('span',v.percent===null?'–':pct3(v.percent),'rpc-overview-mix-percent'));
+        const bar=el('div',null,'rpc-overview-mix-bar'),details=el('ul',null,'rpc-overview-mix-details');for(const item of detail[key][1])details.append(el('li','- '+tr(item)));bar.append(details);
+        const delta=v.change===null?'–':(v.change>0?'+':'')+pct3(v.change);bar.append(el('strong',delta,'rpc-overview-mix-change'));card.append(bar);grid.append(card);
+    }
+    section.append(grid);root.append(section);
+}
 function overviewSecurityGrid(root,data){
     const s=data.security||{},u=data.uptime||{},grid=el('div',null,'rpc-overview-grid');
     reputation(grid,s.reputation||{},'overview');
@@ -1646,6 +1705,7 @@ function render(root,data){
     if(view==='uptime')uptime(root,data.uptime,false,data);
     if(view==='overview'){
         overviewPulse(root,data);
+        overviewBotMix(root,data);
         uptime(root,data.uptime,true,data);
         root.append(malBoard(data.security&&data.security.malware,true));
         if(['infected','suspicious'].includes(data.security.reputation.status)){const warning=el('p',tr('Vendor warnings detected'),'notice notice-warning');warning.setAttribute('role','status');root.append(warning);}

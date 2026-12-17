@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.56 — 2026-12-17
+- Added an Overview traffic mix section inspired by the supplied reference: Bad Bots, Good Bots and Human cards with compact custom icons, percentages, year-over-year deltas when available, and explanations of bot categories.
+
 ## 0.7.55 — 2026-12-17
 - Added polar blocked-event collision and rebound animations with local shield impacts, hostile bot characters, event deduplication, reduced-motion support, pause control and an eight-animation concurrency cap.
 

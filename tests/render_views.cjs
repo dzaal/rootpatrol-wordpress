@@ -255,6 +255,7 @@ for (const file of fs.readdirSync(fixtureDir).filter(f => f.endsWith('.json')).s
       assert.ok(root.querySelector('.rpc-tile-mini'), file + ' overview response mini tile');
       assert.ok(root.querySelector('.rpc-tile-mini').tagName === 'A', file + ' overview response tile links to uptime');
       assert.ok(root.querySelector('.rpc-widget-http-status'), file + ' overview HTTP status');
+      assert.ok(root.querySelector('.rpc-overview-bot-mix') && root.querySelectorAll('.rpc-overview-mix-card').length === 3, file + ' overview bot mix cards');
       if (file === '200-full.json') {
         const malwareWidget = root.querySelector('.rpc-mal-board');
         assert.ok(malwareWidget && !malwareWidget.querySelector('.rpc-mal-chart'), file + ' overview malware widget stays compact');

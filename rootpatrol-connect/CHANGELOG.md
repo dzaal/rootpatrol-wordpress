@@ -1,5 +1,8 @@
 # Changes
 
+## 0.7.68 — 2026-12-17
+- Switched Bot Protect character rendering to absolute SVG coordinates so legitimate traffic stays centered on the actual inner circle after SVG scaling; preserved continuous confirmed-blocked hostile rebounds.
+
 ## 0.7.67 — 2026-12-17
 - Fixed the legitimate traffic spawn delay unit conversion so characters visibly arrive after approximately one second and then walk on the inner ring.
 

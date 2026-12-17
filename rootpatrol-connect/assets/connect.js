@@ -1206,11 +1206,11 @@ function createBotAnimationEngine(root){
         for(const [id,s] of states){
             const b=bindings.get(id);if(!b)continue;
             const p=orbitPoint(geometry.cx,geometry.cy,s.radius,s.angle);
-            b.node.setAttribute('transform','translate('+fx(p.x-b.baseX)+' '+fx(p.y-b.baseY)+')');
+            b.node.setAttribute('transform','translate('+fx(p.x)+' '+fx(p.y)+')');
             b.node.style.opacity=s.opacity===undefined?1:String(s.opacity);
             b.node.dataset.animationState=s.phase;
             const wig=b.node.querySelector('.rpc-bot-wiggle');
-            if(wig){const bob=Math.sin((nowTime()/220)+(s.phase==='WALKING'?s.angle:0))*0.9,scale=Math.max(4,Math.min(22,s.size||12))/12;wig.setAttribute('transform','translate(0 '+fx(bob)+') translate('+fx(b.baseX)+' '+fx(b.baseY)+') scale('+fx(scale)+') translate('+fx(-b.baseX)+' '+fx(-b.baseY)+')');}
+            if(wig){const bob=Math.sin((nowTime()/220)+(s.phase==='WALKING'?s.angle:0))*0.9,scale=Math.max(4,Math.min(22,s.size||12))/12;wig.setAttribute('transform','translate(0 '+fx(bob)+') scale('+fx(scale)+')');}
         }
     }
     return engine;
@@ -1246,9 +1246,10 @@ function drawBotHead(svg,x,y,color,eyeColor,ring,standby,fly,wiggleDelay,detail,
     const g=mk('g',attrs);
     g.append(mk('title',{},detail));
     const wig=mk('g',{class:'rpc-bot-wiggle',style:'animation-delay:'+Math.round(wiggleDelay)+'ms'});
-    appendBotCharacter(wig,x,y,color,eyeColor,botKey,ring==='outer');
+    appendBotCharacter(wig,0,0,color,eyeColor,botKey,ring==='outer');
     const scale=Math.max(4,Math.min(22,Number(size)||12))/12;
-    wig.setAttribute('transform','translate('+fx(x)+' '+fx(y)+') scale('+fx(scale)+') translate('+fx(-x)+' '+fx(-y)+')');
+    wig.setAttribute('transform','scale('+fx(scale)+')');
+    g.setAttribute('transform','translate('+fx(x)+' '+fx(y)+')');
     g.append(wig);
     if(onPick){g.addEventListener('click',onPick);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();onPick();}});}
     if(onHover){g.addEventListener('mouseenter',ev=>onHover(detail,ev));g.addEventListener('mouseleave',()=>onHover(null));g.addEventListener('focus',ev=>onHover(detail,ev));g.addEventListener('blur',()=>onHover(null));}
